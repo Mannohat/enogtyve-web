@@ -1,0 +1,93 @@
+---
+/**
+ * "In 126 days" badge for an upcoming conference. The site is only rebuilt on
+ * push, so the number is worked out in the visitor's browser. The same script
+ * greys out a conference that has ended since the last build.
+ */
+import type { Conference } from "../../data/events";
+interface Props { conf: Conference; lang: "da" | "en" }
+const { conf, lang } = Astro.props;
+---
+<span
+  class="conference-countdown"
+  data-countdown
+  data-start={conf.startISO}
+  data-end={conf.endISO}
+  data-lang={lang}
+  hidden
+></span>
+
+<script>
+  const LABELS = {
+    da: { days: (n: number) => `Om ${n} dage`, tomorrow: "I morgen", today: "I dag", ongoing: "I gang nu" },
+    en: { days: (n: number) => `In ${n} days`, tomorrow: "Tomorrow", today: "Today", ongoing: "Happening now" },
+  };
+
+  /** YYYY-MM-DD as local midnight */
+  function localDate(iso: string): Date {
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function update() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    document.querySelectorAll<HTMLElement>("[data-countdown]").forEach((badge) => {
+      const { start: startISO, end: endISO } = badge.dataset;
+      if (!startISO || !endISO) return;
+      const labels = LABELS[badge.dataset.lang === "en" ? "en" : "da"];
+      const start = localDate(startISO);
+      const end = localDate(endISO);
+
+      if (today > end) {
+        // Ended since the last build: show it as past until the next rebuild
+        badge.hidden = true;
+        const card = badge.closest<HTMLElement>(".conference-card");
+        if (card) {
+          card.classList.add("past");
+          card.dataset.endedLive = startISO;
+          card.querySelector<HTMLElement>("[data-past-badge]")?.removeAttribute("hidden");
+          card.querySelector<HTMLElement>("[data-calendar-menu]")?.setAttribute("hidden", "");
+        }
+        return;
+      }
+
+      // Math.round absorbs the 23/25-hour days around daylight saving changes
+      const days = Math.round((start.getTime() - today.getTime()) / 86_400_000);
+      if (days > 1) badge.textContent = `⏳ ${labels.days(days)}`;
+      else if (days === 1) badge.textContent = `⏳ ${labels.tomorrow}`;
+      else if (startISO === endISO) badge.textContent = `🎉 ${labels.today}`;
+      else badge.textContent = `🎉 ${labels.ongoing}`;
+      badge.hidden = false;
+    });
+
+    // Conference pages: move cards that ended since the build down to the past
+    // ones, newest first (sorted by date, so running this again changes nothing)
+    const list = document.querySelector(".conferences-list");
+    if (list) {
+      const firstBuiltPast = list.querySelector(".conference-card.past:not([data-ended-live])");
+      [...list.querySelectorAll<HTMLElement>(".conference-card[data-ended-live]")]
+        .sort((a, b) => (b.dataset.endedLive ?? "").localeCompare(a.dataset.endedLive ?? ""))
+        .forEach((card) => list.insertBefore(card, firstBuiltPast));
+    }
+  }
+
+  update();
+  // A tab left open overnight catches up when it is shown again
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) update();
+  });
+</script>
+
+<style>
+  .conference-countdown {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .conference-countdown[hidden] {
+    display: none;
+  }
+</style>

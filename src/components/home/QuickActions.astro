@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { localizedHref } from "../../i18n/routes";
 import { conferences } from "../../data/events";
+import ConferenceCountdown from "../conferences/ConferenceCountdown.astro";
 
 interface Props {
 	lang: "da" | "en";
@@ -174,6 +175,7 @@ const actions = [
 					<div class="event-info">
 						<span class="event-name">{nextConference.name}</span>
 						<span class="event-date">{nextConfDate}</span>
+						<ConferenceCountdown conf={nextConference} lang={lang} />
 						{nextConfDiscount && (
 							<span class="event-discount">{nextConfDiscount}</span>
 						)}

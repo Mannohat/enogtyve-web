@@ -1,0 +1,133 @@
+---
+/** "Add to calendar" menu for a conference card: .ics file or Google Calendar */
+import type { Conference } from "../../data/events";
+import { icsHref, googleCalendarHref } from "../../lib/calendar";
+interface Props { conf: Conference; lang: "da" | "en" }
+const { conf, lang } = Astro.props;
+
+const t = {
+  da: { button: "Tilføj til kalender", ics: "Apple Kalender, Outlook m.fl.", google: "Google Kalender" },
+  en: { button: "Add to calendar", ics: "Apple Calendar, Outlook etc.", google: "Google Calendar" },
+}[lang];
+---
+<details class="add-to-calendar" data-calendar-menu data-pagefind-ignore>
+  <summary>📅 {t.button}</summary>
+  <div class="calendar-options">
+    <a href={icsHref(conf, lang)}>{t.ics} <span class="calendar-hint">(.ics)</span></a>
+    <a href={googleCalendarHref(conf, lang)} target="_blank" rel="noopener noreferrer">{t.google}</a>
+  </div>
+</details>
+
+<script>
+  const openMenus = () =>
+    document.querySelectorAll<HTMLDetailsElement>("details[data-calendar-menu][open]");
+
+  // Close the menu on a click outside it, after choosing an option, and on Escape
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    openMenus().forEach((menu) => {
+      if (!menu.contains(target) || target.closest(".calendar-options a")) menu.open = false;
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    openMenus().forEach((menu) => {
+      const hadFocus = menu.contains(document.activeElement);
+      menu.open = false;
+      if (hadFocus) menu.querySelector("summary")?.focus();
+    });
+  });
+
+  // Close when keyboard focus moves on past the menu. relatedTarget is null when
+  // Safari clicks a link (it does not focus links), and closing then would cancel the click.
+  document.querySelectorAll<HTMLDetailsElement>("details[data-calendar-menu]").forEach((menu) => {
+    menu.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && !menu.contains(next)) menu.open = false;
+    });
+  });
+</script>
+
+<style>
+  .add-to-calendar {
+    position: relative;
+    display: inline-block;
+  }
+
+  .add-to-calendar[hidden] {
+    display: none;
+  }
+
+  .add-to-calendar summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.45rem 1.1rem;
+    border: 1px solid rgba(247, 147, 26, 0.3);
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background 0.2s ease;
+  }
+
+  .add-to-calendar summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .add-to-calendar summary:hover,
+  .add-to-calendar[open] summary {
+    background: rgba(247, 147, 26, 0.12);
+  }
+
+  .add-to-calendar summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .calendar-options {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-width: 15rem;
+    padding: 0.35rem;
+    background: var(--background-nav, #1a1a1a);
+    border: 1px solid rgba(247, 147, 26, 0.25);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    text-align: left;
+  }
+
+  .calendar-options a {
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    color: var(--text-light, #ccc);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .calendar-options a:hover,
+  .calendar-options a:focus-visible {
+    background: rgba(247, 147, 26, 0.12);
+    color: var(--primary);
+  }
+
+  .calendar-hint {
+    color: rgba(204, 204, 204, 0.5);
+    font-weight: 500;
+  }
+
+  /* Cards are centred on phones: centre the menu under the button so it stays on screen */
+  @media (max-width: 567px) {
+    .calendar-options {
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+</style>

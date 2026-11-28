@@ -1,6 +1,8 @@
 ---
 import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 import { conferences, conferenceEventSchema } from "../../../data/events";
+import ConferenceCountdown from "../../../components/conferences/ConferenceCountdown.astro";
+import AddToCalendar from "../../../components/conferences/AddToCalendar.astro";
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
@@ -43,17 +45,19 @@ const eventSchema = conferenceEventSchema("en");
           <div class="conference-content">
             <div class="conference-name-row">
               <h2 class="conference-name">{conf.name}</h2>
-              {isPast && <span class="past-badge">Past</span>}
+              <span class="past-badge" data-past-badge data-pagefind-ignore hidden={!isPast}>Past</span>
             </div>
             <div class="conference-meta">
               <span class="conference-date">📅 {conf.timeLocation.en.split("·")[0].trim()}</span>
               <span class="conference-location">📍 {conf.location.en}</span>
+              {!isPast && <ConferenceCountdown conf={conf} lang="en" />}
             </div>
             <p class="conference-desc">{conf.description.en}</p>
             <div class="conference-actions">
               <a href={conf.url} target="_blank" rel="noopener noreferrer" class="conference-cta">
                 {conf.linkLabel.en} →
               </a>
+              {!isPast && <AddToCalendar conf={conf} lang="en" />}
             </div>
             {conf.discount && (
               <p class="conference-discount">🎟️ {conf.discount.en}</p>
@@ -188,6 +192,8 @@ const eventSchema = conferenceEventSchema("en");
 
   .conference-actions {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 0.5rem;
     margin-top: 0.5rem;
   }
