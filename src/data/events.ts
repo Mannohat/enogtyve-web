@@ -93,6 +93,30 @@ export const conferences: Conference[] = [
     linkLabel: { da: "Køb billet", en: "Buy ticket" },
   },
   {
+    id: "adoptingbitcoin-arnhem-2027",
+    name: "Adopting Bitcoin Arnhem",
+    startISO: "2027-05-28",
+    endISO: "2027-05-29",
+    url: "https://nl27.adoptingbitcoin.org/",
+    dayLabel: "28",
+    monthLabel: { da: "MAJ", en: "MAY" },
+    timeLocation: {
+      da: "28.–29. maj 2027 · Arnhem, Holland",
+      en: "28–29 May 2027 · Arnhem, Netherlands",
+    },
+    discount: {
+      da: 'Spar 10% med rabatkoden "ENOGTYVE"',
+      en: 'Save 10% with code "ENOGTYVE"',
+    },
+    image: "/images/logos/adoptingbitcoin-arnhem.png",
+    location: { da: "Arnhem, Holland", en: "Arnhem, Netherlands" },
+    description: {
+      da: "Adopting Bitcoin handler om at bruge bitcoin som penge, og udgaven i Arnhem holdes kun hvert tredje år. Arnhem kalder sig verdens ældste lokale bitcoin-økonomi, og konferencen foregår i det historiske Koepelgevangenis, et tidligere fængsel. Billetterne kan kun betales i bitcoin.",
+      en: "Adopting Bitcoin is about using bitcoin as money, and the Arnhem edition only happens once every three years. Arnhem calls itself the world's longest-running local bitcoin economy, and the conference takes place in the historic Koepelgevangenis, a former prison. Tickets can only be paid for in bitcoin.",
+    },
+    linkLabel: { da: "Køb billet", en: "Buy ticket" },
+  },
+  {
     id: "bitfest-2026",
     name: "Bitfest",
     startISO: "2026-11-19",
