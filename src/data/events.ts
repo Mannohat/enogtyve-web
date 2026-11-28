@@ -83,7 +83,7 @@ export const conferences: Conference[] = [
     image: "/images/logos/oslofreedomforum.png",
     location: { da: "Oslo, Norge", en: "Oslo, Norway" },
     description: {
-      da: "Afholdes årligt i Oslo, hvor Bitcoin og financial freedom track fylder stadig mere i programmet. En konference med fokus på menneskerettigheder, frihed og teknologi – med Bitcoin som et centralt tema.",
+      da: "Afholdes årligt i Oslo, hvor Bitcoin- og financial freedom-tracket fylder stadig mere i programmet. En konference med fokus på menneskerettigheder, frihed og teknologi – med Bitcoin som et centralt tema.",
       en: "Held annually in Oslo, where the Bitcoin and financial freedom track is taking up more and more of the program. A conference focused on human rights, freedom, and technology — with Bitcoin as a central theme.",
     },
     linkLabel: { da: "Køb billet", en: "Buy ticket" },
