@@ -140,6 +140,26 @@ export const conferences: Conference[] = [
     linkLabel: { da: "Køb billet", en: "Buy ticket" },
   },
   {
+    id: "bitcoinfilmfest-2027",
+    name: "Bitcoin FilmFest",
+    startISO: "2027-06-24",
+    endISO: "2027-06-27",
+    url: "https://bitcoinfilmfest.com/27/",
+    dayLabel: "24",
+    monthLabel: { da: "JUNI", en: "JUN" },
+    timeLocation: {
+      da: "24.–27. juni 2027 · Warszawa, Polen",
+      en: "24–27 June 2027 · Warsaw, Poland",
+    },
+    image: "/images/logos/bitcoinfilmfest.jpg",
+    location: { da: "Warszawa, Polen", en: "Warsaw, Poland" },
+    description: {
+      da: "Bitcoin FilmFest er en filmfestival for alle, der ser Bitcoin som en kulturel bevægelse og ikke kun som teknologi. Festivalen holdes for femte gang og varer fire dage i biografen Kinoteka i Warszawa med film, paneler, workshops, musik og fester. Man behøver ikke at vide noget om Bitcoin for at deltage, bare være nysgerrig.",
+      en: "Bitcoin FilmFest is a film festival for everyone who sees Bitcoin as a cultural movement, not just a technology. The fifth edition runs for four days at the Kinoteka cinema in Warsaw, with films, panels, workshops, music and parties. You don't need to know anything about Bitcoin to come, just be curious.",
+    },
+    linkLabel: { da: "Se festivalen", en: "See the festival" },
+  },
+  {
     id: "bitfest-2026",
     name: "Bitfest",
     startISO: "2026-11-19",
@@ -222,8 +242,8 @@ export const conferences: Conference[] = [
     image: "/images/logos/btccph.png",
     location: { da: "København, Danmark", en: "Copenhagen, Denmark" },
     description: {
-      da: "Afholdt 21. marts 2026. En dansk Bitcoin-konference – en endagsbegivenhed, som giver nysgerrige mulighed for at få et indblik i, hvad Bitcoin er, og hvilke udfordringer det kan være løsningen på. Konferencen vender tilbage i 2027 under det nye navn Bitcoinkonferencen.",
-      en: "Held on 21 March 2026. A Danish Bitcoin conference — a one-day event that gives curious minds a chance to get an insight into what Bitcoin is and which challenges it can be the solution to. The conference returns in 2027 under the new name Bitcoinkonferencen.",
+      da: "En dansk Bitcoin-konference – en endagsbegivenhed, som giver nysgerrige mulighed for at få et indblik i, hvad Bitcoin er, og hvilke udfordringer det kan være løsningen på. Konferencen vender tilbage i 2027 under det nye navn Bitcoinkonferencen.",
+      en: "A Danish Bitcoin conference — a one-day event that gives curious minds a chance to get an insight into what Bitcoin is and which challenges it can be the solution to. The conference returns in 2027 under the new name Bitcoinkonferencen.",
     },
     linkLabel: { da: "Se event", en: "See event" },
     nextEdition: "bitcoinkonferencen-2027",
