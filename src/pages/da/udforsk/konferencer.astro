@@ -3,6 +3,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 import { conferences, conferenceEventSchema } from "../../../data/events";
 import ConferenceCountdown from "../../../components/conferences/ConferenceCountdown.astro";
 import AddToCalendar from "../../../components/conferences/AddToCalendar.astro";
+import ShareConference from "../../../components/conferences/ShareConference.astro";
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
@@ -31,6 +32,7 @@ const eventSchema = conferenceEventSchema("da");
   <section class="content-section">
     <p>Deltagelse i en Bitcoin-konference er en god måde at lære nyt, møde andre Bitcoinere samt i det hele taget få en fornemmelse af, hvad der rører sig i og omkring Bitcoin. Husk også at tjekke de satellitbegivenheder, som ofte finder sted før og efter det officielle program.</p>
     <p>Som så ofte kan man mange steder opnå rabat med rabatkoden <strong>"ENOGTYVE"</strong> — hold øje med 🎟️-markeringerne på konferencerne herunder.</p>
+    <p>Skal du med til en konference, eller vil du høre om andres erfaringer? Kig forbi emnet om konferencer i vores <a href="https://t.me/enogtyvedk/4404" target="_blank" rel="noopener noreferrer">Telegram-gruppe</a>.</p>
     <p>Efter at have deltaget i mange forskellige Bitcoin-konferencer er her et par anbefalinger:</p>
   </section>
 
@@ -38,7 +40,7 @@ const eventSchema = conferenceEventSchema("da");
     {sortedConferences.map((conf) => {
       const isPast = new Date(conf.endISO) < today;
       return (
-        <div class:list={["conference-card", { past: isPast }]}>
+        <div id={conf.id} class:list={["conference-card", { past: isPast }]}>
           <a href={conf.url} target="_blank" rel="noopener noreferrer" class="conference-image-link">
             <img src={conf.image} alt={conf.name} class="conference-image" />
           </a>
@@ -53,11 +55,17 @@ const eventSchema = conferenceEventSchema("da");
               {!isPast && <ConferenceCountdown conf={conf} lang="da" />}
             </div>
             <p class="conference-desc">{conf.description.da}</p>
+            {!conf.nextEdition && (
+              <p class="past-note" data-past-note data-pagefind-ignore hidden={!isPast}>
+                🔁 Mange konferencer vender tilbage – tjek konferencens hjemmeside for nyt om næste udgave.
+              </p>
+            )}
             <div class="conference-actions">
-              <a href={conf.url} target="_blank" rel="noopener noreferrer" class="conference-cta">
-                {conf.linkLabel.da} →
+              <a href={conf.url} target="_blank" rel="noopener noreferrer" class="conference-cta" data-past-label="Se konferencens hjemmeside →">
+                {isPast ? "Se konferencens hjemmeside" : conf.linkLabel.da} →
               </a>
               {!isPast && <AddToCalendar conf={conf} lang="da" />}
+              {!isPast && <ShareConference conf={conf} lang="da" />}
             </div>
             {conf.discount && (
               <p class="conference-discount">🎟️ {conf.discount.da}</p>
@@ -110,6 +118,16 @@ const eventSchema = conferenceEventSchema("da");
 
   .conference-card.past {
     opacity: 0.6;
+  }
+
+  /* Opened from a shared link (#conference-id): scroll in with a little air and highlight the card */
+  .conference-card {
+    scroll-margin-top: 1rem;
+  }
+
+  .conference-card:target {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary), 0 0 28px rgba(247, 147, 26, 0.2);
   }
 
   .conference-name-row {
@@ -188,6 +206,17 @@ const eventSchema = conferenceEventSchema("da");
     color: rgba(204, 204, 204, 0.7);
     margin: 0.25rem 0 0 0;
     flex-grow: 1;
+  }
+
+  .past-note {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: rgba(204, 204, 204, 0.75);
+    margin: 0;
+  }
+
+  .past-note[hidden] {
+    display: none;
   }
 
   .conference-actions {

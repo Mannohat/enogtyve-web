@@ -45,6 +45,9 @@ export interface Conference {
   location: { da: string; en: string };
   description: { da: string; en: string };
   linkLabel: { da: string; en: string };
+  /** id of the conference that continues this one (its description says so),
+   *  so the past card skips the generic "many conferences come back" note */
+  nextEdition?: string;
 }
 
 export const conferences: Conference[] = [
@@ -223,6 +226,7 @@ export const conferences: Conference[] = [
       en: "Held on 21 March 2026. A Danish Bitcoin conference — a one-day event that gives curious minds a chance to get an insight into what Bitcoin is and which challenges it can be the solution to. The conference returns in 2027 under the new name Bitcoinkonferencen.",
     },
     linkLabel: { da: "Se event", en: "See event" },
+    nextEdition: "bitcoinkonferencen-2027",
   },
 ];
 

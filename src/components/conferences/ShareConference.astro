@@ -1,0 +1,154 @@
+---
+/**
+ * Share button for a conference card. The message is the name, date, place and
+ * discount code, with a link to this card on enogtyve.org (the page scrolls to
+ * and highlights it). Phones and tablets get the native share sheet; elsewhere
+ * the message is copied to the clipboard.
+ */
+import type { Conference } from "../../data/events";
+import { localizedHref } from "../../i18n/routes";
+interface Props { conf: Conference; lang: "da" | "en" }
+const { conf, lang } = Astro.props;
+
+const t = {
+  da: { button: "Del", copied: "Kopieret!", aria: `Del ${conf.name}`, status: "Kopieret til udklipsholderen" },
+  en: { button: "Share", copied: "Copied!", aria: `Share ${conf.name}`, status: "Copied to clipboard" },
+}[lang];
+
+const date = conf.timeLocation[lang].split("·")[0].trim();
+const text = [
+  `${conf.name} · ${date} · ${conf.location[lang]}`,
+  ...(conf.discount ? [`🎟️ ${conf.discount[lang]}`] : []),
+].join("\n");
+const url = new URL(`${localizedHref("/da/udforsk/konferencer", lang)}/#${conf.id}`, Astro.site).href;
+---
+<button
+  type="button"
+  class="share-conference"
+  data-share-button
+  data-share-title={conf.name}
+  data-share-text={text}
+  data-share-url={url}
+  data-copied-status={t.status}
+  aria-label={t.aria}
+  data-pagefind-ignore
+>
+  <span class="share-label">📤 {t.button}</span>
+  <span class="share-copied" aria-hidden="true">✅ {t.copied}</span>
+</button>
+<span class="share-status" role="status" aria-live="polite" data-pagefind-ignore></span>
+
+<script>
+  // Touch devices get the share sheet (Signal, Telegram, Messages ...); on a
+  // computer copying the text is usually what people want
+  const preferShareSheet = window.matchMedia("(pointer: coarse)").matches;
+
+  function legacyCopy(value: string): boolean {
+    // Selecting the textarea steals focus: give it back so keyboard users stay put
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const area = document.createElement("textarea");
+    area.value = value;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    previous?.focus({ preventScroll: true });
+    return ok;
+  }
+
+  async function copy(value: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      return legacyCopy(value);
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-share-button]").forEach((button) => {
+    let resetTimer: number | undefined;
+    button.addEventListener("click", async () => {
+      const { shareTitle: title = "", shareText: text = "", shareUrl: url = "" } = button.dataset;
+      const data = { title, text, url };
+
+      if (preferShareSheet && navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+        try {
+          await navigator.share(data);
+          return;
+        } catch (error) {
+          if ((error as DOMException).name === "AbortError") return; // closed the share sheet
+          // Anything else: fall back to copying
+        }
+      }
+
+      if (await copy(`${text}\n${url}`)) {
+        const status = button.nextElementSibling;
+        if (status) status.textContent = button.dataset.copiedStatus ?? "";
+        button.classList.add("copied");
+        // A second click restarts the 2 seconds instead of being cut short by the first
+        clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          button.classList.remove("copied");
+          if (status) status.textContent = "";
+        }, 2000);
+      }
+    });
+  });
+</script>
+
+<style>
+  .share-conference {
+    display: inline-grid;
+    font: inherit;
+    cursor: pointer;
+    padding: 0.45rem 1.1rem;
+    background: transparent;
+    border: 1px solid rgba(247, 147, 26, 0.3);
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background 0.2s ease;
+  }
+
+  .share-conference[hidden] {
+    display: none;
+  }
+
+  .share-conference:hover {
+    background: rgba(247, 147, 26, 0.12);
+  }
+
+  .share-conference:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Both labels share one grid cell, so the button keeps its width when it says "Copied!" */
+  .share-label,
+  .share-copied {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+
+  .share-copied,
+  .share-conference.copied .share-label {
+    visibility: hidden;
+  }
+
+  .share-conference.copied .share-copied {
+    visibility: visible;
+  }
+
+  .share-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

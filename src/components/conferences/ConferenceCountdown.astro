@@ -49,6 +49,10 @@ const { conf, lang } = Astro.props;
           card.dataset.endedLive = startISO;
           card.querySelector<HTMLElement>("[data-past-badge]")?.removeAttribute("hidden");
           card.querySelector<HTMLElement>("[data-calendar-menu]")?.setAttribute("hidden", "");
+          card.querySelector<HTMLElement>("[data-share-button]")?.setAttribute("hidden", "");
+          card.querySelector<HTMLElement>("[data-past-note]")?.removeAttribute("hidden");
+          const cta = card.querySelector<HTMLElement>("[data-past-label]");
+          if (cta?.dataset.pastLabel) cta.textContent = cta.dataset.pastLabel;
         }
         return;
       }
@@ -67,11 +71,25 @@ const { conf, lang } = Astro.props;
     const list = document.querySelector(".conferences-list");
     if (list) {
       const firstBuiltPast = list.querySelector(".conference-card.past:not([data-ended-live])");
-      [...list.querySelectorAll<HTMLElement>(".conference-card[data-ended-live]")]
+      const ended = [...list.querySelectorAll<HTMLElement>(".conference-card[data-ended-live]")];
+      ended
         .sort((a, b) => (b.dataset.endedLive ?? "").localeCompare(a.dataset.endedLive ?? ""))
         .forEach((card) => list.insertBefore(card, firstBuiltPast));
+      // A shared link (#conference-id) was scrolled to before the cards moved
+      if (firstRun && ended.length > 0 && location.hash) {
+        let id = location.hash.slice(1);
+        try {
+          id = decodeURIComponent(id);
+        } catch {
+          // Malformed hash: look it up as-is
+        }
+        document.getElementById(id)?.scrollIntoView();
+      }
     }
+    firstRun = false;
   }
+
+  let firstRun = true;
 
   update();
   // A tab left open overnight catches up when it is shown again
