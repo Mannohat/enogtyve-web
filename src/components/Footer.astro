@@ -25,6 +25,14 @@ const privacyHref = isEn ? `/${lang}/privacypolicy` : `/${lang}/privatlivspoliti
 							alt="Enogtyve Logo"
 							width={420}
 							height={98}
+							class="logo-default"
+						/>
+						<Image
+							src="/images/logos/enogtyve_logo_jul.png"
+							alt="Enogtyve Logo"
+							width={420}
+							height={98}
+							class="logo-christmas"
 						/>
 					</a>
 				</div>
@@ -241,6 +249,19 @@ const privacyHref = isEn ? `/${lang}/privacypolicy` : `/${lang}/privatlivspoliti
 	.footer-section-logo img {
 		height: auto;
 		width: 210px;
+	}
+
+	/* December: Christmas logo, see the header */
+	.logo-christmas {
+		display: none;
+	}
+
+	:global(html[data-season="christmas"]) .logo-default {
+		display: none;
+	}
+
+	:global(html[data-season="christmas"]) .logo-christmas {
+		display: inline;
 	}
 
 	.footer-section h3 {

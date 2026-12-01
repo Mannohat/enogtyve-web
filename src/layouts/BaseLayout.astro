@@ -164,6 +164,11 @@ const structuredData = {
         <meta name="theme-color" content="#F7931A" />
         <title>{title} | Enogtyve</title>
         <link rel="icon" type="image/png" href="/favicon.png" />
+        <script is:inline>
+            // December: the header and footer show the Christmas logo. Decided in the
+            // visitor's browser (the site is only rebuilt on push), before the page is drawn.
+            if (new Date().getMonth() === 11) document.documentElement.dataset.season = "christmas";
+        </script>
         <link rel="canonical" href={canonicalURL} />
         <link rel="preconnect" href="https://cloud.umami.is" />
         <link rel="preconnect" href="https://btcpay.ideasarelikeflames.org" />

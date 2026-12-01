@@ -249,6 +249,15 @@ function getSwitchedPath(targetLang: "da" | "en"): string {
                     width={512}
                     height={120}
                     loading="eager"
+                    class="logo-default"
+                />
+                <Image
+                    src="/images/logos/enogtyve_logo_jul.png"
+                    alt="Enogtyve"
+                    width={512}
+                    height={120}
+                    loading="lazy"
+                    class="logo-christmas"
                 />
             </a>
 
@@ -467,6 +476,20 @@ function getSwitchedPath(targetLang: "da" | "en"): string {
         height: auto;
         width: auto;
         max-height: 60px;
+    }
+
+    /* December: Christmas logo (BaseLayout sets data-season on <html>). It is
+       lazy-loaded, so the rest of the year it stays hidden and is never downloaded. */
+    .logo-christmas {
+        display: none;
+    }
+
+    :global(html[data-season="christmas"]) .logo-default {
+        display: none;
+    }
+
+    :global(html[data-season="christmas"]) .logo-christmas {
+        display: inline;
     }
 
     /* Mobile menu toggle */
