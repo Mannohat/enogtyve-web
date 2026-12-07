@@ -113,7 +113,8 @@ function buildMenuItems(navLang: NavLang) {
             submenu: [
                 { label: labels.money, href: `/${hrefLang}/blog/penges-historie` },
                 { label: labels.bitcoin, href: `/${hrefLang}/blog/hvad-er-bitcoin` },
-                { label: "White Paper", href: `/pdf/bitcoin.pdf`, target: "_blank" },
+                // Danish pages get the Danish translation, English pages the original
+                { label: "White Paper", href: navLang === "da" ? `/pdf/bitcoin_dk.pdf` : `/pdf/bitcoin.pdf`, target: "_blank" },
                 { label: "Cypherpunk's Manifesto", href: `/pdf/cypherpunks-manifesto.pdf`, target: "_blank" },
                 { label: "FUD / Facts", href: `/${hrefLang}/velkommen/fud-facts` },
             ],
