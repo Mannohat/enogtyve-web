@@ -7,10 +7,20 @@ const ALLOWED_LABELS = ["ny-ressource"];
 
 const MAX_LENGTHS = { navn: 120, url: 500, kategori: 80, beskrivelse: 1000 };
 
+// The same checks as .github/scripts/insert-resource.mjs (which checks again and
+// is the real gate), so the visitor is told here instead of the workflow failing:
+// http(s) with a plain hostname (the parser decodes %-escapes in the host), no
+// user:password part and no "__" (build-plugin placeholders).
 function isValidUrl(s) {
   try {
     const u = new URL(s);
-    return u.protocol === "http:" || u.protocol === "https:";
+    return (
+      (u.protocol === "http:" || u.protocol === "https:") &&
+      /^[a-z0-9.-]+$/.test(u.hostname) &&
+      !u.username &&
+      !u.password &&
+      !u.href.includes("__")
+    );
   } catch {
     return false;
   }
@@ -43,8 +53,11 @@ export const handler = async function (event) {
   } catch {
     return { statusCode: 400, body: "Invalid JSON" };
   }
+  if (!payload || typeof payload !== "object") {
+    return { statusCode: 400, body: "Invalid JSON" };
+  }
 
-  const { navn, url, kategori, beskrivelse, labels } = payload;
+  const { navn, url, kategori, beskrivelse, labels, lang } = payload;
 
   // Validate required fields and lengths
   if (
@@ -56,7 +69,10 @@ export const handler = async function (event) {
     return { statusCode: 400, body: "Missing fields" };
   }
 
-  const fields = { navn: navn.trim(), url: url.trim(), kategori: kategori.trim(), beskrivelse: beskrivelse.trim() };
+  // Each field becomes one line, so a value cannot add its own "### ..." heading to
+  // the issue body (the workflow reads the fields by those headings)
+  const oneLine = (s) => s.replace(/\s+/g, " ").trim();
+  const fields = { navn: oneLine(navn), url: oneLine(url), kategori: oneLine(kategori), beskrivelse: oneLine(beskrivelse) };
 
   for (const [key, max] of Object.entries(MAX_LENGTHS)) {
     if (!fields[key]) return { statusCode: 400, body: `${key} is required` };
@@ -72,12 +88,19 @@ export const handler = async function (event) {
     ? labels.filter((l) => ALLOWED_LABELS.includes(l))
     : ALLOWED_LABELS;
 
+  // The description is in the language of the page the form was sent from. Pages
+  // loaded before the form sent lang fall back to the page address in Referer.
+  // The heading tells .github/scripts/insert-resource.mjs which language that is.
+  const referer = event.headers["referer"] || "";
+  const isEnglish = lang === "en" || (lang !== "da" && /^https?:\/\/[^/]+\/en(\/|$)/.test(referer));
+  const descHeading = isEnglish ? "Short description (in English)" : "Kort beskrivelse (på dansk)";
+
   const title = `[Ressource]: ${fields.navn}`.slice(0, 160);
   const body = [
     "### Navn på ressourcen", "", fields.navn, "",
     "### URL", "", fields.url, "",
     "### Kategori", "", fields.kategori, "",
-    "### Kort beskrivelse (på dansk)", "", fields.beskrivelse,
+    `### ${descHeading}`, "", fields.beskrivelse,
   ].join("\n");
 
   try {

@@ -23,7 +23,8 @@ jobs:
         with:
           node-version: 18
 
-      - name: Indsæt ressource i bookmarks.astro
+      - name: Indsæt ressource på bogmærkesiderne (da + en)
+        id: indsaet
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: node .github/scripts/insert-resource.mjs
@@ -43,7 +44,9 @@ jobs:
             **Issue:** ${{ github.event.issue.html_url }}
 
             ---
-            Gennemse kortet i `src/pages/da/faellesskab/bookmarks.astro` inden du merger.
+            Kortet er tilføjet på både den danske og den engelske bogmærkeside. Gennemse det i `src/pages/da/faellesskab/bookmarks.astro` og `src/pages/en/community/bookmarks.astro` inden du merger.
+
+            **Oversæt beskrivelsen:** den er skrevet på ${{ steps.indsaet.outputs.beskrivelse_sprog }}, så kortet i `${{ steps.indsaet.outputs.oversaet_fil }}` har samme tekst. Oversæt den til ${{ steps.indsaet.outputs.oversaet_til }} inden du merger.
           labels: |
             ny-ressource
             automatisk-pr
@@ -57,4 +60,18 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               body: '🤖 Tak for forslaget! En PR er automatisk blevet oprettet til gennemgang. Vi kigger på den hurtigst muligt.'
+            })
+
+      # Without this the person who suggested it never hears back when a step fails
+      # (for example a link the insert script refuses). The run log says why.
+      - name: Kommenter på issue hvis det fejler
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '🤖 Tak for forslaget! Det kunne ikke tilføjes automatisk, så vi kigger på det manuelt.'
             })
