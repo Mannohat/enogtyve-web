@@ -2,7 +2,7 @@
 import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 import { localizedHref } from "../../../i18n/routes";
 
-const links = [
+const links: { name: string; url: string; desc: string; icon: string; external: boolean; upcoming?: boolean }[] = [
   {
     name: "Bitcoin Bookmarks",
     url: localizedHref("/da/faellesskab/bookmarks", "en"),
@@ -12,28 +12,28 @@ const links = [
   },
   {
     name: "Bitcoin conferences",
-    url: "/en/explore/conferences",
+    url: "/en/explore/conferences/",
     desc: "Conferences where people interested from all over the world meet and share their thoughts and ideas.",
     icon: "🎤",
     external: false,
   },
   {
     name: "Bitcoin communities and meetups",
-    url: "/en/explore/communities-worldwide",
+    url: "/en/explore/communities-worldwide/",
     desc: "Communities and meetups around the world — you may be surprised by how many there are.",
     icon: "🤝",
     external: false,
   },
   {
     name: "Bitcoin circular economies",
-    url: "/en/explore/circular-economies",
+    url: "/en/explore/circular-economies/",
     desc: "Places where Bitcoin is already used as the preferred way to save and pay.",
     icon: "🔄",
     external: false,
   },
   {
     name: "Bitcoin products and services",
-    url: "/en/learn/bitcoin-products-and-services",
+    url: "/en/learn/bitcoin-products-and-services/",
     desc: "A wide range of established Bitcoin companies and services around the world.",
     icon: "🛠️",
     external: false,
@@ -94,7 +94,7 @@ const links = [
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section p {
@@ -151,13 +151,13 @@ const links = [
   .link-name {
     font-weight: 700;
     font-size: 1rem;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .link-desc {
     font-size: 0.85rem;
     line-height: 1.6;
-    color: rgba(204, 204, 204, 0.6);
+    color: var(--text-muted);
   }
 
   .link-arrow {

@@ -8,9 +8,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   lang="da"
 >
   <section class="nav-buttons">
-    <a href="/da/kom-igang/bitcoin-software" class="nav-btn">Bitcoin software</a>
-    <a href="/da/velkommen/fud-facts" class="nav-btn">FUD / FAKTA</a>
-    <a href="/da/laer-mere/bitcoin-blockchain" class="nav-btn">Bitcoin Blokkæden</a>
+    <a href="/da/kom-igang/bitcoin-software/" class="nav-btn">Bitcoin software</a>
+    <a href="/da/velkommen/fud-facts/" class="nav-btn">FUD / FAKTA</a>
+    <a href="/da/laer-mere/bitcoin-blockchain/" class="nav-btn">Bitcoin Blokkæden</a>
   </section>
 
   <section class="content-section">
@@ -39,7 +39,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <p>
       Hvis du endnu ikke har prøvet at udforske Bitcoins blokkæde, kan du se en
       oversigt over nogle værktøjer for det
-      <a href="/da/laer-mere/bitcoin-blockchain">her</a>. Hvis du vil åbne den nok mest
+      <a href="/da/laer-mere/bitcoin-blockchain/">her</a>. Hvis du vil åbne den nok mest
       populære blokudforsker i et nyt vindue, kan du klikke her:
       <a href="https://www.mempool.space/da" target="_blank" rel="noopener noreferrer">
         https://www.mempool.space
@@ -126,11 +126,13 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         yderligere information, der potentielt kan kompromittere dit privatliv.
       </li>
       <li>
-        <strong>Brug af mixere og privatlivsværktøjer:</strong> For at højne graden
-        af privatliv kan brugere benytte mixere eller CoinJoin-protokoller, der
-        blander transaktioner fra forskellige deltagere for at gøre det sværere
+        <strong>Brug af CoinJoin, Payjoin og privatlivsværktøjer:</strong> For at højne graden
+        af privatliv kan brugere benytte CoinJoin og Payjoin, der blander input
+        fra forskellige deltagere i samme transaktion for at gøre det sværere
         at spore deres oprindelse. Implementering af privatlivsværktøjer bliver
         afgørende for dem, der ønsker at sikre deres økonomiske privatliv.
+        Undgå tjenester, hvor du sender dine bitcoin til andre for at blive
+        "mixet". Børser kan afvise bitcoin, der har været igennem en mixer.
       </li>
     </ol>
   </section>
@@ -184,9 +186,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       <li><strong>Payjoin</strong></li>
       <li>
         <strong>
-          <a href="/da/laer-mere/liquid">Liquid</a>,
-          <a href="/da/laer-mere/lightning">Lightning</a> og
-          <a href="/da/laer-mere/ecash">E-cash</a>
+          <a href="/da/laer-mere/liquid/">Liquid</a>,
+          <a href="/da/laer-mere/lightning/">Lightning</a> og
+          <a href="/da/laer-mere/ecash/">E-cash</a>
         </strong>
       </li>
       <li><strong>Eget Bitcoin-knudepunkt</strong></li>
@@ -236,7 +238,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .content-section {
     margin-bottom: 2rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -312,7 +314,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   }
 
   .topic-list li strong {
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   @media (max-width: 567px) {

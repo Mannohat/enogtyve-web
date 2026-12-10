@@ -1,5 +1,6 @@
 ---
 import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
+import EmbedOnClick from "../../../components/EmbedOnClick.astro";
 ---
 
 <ResourcePageLayout
@@ -8,9 +9,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   lang="en"
 >
   <section class="nav-buttons">
-    <a href="/en/learn/lightning" class="nav-btn">The Lightning Network</a>
-    <a href="/en/get-started/hardware-wallets" class="nav-btn">Hardware wallet</a>
-    <a href="/en/get-started/bitcoin-storage" class="nav-btn">Bitcoin storage</a>
+    <a href="/en/learn/lightning/" class="nav-btn">The Lightning Network</a>
+    <a href="/en/get-started/hardware-wallets/" class="nav-btn">Hardware wallet</a>
+    <a href="/en/get-started/bitcoin-storage/" class="nav-btn">Bitcoin storage</a>
   </section>
 
   <section class="content-section">
@@ -41,11 +42,11 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <div class="feature-block reverse">
       <div class="feature-text">
         <p>
-          By accepting bitcoin as payment, you gain increased visibility, no
-          chargebacks, and — since only a very small share of your customers will
-          likely choose this form of payment for now — the need to convert your
-          bitcoin to local currency is probably quite small. A strategy that has
-          proven very good for many over the years.
+          By accepting bitcoin as payment, you gain increased visibility and no
+          chargebacks. Since only a small share of your customers will likely
+          pay with bitcoin, the amounts will probably be small to begin with.
+          You can choose to convert them to local currency right away or to keep
+          some of them as bitcoin – but remember that the value can swing a lot.
         </p>
       </div>
       <div class="feature-image">
@@ -58,33 +59,41 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   </section>
 
   <section class="content-section">
+    <p class="cta-text" role="note">
+      <strong>Accounting and VAT:</strong> Record the sale in Danish kroner at
+      the exchange rate of the day. VAT applies as with any other sale. Gains or
+      losses on bitcoin you keep have tax consequences. Talk to your
+      accountant, and read more at
+      <a href="https://skat.dk" target="_blank" rel="noopener noreferrer">skat.dk</a>.
+    </p>
+  </section>
+
+  <section class="content-section">
     <h2>See Bitcoin in practice</h2>
     <div class="video-grid">
       <div class="video-card">
-        <div class="video-embed">
-          <iframe
-            src="https://www.youtube.com/embed/PO2EsDytwjY"
-            title="Bitcoin payment on Madeira"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </div>
+        <EmbedOnClick
+          provider="YouTube"
+          src="https://www.youtube-nocookie.com/embed/PO2EsDytwjY"
+          title="Bitcoin payment on Madeira"
+          lang="en"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullscreen
+        />
         <p class="video-caption">
           Joe shows how several shops and others accept bitcoin as payment on the
           Portuguese island of Madeira.
         </p>
       </div>
       <div class="video-card">
-        <div class="video-embed">
-          <iframe
-            src="https://www.youtube.com/embed/s2vrtAGlG1Y"
-            title="Bitcoin City in Arnhem, Netherlands"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </div>
+        <EmbedOnClick
+          provider="YouTube"
+          src="https://www.youtube-nocookie.com/embed/s2vrtAGlG1Y"
+          title="Bitcoin City in Arnhem, Netherlands"
+          lang="en"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullscreen
+        />
         <p class="video-caption">
           Watch a video about Bitcoin City in Arnhem, Netherlands, where you can
           use bitcoin as payment in many places.
@@ -106,9 +115,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <h2>Lightning Wallets</h2>
     <p>
       There are many good
-      <a href="/en/learn/lightning-wallets"><strong>Lightning Wallets</strong></a>, and
+      <a href="/en/learn/lightning-wallets/"><strong>Lightning Wallets</strong></a>, and
       you can see a list with a short description of the most well-regarded ones
-      <a href="/en/learn/lightning-wallets">on this page</a>. All of them can be used to
+      <a href="/en/learn/lightning-wallets/">on this page</a>. All of them can be used to
       receive bitcoin as payment, and for many smaller businesses some of these
       will be sufficient.
     </p>
@@ -121,29 +130,28 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
   <section class="content-section">
     <h2>Payment solutions</h2>
+    <p class="referral-note">
+      Some links are referral links: ENOGTYVE may earn a small commission at no extra cost to you. It does not affect what we recommend.
+    </p>
 
     <div class="solution-card">
-      <a href="https://swiss-bitcoin-pay.ch/?refCode=ENOGTYVE" target="_blank" rel="noopener noreferrer" class="solution-image">
+      <a href="https://sattle.me/?refCode=ENOGTYVE" target="_blank" rel="sponsored noopener noreferrer" class="solution-image">
         <img
-          src="/images/logos/swissbitcoinpay_w.png"
-          alt="Swiss Bitcoin Pay"
+          src="/images/logos/sattle-me_w.svg"
+          alt="sattle.me"
         />
       </a>
       <div class="solution-text">
         <p>
-          Swiss Bitcoin Pay is a service that makes it easy to receive payment via
+          sattle.me (formerly Swiss Bitcoin Pay) is a service that makes it easy to receive payment via
           bitcoin, either on-chain, via Lightning, or both. You can be up and
           running right away, it's incredibly easy to set up, and it has good
           options for integrations and more.
         </p>
         <p>
-          Use the discount code "<strong>enogtyve</strong>" for 0% fees for the
-          first 3 months.
-        </p>
-        <p>
           <strong>
-            <a href="https://swiss-bitcoin-pay.ch/?refCode=ENOGTYVE" target="_blank" rel="noopener noreferrer">
-              Click here to go to Swiss Bitcoin Pay →
+            <a href="https://sattle.me/?refCode=ENOGTYVE" target="_blank" rel="sponsored noopener noreferrer">
+              Click here to go to sattle.me →
             </a>
           </strong>
         </p>
@@ -151,7 +159,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     </div>
 
     <div class="solution-card">
-      <a href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0" target="_blank" rel="noopener noreferrer" class="solution-image">
+      <a href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0" target="_blank" rel="sponsored noopener noreferrer" class="solution-image">
         <img
           src="/images/logos/flash.png"
           alt="PaywithFlash"
@@ -167,7 +175,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         </p>
         <p>
           <strong>
-            <a href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0" target="_blank" rel="noopener noreferrer">
+            <a href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0" target="_blank" rel="sponsored noopener noreferrer">
               Click here to go to PaywithFlash →
             </a>
           </strong>
@@ -207,7 +215,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       loyalty, and more. Feel free to reach out to us if you're interested in a
       helping hand, or hop into the Telegram group
       <strong>
-        <a href="http://telegram.enogtyve.org" target="_blank" rel="noopener noreferrer">
+        <a href="https://telegram.enogtyve.org" target="_blank" rel="noopener noreferrer">
           telegram.enogtyve.org
         </a>
       </strong>
@@ -258,7 +266,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -271,6 +279,11 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
   .content-section p {
     margin-bottom: 1rem;
+  }
+
+  .referral-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
   }
 
   /* Feature blocks */
@@ -312,21 +325,6 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     border: 1px solid rgba(247, 147, 26, 0.1);
     border-radius: 12px;
     overflow: hidden;
-  }
-
-  .video-embed {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    overflow: hidden;
-  }
-
-  .video-embed iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
   }
 
   .video-caption {

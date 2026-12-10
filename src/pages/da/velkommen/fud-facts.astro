@@ -5,8 +5,8 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Er Bitcoin en boble?", "acceptedAnswer": { "@type": "Answer", "text": "Trods gentagne prisfald har Bitcoins overordnede tendens været konsekvent opadgående. Kritikere, der har erklæret bitcoin for død efter hver markedscyklus, har taget grueligt fejl." } },
-    { "@type": "Question", "name": "Er Bitcoin for volatil?", "acceptedAnswer": { "@type": "Answer", "text": "Bitcoins volatilitet afspejler et frit marked uden handelspause, redningspakker eller statslig indblanding. I takt med adoptionen øges, falder volatiliteten." } },
+    { "@type": "Question", "name": "Er Bitcoin en boble?", "acceptedAnswer": { "@type": "Answer", "text": "Trods gentagne prisfald har Bitcoins langsigtede tendens indtil nu været opadgående, men det er ingen garanti for fremtiden. Kritikere, der har erklæret bitcoin for død efter hver markedscyklus, har taget grueligt fejl." } },
+    { "@type": "Question", "name": "Er Bitcoin for volatil?", "acceptedAnswer": { "@type": "Answer", "text": "Bitcoins volatilitet afspejler et frit marked uden handelspause, redningspakker eller statslig indblanding. Mange forventer, at volatiliteten falder, i takt med at adoptionen øges, men prisen kan stadig svinge meget." } },
     { "@type": "Question", "name": "Er Bitcoin understøttet af noget?", "acceptedAnswer": { "@type": "Answer", "text": "Bitcoin er understøttet af absolut knaphed og kryptografisk verificerbarhed — egenskaber der er mere robuste end noget fysisk aktiv." } },
     { "@type": "Question", "name": "Vil Bitcoin blive forældet?", "acceptedAnswer": { "@type": "Answer", "text": "Bitcoin repræsenterer opdagelsen af absolut knaphed. Som et netværk med 99,98% oppetid og milliarder i sikkerhed er det usandsynligt, at Bitcoin mister sin dominerende position." } },
     { "@type": "Question", "name": "Bruger Bitcoin for meget energi?", "acceptedAnswer": { "@type": "Answer", "text": "Bitcoin-minedrift udnytter overskydende og strandet energi globalt. Det er en fleksibel energikøber, der hjælper med at udligne energifordelingen på verdensplan." } },
@@ -24,7 +24,7 @@ const faqSchema = {
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
 <ResourcePageLayout
   title="Bitcoin-myter og fakta"
@@ -32,9 +32,9 @@ const faqSchema = {
   lang="da"
 >
   <section class="nav-buttons">
-    <a href="/da/blog/penges-historie" class="nav-btn">Lidt om penge</a>
-    <a href="/da/blog/hvad-er-bitcoin" class="nav-btn">Lidt om Bitcoin</a>
-    <a href="/da/kom-igang/begreber-ord" class="nav-btn">Begreber og ord</a>
+    <a href="/da/blog/penges-historie/" class="nav-btn">Lidt om penge</a>
+    <a href="/da/blog/hvad-er-bitcoin/" class="nav-btn">Lidt om Bitcoin</a>
+    <a href="/da/kom-igang/begreber-ord/" class="nav-btn">Begreber og ord</a>
   </section>
 
   <section class="content-section">
@@ -57,8 +57,9 @@ const faqSchema = {
         <p>
           Gennem årene er Bitcoin ofte blevet kaldt en boble af forskellige
           mennesker. Trods at dens pris har haft flere betydelige fald, der
-          kunne have berettiget denne betegnelse, har den samlede tendens for
-          bitcoin været konsekvent opadgående.
+          kunne have berettiget denne betegnelse, har den langsigtede tendens
+          for bitcoin indtil nu været opadgående. Det er dog ingen garanti for,
+          hvordan prisen udvikler sig fremover.
         </p>
         <p>
           Kritikere, der har erklæret bitcoin for død efter hver
@@ -92,9 +93,9 @@ const faqSchema = {
           dette vil være en lineær proces.
         </p>
         <p>
-          I takt med at adoptionen af bitcoin øges, bliver den mindre risikabel,
-          og det potentielle opadgående afkast mindskes, hvilket fører til et
-          fald i volatilitet.
+          Mange forventer, at volatiliteten falder, i takt med at flere tager
+          bitcoin i brug og markedet vokser. Men prisen kan stadig svinge meget –
+          også nedad.
         </p>
       </div>
     </details>
@@ -556,7 +557,7 @@ const faqSchema = {
   .content-section {
     margin-bottom: 2rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section a {
@@ -625,7 +626,7 @@ const faqSchema = {
     display: inline-block;
     padding: 0.2rem 0.6rem;
     background: rgba(220, 53, 69, 0.15);
-    color: #dc3545;
+    color: #ff6b6b;
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -637,13 +638,13 @@ const faqSchema = {
   .fud-title {
     font-weight: 600;
     font-size: 0.95rem;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .fakta-body {
     padding: 0 1.25rem 1.25rem 1.25rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
     border-top: 1px solid rgba(247, 147, 26, 0.1);
     margin-top: 0;
     padding-top: 1rem;
@@ -653,7 +654,7 @@ const faqSchema = {
     display: inline-block;
     padding: 0.2rem 0.6rem;
     background: rgba(40, 167, 69, 0.15);
-    color: #28a745;
+    color: #4ade80;
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;

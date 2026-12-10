@@ -8,9 +8,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   lang="en"
 >
   <section class="nav-buttons">
-    <a href="/en/learn/lightning" class="nav-btn">The Lightning Network</a>
-    <a href="/en/learn/liquid" class="nav-btn">Liquid</a>
-    <a href="/en/learn/ecash" class="nav-btn">eCash</a>
+    <a href="/en/learn/lightning/" class="nav-btn">The Lightning Network</a>
+    <a href="/en/learn/liquid/" class="nav-btn">Liquid</a>
+    <a href="/en/learn/ecash/" class="nav-btn">eCash</a>
   </section>
 
   <section class="content-section links-section">
@@ -25,7 +25,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <h2>What is Ark?</h2>
     <p>
       Ark is a transaction-batching protocol for Bitcoin, developed by Ark Labs. The protocol makes it possible to carry out off-chain transactions while users retain full self-custody of their funds. At the core of Ark are <strong>Virtual UTXOs (VTXOs)</strong> — off-chain representations of bitcoin
-      <a href="/en/learn/bitcoin-blockchain">UTXOs</a> — coordinated by an operator called an <strong>Ark Service Provider (ASP)</strong>.
+      <a href="/en/learn/bitcoin-blockchain/">UTXOs</a> — coordinated by an operator called an <strong>Ark Service Provider (ASP)</strong>.
     </p>
     <p>
       The ASP aggregates users&apos; off-chain activity and bundles it into periodic on-chain <strong>commitment transactions</strong>. Each commitment transaction contains one or more <strong>batches</strong> that specify a tree of VTXOs (a Virtual Transaction Tree, VTXT). The result is a system with a minimal on-chain footprint: no matter how many off-chain transactions take place, the on-chain cost is O(1) per round.
@@ -53,9 +53,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   </section>
 
   <section class="content-section">
-    <h2>Ark compared with the <a href="/en/learn/lightning">Lightning Network</a></h2>
+    <h2>Ark compared with the <a href="/en/learn/lightning/">Lightning Network</a></h2>
     <p>
-      The <a href="/en/learn/lightning">Lightning Network</a>, described by
+      The <a href="/en/learn/lightning/">Lightning Network</a>, described by
       <a href="/pdf/lightning-network-paper.pdf" target="_blank" rel="noopener noreferrer">Poon and Dryja (2016, PDF)</a>, is a network of bilateral payment channels. Two parties lock funds in a 2-of-2 multisig Funding Transaction and create Commitment Transactions off-chain that represent the current balance. Payments to third parties are sent through the network via Hashed Timelock Contracts (HTLCs) with decreasing timelocks.
     </p>
 
@@ -136,9 +136,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   </section>
 
   <section class="content-section">
-    <h2>Ark compared with <a href="/en/learn/liquid">Liquid</a></h2>
+    <h2>Ark compared with <a href="/en/learn/liquid/">Liquid</a></h2>
     <p>
-      <a href="/en/learn/liquid">Liquid</a> is a <strong>sidechain</strong> developed by Blockstream. It's a separate blockchain network with its own consensus mechanism, connected to Bitcoin via a two-way peg administered by a <strong>federation</strong> of functionaries.
+      <a href="/en/learn/liquid/">Liquid</a> is a <strong>sidechain</strong> developed by Blockstream. It's a separate blockchain network with its own consensus mechanism, connected to Bitcoin via a two-way peg administered by a <strong>federation</strong> of functionaries.
     </p>
 
     <h3>Custody model</h3>
@@ -207,19 +207,19 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       The three protocols aren't competitors but complementary layers in the Bitcoin ecosystem:
     </p>
     <p>
-      <strong><a href="/en/learn/bitcoin-blockchain">Bitcoin L1</a></strong> is the settlement layer — the secure, decentralized foundation. All three protocols ultimately settle to L1.
+      <strong><a href="/en/learn/bitcoin-blockchain/">Bitcoin L1</a></strong> is the settlement layer — the secure, decentralized foundation. All three protocols ultimately settle to L1.
     </p>
     <p>
-      <strong><a href="/en/learn/lightning">Lightning</a></strong> is the routing layer — optimized for fast payments across a large network via HTLCs and multi-hop channels. Lightning's network effect (businesses, wallets, exchanges) is its biggest strength.
+      <strong><a href="/en/learn/lightning/">Lightning</a></strong> is the routing layer — optimized for fast payments across a large network via HTLCs and multi-hop channels. Lightning's network effect (businesses, wallets, exchanges) is its biggest strength.
     </p>
     <p>
       <strong>Ark</strong> is the onboarding and balance layer — optimized for a simple user experience without channel management. Ark can work together with Lightning via swap services like <a href="https://boltz.exchange" target="_blank" rel="noopener noreferrer">Boltz</a>, which convert between VTXOs and Lightning payments.
     </p>
     <p>
-      <strong><a href="/en/learn/liquid">Liquid</a></strong> is the institutional settlement layer — optimized for traders and exchanges that need fast, confidential settlement with Confidential Transactions.
+      <strong><a href="/en/learn/liquid/">Liquid</a></strong> is the institutional settlement layer — optimized for traders and exchanges that need fast, confidential settlement with Confidential Transactions.
     </p>
     <p>
-      In practice, a user can hold their balance in Ark (simple self-custody, no channel management), pay via <a href="/en/learn/lightning">Lightning</a> (universal compatibility with businesses), and use <a href="/en/learn/liquid">Liquid</a> for larger trades with confidentiality. Wallets like BlueWallet integrate Ark under the hood while the user sees standard Lightning invoices (lnbc) — the compatibility layer stays the same, but the self-custody model improves.
+      In practice, a user can hold their balance in Ark (simple self-custody, no channel management), pay via <a href="/en/learn/lightning/">Lightning</a> (universal compatibility with businesses), and use <a href="/en/learn/liquid/">Liquid</a> for larger trades with confidentiality. Wallets like BlueWallet integrate Ark under the hood while the user sees standard Lightning invoices (lnbc) — the compatibility layer stays the same, but the self-custody model improves.
     </p>
   </section>
 
@@ -230,7 +230,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     </p>
     <p>
       <strong>VTXO expiry is a real risk.</strong> Users who hold Ark balances need to understand that their VTXOs expire. Wallets should communicate this clearly and preferably handle renewal automatically. Passive long-term storage is not Ark's purpose — for that, you should use
-      <a href="/en/get-started/bitcoin-storage">on-chain cold storage</a>.
+      <a href="/en/get-started/bitcoin-storage/">on-chain cold storage</a>.
     </p>
     <p>
       <strong>Naming matters.</strong> Calling an Ark-based wallet a &quot;Lightning wallet&quot; is technically imprecise and can create false expectations for the user — especially around the expiry of funds.
@@ -239,16 +239,16 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
   <section class="content-section links-section">
     <p>
-      <a href="/en/learn/lightning"><strong>The Lightning Network →</strong></a>
+      <a href="/en/learn/lightning/"><strong>The Lightning Network →</strong></a>
     </p>
     <p>
-      <a href="/en/learn/liquid"><strong>The Liquid Network →</strong></a>
+      <a href="/en/learn/liquid/"><strong>The Liquid Network →</strong></a>
     </p>
     <p>
-      <a href="/en/learn/ecash"><strong>eCash →</strong></a>
+      <a href="/en/learn/ecash/"><strong>eCash →</strong></a>
     </p>
     <p>
-      <a href="/en/learn/bitcoin-blockchain"><strong>The Bitcoin Blockchain →</strong></a>
+      <a href="/en/learn/bitcoin-blockchain/"><strong>The Bitcoin Blockchain →</strong></a>
     </p>
   </section>
 
@@ -285,7 +285,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {

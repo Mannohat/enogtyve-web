@@ -7,8 +7,6 @@ tags: ["penge", "inflation", "bitcoin", "økonomi", "cantillon"]
 language: "da"
 ---
 
-# En Verden Med Faldende Priser
-
 **En opadgående trend ser jeg i folk, som brokker sig over konstante prisstigninger - og det er helt på sit rette!**
 
 **Desværre peger alt for mange mennesker den forkerte vej. Alt for mange udpeger forskellige ideologier, personer, partier osv., som værende årsagen. Desværre skal vi bare grave endnu dybere end det, så lad mig give dig et overblik.**
@@ -322,3 +320,5 @@ Sååå - for at runde af:
 *Dette blogindlæg er skrevet af @barekev*
 
 Du kan følge @barekev på Nostr: https://primal.net/barekev og ellers se [https://linktr.ee/barekev](https://linktr.ee/barekev)
+
+**Redaktionens note:** Dette er et gæsteindlæg fra 2023, og det udtrykker forfatterens egne holdninger. Bitcoin har også sine egne risici: Prisen kan svinge meget, og du kan miste dine bitcoin, hvis du mister din backup eller bliver snydt. Regnestykket om prisen er et tankeeksperiment og ikke en forudsigelse. Køb kun for penge, du kan undvære.

@@ -22,7 +22,7 @@ const sortedConferences = [...conferences].sort((a, b) => {
 const eventSchema = conferenceEventSchema("en");
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(eventSchema)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(eventSchema)} />
 
 <ResourcePageLayout
   title="Bitcoin conferences"
@@ -37,12 +37,13 @@ const eventSchema = conferenceEventSchema("en");
   </section>
 
   <section class="conferences-list">
-    {sortedConferences.map((conf) => {
+    {sortedConferences.map((conf, i) => {
       const isPast = new Date(conf.endISO) < today;
+      // Only the first card is on screen at load (desktop); later images load as they scroll in
       return (
         <div id={conf.id} class:list={["conference-card", { past: isPast }]}>
           <a href={conf.url} target="_blank" rel="noopener noreferrer" class="conference-image-link">
-            <img src={conf.image} alt={conf.name} class="conference-image" />
+            <img src={conf.image} alt={conf.name} class="conference-image" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
           </a>
           <div class="conference-content">
             <div class="conference-name-row">
@@ -87,7 +88,7 @@ const eventSchema = conferenceEventSchema("en");
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section p {
@@ -116,7 +117,8 @@ const eventSchema = conferenceEventSchema("en");
     border-color: rgba(247, 147, 26, 0.3);
   }
 
-  .conference-card.past {
+  /* Past events: dim only the picture, so the text stays readable */
+  .conference-card.past .conference-image {
     opacity: 0.6;
   }
 
@@ -181,7 +183,7 @@ const eventSchema = conferenceEventSchema("en");
   .conference-name {
     font-size: 1.2rem;
     font-weight: 700;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
     margin: 0;
     border-bottom: none;
     padding-bottom: 0;
@@ -196,14 +198,14 @@ const eventSchema = conferenceEventSchema("en");
   .conference-date,
   .conference-location {
     font-size: 0.82rem;
-    color: rgba(204, 204, 204, 0.6);
+    color: var(--text-muted);
     font-weight: 600;
   }
 
   .conference-desc {
     font-size: 0.88rem;
     line-height: 1.7;
-    color: rgba(204, 204, 204, 0.7);
+    color: var(--text-muted);
     margin: 0.25rem 0 0 0;
     flex-grow: 1;
   }
@@ -261,7 +263,7 @@ const eventSchema = conferenceEventSchema("en");
     border: 1px solid rgba(247, 147, 26, 0.12);
     border-radius: 10px;
     text-align: center;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .overview-note p {

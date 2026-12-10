@@ -23,26 +23,37 @@ body:
     id: kategori
     attributes:
       label: Kategori
+      # Same list and order as CATEGORIES in netlify/functions/create-issue.js
       options:
         - Essentielt
-        - Nyheder
         - Lær om Bitcoin
+        - Bøger
+        - Tutorials
+        - Podcasts
+        - Film & dokumentarer
+        - Nyheder
         - Blockchain
         - Price tickers
+        - Wallets
+        - Hardware Wallets
         - Lightning
         - Liquid
         - eCash
         - Ark
-        - Wallets
-        - Podcasts
-        - Tutorials
-        - Bøger
-        - Musik
+        - Node & Infrastruktur
+        - Køb Bitcoin
+        - Optjen Bitcoin
+        - Mining
+        - Konferencer
+        - Mød andre Bitcoiners
         - Værktøjer
-        - Film & dokumentarer
-        - Andre ressourcer
+        - Musik
         - Kunst & kultur
+        - Underholdning
+        - Helbred og Velvære
+        - Handel
         - Merch & shops
+        - Andre ressourcer
         - NOSTR
     validations:
       required: true

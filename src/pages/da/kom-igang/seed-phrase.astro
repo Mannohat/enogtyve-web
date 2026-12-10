@@ -12,6 +12,10 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     <p><strong>Gendannelsesord eller "Seed Phrase"</strong> er en række ord, der genererer en privat nøgle og bruges typisk som en backup. <a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki" target="_blank" rel="noopener noreferrer">BIP39</a> er en standard for generering af disse gendannelsesord og bruges til at generere og sikkerhedskopiere kryptografiske nøgler. Standarden definerer en metode til at konvertere en tilfældig sekvens af bytes til en liste med let huskbare ord, også kaldet mnemonic seed phrase. En typisk BIP39 mnemonic sætning består af 12, 15, 18, 21 eller 24 ord, hvor 12 eller 24 ord er det mest anvendte.</p>
   </section>
 
+  <div class="warning-box" role="note">
+    <p><strong>Pas på svindel:</strong> Ingen fra ENOGTYVE, producenten af din hardware wallet eller andre vil nogensinde bede dig om dine gendannelsesord. Skriv dem aldrig ind på en telefon, computer eller hjemmeside. Admins i vores Telegram-gruppe skriver aldrig privat til dig først. Får du en privat besked med tilbud om hjælp, er det svindel.</p>
+  </div>
+
   <section class="content-section">
     <h2>Sådan fungerer det</h2>
     <ol class="process-list">
@@ -54,7 +58,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
   <section class="content-section">
     <h2>Generering af gendannelsesord</h2>
-    <p>Alle disse informationer som fremgår i eksemplerne er kritiske for sikkerheden af dine bitcoin, og det er meget vigtigt at andre ikke får kendskab til nogle af de informationer. Det anbefales derfor også at disse informationer aldrig er i berøring med enheder der har adgang til internettet. Ved at generere dine gendannelsesord med en <a href="/da/kom-igang/hardware-wallets">bitcoin tegnebog / hardware wallet</a> som udelukkende er konstrueret til det formål, opnår du god sikkerhed.</p>
+    <p>Alle disse informationer som fremgår i eksemplerne er kritiske for sikkerheden af dine bitcoin, og det er meget vigtigt at andre ikke får kendskab til nogle af de informationer. Det anbefales derfor også at disse informationer aldrig er i berøring med enheder der har adgang til internettet. Ved at generere dine gendannelsesord med en <a href="/da/kom-igang/hardware-wallets/">bitcoin tegnebog / hardware wallet</a> som udelukkende er konstrueret til det formål, opnår du god sikkerhed.</p>
   </section>
 
   <section class="content-section">
@@ -77,6 +81,10 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
       </a>
     </div>
   </section>
+
+  <div class="warning-box" role="note">
+    <p><strong>Dit eget ansvar:</strong> Vores guider er generel information og ikke personlig rådgivning. Du har selv ansvaret for dine bitcoin og din backup – prøv altid først med et lille beløb.</p>
+  </div>
 
   <a href="#" class="back-to-top">
     ↑ Tilbage til toppen
@@ -235,4 +243,22 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     opacity: 0.7;
   }
 
+  .warning-box {
+    background: rgba(247, 147, 26, 0.1);
+    border-left: 4px solid var(--primary);
+    padding: var(--space-md);
+    margin-bottom: 3rem;
+    border-radius: 4px;
+    line-height: 1.7;
+  }
+
+  .warning-box p {
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .warning-box {
+      padding: 1rem;
+    }
+  }
 </style>

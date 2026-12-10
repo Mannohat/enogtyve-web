@@ -24,7 +24,7 @@ const sortedPosts = blogPosts.sort((a, b) =>
       <div class="posts-grid">
         {sortedPosts.map(post => (
           <article class="post-card">
-            <a href={`/da/blog/${post.slug.replace('da/', '')}`} class="card-link">
+            <a href={`/da/blog/${post.slug.replace('da/', '')}/`} class="card-link">
               <h2>{post.data.title}</h2>
               <p class="description">{post.data.description}</p>
               

@@ -1,5 +1,6 @@
 ---
 import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
+import EmbedOnClick from "../../../components/EmbedOnClick.astro";
 ---
 
 <ResourcePageLayout
@@ -8,9 +9,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   lang="da"
 >
   <section class="nav-buttons">
-    <a href="/da/laer-mere/lightning" class="nav-btn">Lightning-netværket</a>
-    <a href="/da/kom-igang/hardware-wallets" class="nav-btn">Hardware-tegnebog</a>
-    <a href="/da/kom-igang/opbevaring-af-bitcoin" class="nav-btn">Opbevaring af bitcoin</a>
+    <a href="/da/laer-mere/lightning/" class="nav-btn">Lightning-netværket</a>
+    <a href="/da/kom-igang/hardware-wallets/" class="nav-btn">Hardware-tegnebog</a>
+    <a href="/da/kom-igang/opbevaring-af-bitcoin/" class="nav-btn">Opbevaring af bitcoin</a>
   </section>
 
   <section class="content-section">
@@ -42,12 +43,12 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <div class="feature-block reverse">
       <div class="feature-text">
         <p>
-          Ved at acceptere bitcoin som betaling får du øget synlighed, ingen
-          chargebacks, og da der fortsat formentlig kun vil være en meget lille
-          del af dine kunder, der vil vælge denne form for betaling, så er
-          behovet for at veksle dine bitcoin til danske kroner nok ikke ret
-          stort. En strategi, der for mange igennem årene har vist sig at være
-          rigtig god.
+          Ved at acceptere bitcoin som betaling får du øget synlighed og ingen
+          chargebacks. Da det formentlig kun vil være en lille del af dine
+          kunder, der betaler med bitcoin, er beløbene nok små til at starte
+          med. Du kan vælge at veksle dem til danske kroner med det samme eller
+          at beholde nogle af dem som bitcoin – men husk, at værdien kan svinge
+          meget.
         </p>
       </div>
       <div class="feature-image">
@@ -60,33 +61,41 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   </section>
 
   <section class="content-section">
+    <p class="cta-text" role="note">
+      <strong>Regnskab og moms:</strong> Bogfør salget i kroner til dagskursen.
+      Der skal betales moms som ved andre salg. Kursgevinst eller -tab på
+      bitcoin, du beholder, har skattemæssige konsekvenser. Tal med din
+      revisor, og læs mere på
+      <a href="https://skat.dk" target="_blank" rel="noopener noreferrer">skat.dk</a>.
+    </p>
+  </section>
+
+  <section class="content-section">
     <h2>Se Bitcoin i praksis</h2>
     <div class="video-grid">
       <div class="video-card">
-        <div class="video-embed">
-          <iframe
-            src="https://www.youtube.com/embed/PO2EsDytwjY"
-            title="Bitcoin betaling på Madeira"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </div>
+        <EmbedOnClick
+          provider="YouTube"
+          src="https://www.youtube-nocookie.com/embed/PO2EsDytwjY"
+          title="Bitcoin betaling på Madeira"
+          lang="da"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullscreen
+        />
         <p class="video-caption">
           Joe viser, hvordan flere butikker mv. accepterer bitcoin som betaling
           på den portugisiske ø Madeira.
         </p>
       </div>
       <div class="video-card">
-        <div class="video-embed">
-          <iframe
-            src="https://www.youtube.com/embed/s2vrtAGlG1Y"
-            title="Bitcoin City i Arnhem, Holland"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </div>
+        <EmbedOnClick
+          provider="YouTube"
+          src="https://www.youtube-nocookie.com/embed/s2vrtAGlG1Y"
+          title="Bitcoin City i Arnhem, Holland"
+          lang="da"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullscreen
+        />
         <p class="video-caption">
           Se en video om Bitcoin City i Arnhem, Holland, hvor du kan bruge
           bitcoin som betaling mange steder.
@@ -108,9 +117,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <h2>Lightning Wallets</h2>
     <p>
       Der findes mange gode
-      <a href="/da/laer-mere/lightning-wallets"><strong>Lightning Wallets</strong></a>, og
+      <a href="/da/laer-mere/lightning-wallets/"><strong>Lightning Wallets</strong></a>, og
       du kan se en liste med en kort beskrivelse af de mest anerkendte
-      <a href="/da/laer-mere/lightning-wallets">her på siden</a>. Disse kan alle bruges til
+      <a href="/da/laer-mere/lightning-wallets/">her på siden</a>. Disse kan alle bruges til
       at modtage bitcoin som betaling, og for mange mindre virksomheder vil
       nogle af disse være tilstrækkelige.
     </p>
@@ -124,29 +133,28 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
   <section class="content-section">
     <h2>Betalingsløsninger</h2>
+    <p class="referral-note">
+      Nogle links er henvisningslinks: ENOGTYVE kan få en lille provision uden ekstra pris for dig. Det påvirker ikke, hvad vi anbefaler.
+    </p>
 
     <div class="solution-card">
-      <a href="https://swiss-bitcoin-pay.ch/?refCode=ENOGTYVE" target="_blank" rel="noopener noreferrer" class="solution-image">
+      <a href="https://sattle.me/?refCode=ENOGTYVE" target="_blank" rel="sponsored noopener noreferrer" class="solution-image">
         <img
-          src="/images/logos/swissbitcoinpay_w.png"
-          alt="Swiss Bitcoin Pay"
+          src="/images/logos/sattle-me_w.svg"
+          alt="sattle.me"
         />
       </a>
       <div class="solution-text">
         <p>
-          Swiss Bitcoin Pay er en service, der giver mulighed for nemt at
+          sattle.me (tidligere Swiss Bitcoin Pay) er en service, der giver mulighed for nemt at
           modtage betaling via bitcoin, enten on-chain, via Lightning eller
           begge dele. Du kan være i gang med det samme, og det er utroligt nemt
           at sætte op samt har gode muligheder for integrationer mv.
         </p>
         <p>
-          Brug rabatkoden "<strong>enogtyve</strong>" for 0 % gebyr de første 3
-          måneder.
-        </p>
-        <p>
           <strong>
-            <a href="https://swiss-bitcoin-pay.ch/?refCode=ENOGTYVE" target="_blank" rel="noopener noreferrer">
-              Klik her for at gå til Swiss Bitcoin Pay →
+            <a href="https://sattle.me/?refCode=ENOGTYVE" target="_blank" rel="sponsored noopener noreferrer">
+              Klik her for at gå til sattle.me →
             </a>
           </strong>
         </p>
@@ -154,7 +162,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     </div>
 
     <div class="solution-card">
-      <a href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0" target="_blank" rel="noopener noreferrer" class="solution-image">
+      <a href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0" target="_blank" rel="sponsored noopener noreferrer" class="solution-image">
         <img
           src="/images/logos/flash.png"
           alt="PaywithFlash"
@@ -170,7 +178,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         </p>
         <p>
           <strong>
-            <a href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0" target="_blank" rel="noopener noreferrer">
+            <a href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0" target="_blank" rel="sponsored noopener noreferrer">
               Klik her for at gå til PaywithFlash →
             </a>
           </strong>
@@ -211,7 +219,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       med kunder mv. Tag endelig fat i os, hvis du er interesseret i en
       hjælpende hånd, eller hop ind i Telegram-gruppen
       <strong>
-        <a href="http://telegram.enogtyve.org" target="_blank" rel="noopener noreferrer">
+        <a href="https://telegram.enogtyve.org" target="_blank" rel="noopener noreferrer">
           telegram.enogtyve.org
         </a>
       </strong>
@@ -262,7 +270,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -275,6 +283,11 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
   .content-section p {
     margin-bottom: 1rem;
+  }
+
+  .referral-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
   }
 
   /* Feature blocks */
@@ -316,21 +329,6 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     border: 1px solid rgba(247, 147, 26, 0.1);
     border-radius: 12px;
     overflow: hidden;
-  }
-
-  .video-embed {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    overflow: hidden;
-  }
-
-  .video-embed iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
   }
 
   .video-caption {

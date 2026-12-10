@@ -8,9 +8,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   lang="da"
 >
   <section class="nav-buttons">
-    <a href="/da/laer-mere/lightning" class="nav-btn">Lightning-netværket</a>
-    <a href="/da/laer-mere/liquid" class="nav-btn">Liquid</a>
-    <a href="/da/laer-mere/ecash" class="nav-btn">eCash</a>
+    <a href="/da/laer-mere/lightning/" class="nav-btn">Lightning-netværket</a>
+    <a href="/da/laer-mere/liquid/" class="nav-btn">Liquid</a>
+    <a href="/da/laer-mere/ecash/" class="nav-btn">eCash</a>
   </section>
 
   <section class="content-section links-section">
@@ -25,7 +25,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <h2>Hvad er Ark?</h2>
     <p>
       Ark er en transaktionsbatchings-protokol for Bitcoin, udviklet af Ark Labs. Protokollen gør det muligt at udføre off-chain transaktioner, mens brugerne bevarer fuld selvforvaring over deres midler. Kernen i Ark er <strong>Virtual UTXOs (VTXOs)</strong> — off-chain repræsentationer af bitcoin
-      <a href="/da/laer-mere/bitcoin-blockchain">UTXOs</a> — som koordineres af en operatør kaldet en <strong>Ark Service Provider (ASP)</strong>.
+      <a href="/da/laer-mere/bitcoin-blockchain/">UTXOs</a> — som koordineres af en operatør kaldet en <strong>Ark Service Provider (ASP)</strong>.
     </p>
     <p>
       ASP&apos;en samler brugernes off-chain aktivitet og samler den i periodiske on-chain <strong>commitment transactions</strong>. Hver commitment transaction indeholder en eller flere <strong>batches</strong>, der specificerer et træ af VTXOs (et Virtual Transaction Tree, VTXT). Resultatet er et system med minimalt on-chain aftryk: uanset hvor mange off-chain transaktioner der finder sted, er on-chain omkostningen O(1) per runde.
@@ -53,9 +53,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   </section>
 
   <section class="content-section">
-    <h2>Ark sammenlignet med <a href="/da/laer-mere/lightning">Lightning Network</a></h2>
+    <h2>Ark sammenlignet med <a href="/da/laer-mere/lightning/">Lightning Network</a></h2>
     <p>
-      <a href="/da/laer-mere/lightning">Lightning Network</a>, beskrevet af
+      <a href="/da/laer-mere/lightning/">Lightning Network</a>, beskrevet af
       <a href="/pdf/lightning-network-paper.pdf" target="_blank" rel="noopener noreferrer">Poon og Dryja (2016, PDF)</a>, er et netværk af bilaterale betalingskanaler. To parter låser midler i en 2-of-2 multisig Funding Transaction og opretter Commitment Transactions off-chain, der repræsenterer den aktuelle saldo. Betalinger til tredjeparter sendes gennem netværket via Hashed Timelock Contracts (HTLCs) med aftagende tidslåse.
     </p>
 
@@ -136,9 +136,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   </section>
 
   <section class="content-section">
-    <h2>Ark sammenlignet med <a href="/da/laer-mere/liquid">Liquid</a></h2>
+    <h2>Ark sammenlignet med <a href="/da/laer-mere/liquid/">Liquid</a></h2>
     <p>
-      <a href="/da/laer-mere/liquid">Liquid</a> er en <strong>sidechain</strong> udviklet af Blockstream. Det er et separat blockchain-netværk med sin egen konsensusmekanisme, forbundet til Bitcoin via en two-way peg administreret af en <strong>føderation</strong> af funktionærer.
+      <a href="/da/laer-mere/liquid/">Liquid</a> er en <strong>sidechain</strong> udviklet af Blockstream. Det er et separat blockchain-netværk med sin egen konsensusmekanisme, forbundet til Bitcoin via en two-way peg administreret af en <strong>føderation</strong> af funktionærer.
     </p>
 
     <h3>Forvaringsmodel</h3>
@@ -207,19 +207,19 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       De tre protokoller er ikke konkurrenter men komplementære lag i Bitcoin-økosystemet:
     </p>
     <p>
-      <strong><a href="/da/laer-mere/bitcoin-blockchain">Bitcoin L1</a></strong> er afviklingslaget — det sikre, decentraliserede fundament. Alle tre protokoller afvikler i sidste ende til L1.
+      <strong><a href="/da/laer-mere/bitcoin-blockchain/">Bitcoin L1</a></strong> er afviklingslaget — det sikre, decentraliserede fundament. Alle tre protokoller afvikler i sidste ende til L1.
     </p>
     <p>
-      <strong><a href="/da/laer-mere/lightning">Lightning</a></strong> er routinglaget — optimeret til hurtige betalinger på tværs af et stort netværk via HTLCs og multi-hop kanaler. Lightnings netværkseffekt (forretninger, wallets, børser) er den største styrke.
+      <strong><a href="/da/laer-mere/lightning/">Lightning</a></strong> er routinglaget — optimeret til hurtige betalinger på tværs af et stort netværk via HTLCs og multi-hop kanaler. Lightnings netværkseffekt (forretninger, wallets, børser) er den største styrke.
     </p>
     <p>
       <strong>Ark</strong> er tilslutnings- og saldolaget — optimeret til simpel brugeroplevelse uden kanalstyring. Ark kan samarbejde med Lightning via vekslingstjenester som <a href="https://boltz.exchange" target="_blank" rel="noopener noreferrer">Boltz</a>, der konverterer mellem VTXOs og Lightning-betalinger.
     </p>
     <p>
-      <strong><a href="/da/laer-mere/liquid">Liquid</a></strong> er det institutionelle afviklingslag — optimeret til handlende og børser der har brug for hurtig, fortrolig afvikling med Confidential Transactions.
+      <strong><a href="/da/laer-mere/liquid/">Liquid</a></strong> er det institutionelle afviklingslag — optimeret til handlende og børser der har brug for hurtig, fortrolig afvikling med Confidential Transactions.
     </p>
     <p>
-      I praksis kan en bruger holde sin saldo i Ark (simpel selvforvaring, ingen kanalstyring), betale via <a href="/da/laer-mere/lightning">Lightning</a> (universel kompatibilitet med forretninger), og bruge <a href="/da/laer-mere/liquid">Liquid</a> til større handler med fortrolighed. Wallets som BlueWallet integrerer Ark under overfladen, mens brugeren ser standard Lightning-invoices (lnbc) — kompatibilitetslaget forbliver det samme, men selvforvaringsmodellen forbedres.
+      I praksis kan en bruger holde sin saldo i Ark (simpel selvforvaring, ingen kanalstyring), betale via <a href="/da/laer-mere/lightning/">Lightning</a> (universel kompatibilitet med forretninger), og bruge <a href="/da/laer-mere/liquid/">Liquid</a> til større handler med fortrolighed. Wallets som BlueWallet integrerer Ark under overfladen, mens brugeren ser standard Lightning-invoices (lnbc) — kompatibilitetslaget forbliver det samme, men selvforvaringsmodellen forbedres.
     </p>
   </section>
 
@@ -230,7 +230,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     </p>
     <p>
       <strong>Udløb af VTXOs er en reel risiko.</strong> Brugere der holder Ark-saldi skal forstå at deres VTXOs udløber. Wallets bør kommunikere dette tydeligt og helst håndtere fornyelse automatisk. Passiv langtidsopbevaring er ikke Arks anvendelsesformål — til det bør man bruge
-      <a href="/da/kom-igang/opbevaring-af-bitcoin">cold storage on-chain</a>.
+      <a href="/da/kom-igang/opbevaring-af-bitcoin/">cold storage on-chain</a>.
     </p>
     <p>
       <strong>Navngivning er vigtig.</strong> At kalde en Ark-baseret wallet for en &quot;Lightning wallet&quot; er teknisk upræcis og kan skabe falske forventninger hos brugeren — især omkring udløb af midler.
@@ -239,16 +239,16 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
   <section class="content-section links-section">
     <p>
-      <a href="/da/laer-mere/lightning"><strong>Lightning-netværket →</strong></a>
+      <a href="/da/laer-mere/lightning/"><strong>Lightning-netværket →</strong></a>
     </p>
     <p>
-      <a href="/da/laer-mere/liquid"><strong>Liquid-netværket →</strong></a>
+      <a href="/da/laer-mere/liquid/"><strong>Liquid-netværket →</strong></a>
     </p>
     <p>
-      <a href="/da/laer-mere/ecash"><strong>eCash →</strong></a>
+      <a href="/da/laer-mere/ecash/"><strong>eCash →</strong></a>
     </p>
     <p>
-      <a href="/da/laer-mere/bitcoin-blockchain"><strong>Bitcoin-blokkæden →</strong></a>
+      <a href="/da/laer-mere/bitcoin-blockchain/"><strong>Bitcoin-blokkæden →</strong></a>
     </p>
   </section>
 
@@ -285,7 +285,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {

@@ -16,6 +16,9 @@ interface Props {
     /** false keeps the page out of the site search: Pagefind indexes only
      *  data-pagefind-body and skips pages without it */
     searchable?: boolean;
+    /** false leaves the Umami analytics script off the page (e.g. the WiFi
+     *  tool, which promises that nothing typed is sent anywhere) */
+    analytics?: boolean;
 }
 
 const {
@@ -27,6 +30,7 @@ const {
     author,
     lang = "da",
     searchable = true,
+    analytics = true,
 } = Astro.props;
 
 // Default social-share card (1200x630), language-aware. Pages/posts may
@@ -60,13 +64,15 @@ const tail =
 const daTail = currentLang === "en" ? enToDa[tail] ?? tail : tail;
 const enTail = daToEn[daTail];
 
-const daPath = !localeMatch
-    ? "https://enogtyve.org/da"
-    : `https://enogtyve.org/da${daTail === "/" ? "" : daTail}`;
+// Trailing slash: pages are served at the slash URL, and hreflang must point at
+// the final URL (no redirect). The 404 and /tools pages fall back to the homepage.
+const daPath = !localeMatch || tail === "/404"
+    ? "https://enogtyve.org/da/"
+    : `https://enogtyve.org/da${daTail === "/" ? "/" : daTail + "/"}`;
 const hasEnVersion = !!enTail && EN_LIVE.has(enTail);
 const enPath = enTail
-    ? `https://enogtyve.org/en${enTail === "/" ? "" : enTail}`
-    : "https://enogtyve.org/en";
+    ? `https://enogtyve.org/en${enTail === "/" ? "/" : enTail + "/"}`
+    : "https://enogtyve.org/en/";
 
 // Organization entity — referenced by @id from the page entity and linked to
 // the official channels via sameAs (helps Google build the brand entity).
@@ -134,7 +140,7 @@ if (localeMatch && tail !== "/") {
     if (sec && daSegs.length > 1 && sec.href.replace(/^\/da/, "") !== daTail) {
         crumbs.push({
             name: sec[lang],
-            url: `https://enogtyve.org${localizedHref(sec.href, lang)}/`,
+            url: `https://enogtyve.org${localizedHref(sec.href, lang)}`,
         });
     }
     crumbs.push({ name: title, url: canonicalURL });
@@ -153,6 +159,24 @@ const structuredData = {
     "@context": "https://schema.org",
     "@graph": [organization, pageEntity, ...(breadcrumb ? [breadcrumb] : [])],
 };
+
+// Donate dialog: screen-reader names and tooltip in the page language
+const supportText =
+    lang === "en"
+        ? {
+              close: "Close",
+              lower: "Lower amount",
+              higher: "Higher amount",
+              currency: "Currency",
+              payTitle: "Pay with BTCPay Server, a self-hosted bitcoin payment processor",
+          }
+        : {
+              close: "Luk",
+              lower: "Mindre beløb",
+              higher: "Større beløb",
+              currency: "Valuta",
+              payTitle: "Betal med BTCPay Server, en selvhostet betalingsløsning til bitcoin",
+          };
 ---
 
 <!doctype html>
@@ -163,16 +187,16 @@ const structuredData = {
         <meta name="description" content={description} />
         <meta name="theme-color" content="#F7931A" />
         <title>{title} | Enogtyve</title>
-        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <script is:inline>
             // December: the header and footer show the Christmas logo. Decided in the
             // visitor's browser (the site is only rebuilt on push), before the page is drawn.
             if (new Date().getMonth() === 11) document.documentElement.dataset.season = "christmas";
         </script>
-        <link rel="canonical" href={canonicalURL} />
-        <link rel="preconnect" href="https://cloud.umami.is" />
-        <link rel="preconnect" href="https://btcpay.ideasarelikeflames.org" />
-        <link rel="preconnect" href="https://mempool.space" />
+        {/* No canonical on the 404 pages: their URL is whatever was mistyped */}
+        {tail !== "/404" && <link rel="canonical" href={canonicalURL} />}
+        {analytics && <link rel="preconnect" href="https://cloud.umami.is" />}
 
         <!-- hreflang -->
         <link rel="alternate" hreflang="da" href={daPath} />
@@ -219,13 +243,17 @@ const structuredData = {
         />
 
         <!-- JSON-LD -->
-        <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-        <!-- Umami Analytics -->
-        <script
-            defer
-            src="https://cloud.umami.is/script.js"
-            data-website-id="ab69f237-947e-44f2-972f-ccdba2c4cd19"></script>
+        <!-- Umami Analytics: data-domains keeps local and deploy previews out of the stats -->
+        {analytics && (
+            <script
+                is:inline
+                defer
+                src="https://cloud.umami.is/script.js"
+                data-website-id="ab69f237-947e-44f2-972f-ccdba2c4cd19"
+                data-domains="enogtyve.org"></script>
+        )}
     </head>
     <body>
         <a href="#main" class="skip-link">{lang === "en" ? "Skip to content" : "Spring til indhold"}</a>
@@ -282,17 +310,23 @@ const structuredData = {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="supportModalTitle"
+                aria-describedby="supportModalDesc"
             >
-                <button class="close-btn" id="supportCloseBtn">&times;</button>
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="supportCloseBtn"
+                    aria-label={supportText.close}
+                >&times;</button>
 
-                <div class="icon-wrap">🧡</div>
+                <div class="icon-wrap" aria-hidden="true">🧡</div>
                 <h2 id="supportModalTitle">Proof of Heart</h2>
-                <p class="subtitle">{lang === "en" ? "Thank you for your support!" : "Tak for din opbakning!"}</p>
+                <p class="subtitle" id="supportModalDesc">{lang === "en" ? "Thank you for your support!" : "Tak for din opbakning!"}</p>
 
                 <div class="divider"></div>
 
                 <div class="btcpay-wrap">
-                    <div class="amount-label">{lang === "en" ? "Choose an amount" : "Vælg beløb"}</div>
+                    <label class="amount-label" for="support-amount">{lang === "en" ? "Choose an amount" : "Vælg beløb"}</label>
 
                     <form
                         method="POST"
@@ -307,19 +341,22 @@ const structuredData = {
                         <input
                             type="hidden"
                             name="browserRedirect"
-                            value="https://www.enogtyve.org"
+                            value={lang === "en" ? "https://enogtyve.org/en/" : "https://enogtyve.org/da/"}
                         />
                         <div class="btcpay-custom-container">
                             <div class="btcpay-custom">
                                 <button
                                     class="plus-minus"
                                     type="button"
+                                    aria-label={supportText.lower}
+                                    aria-controls="support-amount"
                                     data-type="-"
                                     data-step="21"
                                     data-min="21"
                                     data-max="21000">−</button
                                 >
                                 <input
+                                    id="support-amount"
                                     class="btcpay-input-price"
                                     type="number"
                                     name="price"
@@ -332,13 +369,15 @@ const structuredData = {
                                 <button
                                     class="plus-minus"
                                     type="button"
+                                    aria-label={supportText.higher}
+                                    aria-controls="support-amount"
                                     data-type="+"
                                     data-step="21"
                                     data-min="21"
                                     data-max="21000">+</button
                                 >
                             </div>
-                            <select name="currency">
+                            <select name="currency" aria-label={supportText.currency}>
                                 <option value="DKK" selected>DKK</option>
                                 <option value="USD">USD</option>
                                 <option value="GBP">GBP</option>
@@ -350,68 +389,121 @@ const structuredData = {
                             type="submit"
                             class="submit"
                             name="submit"
-                            title="Pay with BTCPay Server, a Self-Hosted Bitcoin Payment Processor"
+                            title={supportText.payTitle}
+                            aria-describedby="supportFootnote"
                         >
                             <span>{lang === "en" ? "Contribute with" : "Bidrag med"}</span>
+                            <!-- src is set when the dialog opens, so visitors who never
+                                 donate don't contact the BTCPay server -->
                             <img
-                                src="https://btcpay.ideasarelikeflames.org/img/paybutton/logo.svg"
+                                data-src="https://btcpay.ideasarelikeflames.org/img/paybutton/logo.svg"
                                 alt="BTCPay"
                             />
                         </button>
                     </form>
                 </div>
 
-                <span class="footnote">{lang === "en" ? "Powered by BTCPay Server" : "Drevet af BTCPay Server"}</span>
+                <span class="footnote" id="supportFootnote">{lang === "en" ? "Powered by BTCPay Server" : "Drevet af BTCPay Server"}</span>
             </div>
         </div>
         <script is:inline>
-            function openSupport() {
-                const overlay = document.getElementById("supportOverlay");
-                overlay.classList.add("active");
-                // Store previously focused element and move focus into modal
-                overlay._previousFocus = document.activeElement;
-                document.getElementById("supportCloseBtn").focus();
-                // Trap focus inside modal
-                overlay.addEventListener("keydown", trapFocus);
-            }
+            // Donate dialog. The header heart, the footer and the support pages
+            // open it with onclick="openSupport()". While it is open, focus stays
+            // inside, Escape closes it and the page behind is inert; on close,
+            // focus returns to the button that opened it.
+            (function () {
+                var overlay = document.getElementById("supportOverlay");
+                var modal = overlay.querySelector(".support-modal");
+                var closeBtn = document.getElementById("supportCloseBtn");
+                var previousFocus = null;
+                var inertEls = [];
 
-            function closeSupport(e) {
-                if (!e || e.target === e.currentTarget) {
-                    const overlay = document.getElementById("supportOverlay");
-                    overlay.classList.remove("active");
-                    overlay.removeEventListener("keydown", trapFocus);
-                    // Restore focus
-                    if (overlay._previousFocus) overlay._previousFocus.focus();
+                function getFocusable() {
+                    var els = modal.querySelectorAll(
+                        'button:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+                    );
+                    return Array.prototype.filter.call(els, function (el) {
+                        return el.getClientRects().length > 0;
+                    });
                 }
-            }
 
-            function trapFocus(e) {
-                if (e.key !== "Tab") return;
-                const modal = document.querySelector(".support-modal");
-                const focusable = modal.querySelectorAll(
-                    'button, input, select, [tabindex]:not([tabindex="-1"])'
-                );
-                const first = focusable[0];
-                const last = focusable[focusable.length - 1];
-                if (e.shiftKey) {
-                    if (document.activeElement === first) {
+                function onKeydown(e) {
+                    if (e.key === "Escape") {
+                        closeSupport();
+                        return;
+                    }
+                    if (e.key !== "Tab") return;
+                    var focusable = getFocusable();
+                    if (!focusable.length) return;
+                    var first = focusable[0];
+                    var last = focusable[focusable.length - 1];
+                    var active = document.activeElement;
+                    if (!modal.contains(active)) {
+                        e.preventDefault();
+                        (e.shiftKey ? last : first).focus();
+                    } else if (e.shiftKey && active === first) {
                         e.preventDefault();
                         last.focus();
-                    }
-                } else {
-                    if (document.activeElement === last) {
+                    } else if (!e.shiftKey && active === last) {
                         e.preventDefault();
                         first.focus();
                     }
                 }
-            }
 
-            document.getElementById("supportOverlay").addEventListener("click", closeSupport);
-            document.getElementById("supportCloseBtn").addEventListener("click", () => closeSupport());
+                function openSupport() {
+                    if (overlay.classList.contains("active")) return;
+                    overlay.querySelectorAll("img[data-src]").forEach(function (img) {
+                        if (!img.getAttribute("src")) img.setAttribute("src", img.dataset.src);
+                    });
+                    // Safari does not focus a button on click, so fall back to
+                    // the element whose onclick called us
+                    var ev = window.event;
+                    previousFocus =
+                        ev && ev.currentTarget instanceof HTMLElement
+                            ? ev.currentTarget
+                            : document.activeElement;
+                    overlay.classList.add("active");
+                    // Everything else in <body> leaves the tab order and the
+                    // accessibility tree until the dialog closes
+                    Array.prototype.forEach.call(document.body.children, function (el) {
+                        if (el === overlay || el.hasAttribute("inert")) return;
+                        el.setAttribute("inert", "");
+                        inertEls.push(el);
+                    });
+                    closeBtn.focus();
+                    if (!modal.contains(document.activeElement)) {
+                        requestAnimationFrame(function () {
+                            closeBtn.focus();
+                        });
+                    }
+                    document.addEventListener("keydown", onKeydown);
+                }
 
-            document.addEventListener("keydown", function (e) {
-                if (e.key === "Escape") closeSupport();
-            });
+                function closeSupport() {
+                    if (!overlay.classList.contains("active")) return;
+                    overlay.classList.remove("active");
+                    document.removeEventListener("keydown", onKeydown);
+                    inertEls.forEach(function (el) {
+                        el.removeAttribute("inert");
+                    });
+                    inertEls = [];
+                    if (previousFocus && typeof previousFocus.focus === "function") {
+                        previousFocus.focus();
+                    }
+                    previousFocus = null;
+                }
+
+                window.openSupport = openSupport;
+                window.closeSupport = closeSupport;
+
+                // A click on the dimmed backdrop (not the card) closes it
+                overlay.addEventListener("click", function (e) {
+                    if (e.target === overlay) closeSupport();
+                });
+                closeBtn.addEventListener("click", function () {
+                    closeSupport();
+                });
+            })();
 
             document
                 .querySelectorAll(".btcpay-form .plus-minus")
@@ -465,6 +557,8 @@ const structuredData = {
         display: flex;
         align-items: center;
         gap: 0.5rem;
+        /* left: 50% would otherwise shrink the box to half the screen */
+        width: max-content;
         max-width: min(92vw, 460px);
         padding: 0.7rem 1rem;
         background: rgba(20, 20, 20, 0.96);

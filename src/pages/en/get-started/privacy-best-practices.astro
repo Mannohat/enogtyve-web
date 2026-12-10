@@ -9,7 +9,7 @@ import { localizedHref } from "../../../i18n/routes";
   lang="en"
 >
   <section class="nav-buttons">
-    <a href="/en/get-started/bitcoin-software" class="nav-btn">Bitcoin software</a>
+    <a href="/en/get-started/bitcoin-software/" class="nav-btn">Bitcoin software</a>
     <a href={localizedHref('/da/velkommen/fud-facts', 'en')} class="nav-btn">FUD / FACTS</a>
     <a href={localizedHref('/da/laer-mere/bitcoin-blockchain', 'en')} class="nav-btn">The Bitcoin Blockchain</a>
   </section>
@@ -121,11 +121,13 @@ import { localizedHref } from "../../../i18n/routes";
         could potentially compromise your privacy.
       </li>
       <li>
-        <strong>Using mixers and privacy tools:</strong> To increase the degree of
-        privacy, users can use mixers or CoinJoin protocols, which mix transactions
-        from different participants to make it harder to trace their origin.
+        <strong>Using CoinJoin, Payjoin and privacy tools:</strong> To increase the degree of
+        privacy, users can use CoinJoin and Payjoin, which mix inputs from different
+        participants in the same transaction to make it harder to trace their origin.
         Implementing privacy tools becomes crucial for those who want to secure
-        their financial privacy.
+        their financial privacy. Avoid services where you send your bitcoin to
+        someone else to have it "mixed". Exchanges may refuse bitcoin that has
+        been through a mixer.
       </li>
     </ol>
   </section>
@@ -228,7 +230,7 @@ import { localizedHref } from "../../../i18n/routes";
   .content-section {
     margin-bottom: 2rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -304,7 +306,7 @@ import { localizedHref } from "../../../i18n/routes";
   }
 
   .topic-list li strong {
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   @media (max-width: 567px) {

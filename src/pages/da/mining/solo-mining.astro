@@ -170,9 +170,8 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       <div class="info-row">
         <span class="info-label">Din statistik:</span>
         <span class="info-value">
-          <a href="https://pool.enogtyve.org/api/v1/users/bitcoinaddresse" target="_blank" rel="noopener noreferrer">
-            pool.enogtyve.org/api/v1/users/<em>bitcoinadresse</em>
-          </a>
+          <code>pool.enogtyve.org/api/v1/users/<em>bitcoinadresse</em></code>
+          <span class="info-note">(Erstat <em>bitcoinadresse</em> med den bitcoinadresse, du miner til, og indsæt adressen i din browser)</span>
         </span>
       </div>
       <div class="info-row">
@@ -192,11 +191,14 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       Husk, at du ofte kan opnå en rabat, hvis du indtaster
       <strong>rabatkoden "ENOGTYVE"</strong>, når du går til kassen.
     </p>
+    <p class="note referral-note">
+      Nogle links er henvisningslinks: ENOGTYVE kan få en lille provision uden ekstra pris for dig. Det påvirker ikke, hvad vi anbefaler.
+    </p>
     <div class="info-table">
       <div class="info-row">
         <span class="info-label">Den populære BitAxe m.fl.</span>
         <span class="info-value">
-          <a href="https://bitronics.store/?ref=1089" target="_blank" rel="noopener noreferrer">
+          <a href="https://bitronics.store/?ref=1089" target="_blank" rel="sponsored noopener noreferrer">
             <strong>Bitronics</strong>
           </a>
         </span>
@@ -204,7 +206,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       <div class="info-row">
         <span class="info-label">Varm op med Bitcoin Mining (Heatbit)</span>
         <span class="info-value">
-          <a href="https://heatbit.com/?ref=ENOGTYVE" target="_blank" rel="noopener noreferrer">
+          <a href="https://heatbit.com/?ref=ENOGTYVE" target="_blank" rel="sponsored noopener noreferrer">
             <strong>Heatbit</strong>
           </a>
         </span>
@@ -258,7 +260,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <p>
       <strong>
         Læs mere om Bitcoin Mining som opvarmning her:
-        <a href="/da/mining/mining-for-opvarmning">Mining for opvarmning</a>
+        <a href="/da/mining/mining-for-opvarmning/">Mining for opvarmning</a>
       </strong>
     </p>
   </section>
@@ -271,7 +273,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .content-section {
     margin-bottom: 2rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -327,7 +329,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .info-label {
     flex: 0 0 40%;
     font-weight: 500;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .info-value {

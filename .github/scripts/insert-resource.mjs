@@ -6,6 +6,11 @@
 // language of the page it was filled in on (netlify/functions/create-issue.js),
 // and the GitHub issue template is Danish. The card on the other page gets the
 // same text, and the step outputs say which page needs translating before merge.
+// The form puts the name and description in backticks (code spans, so GitHub
+// shows them as plain text); cleanText() removes them again.
+//
+// A link that is already on either page is refused (assertNotOnPage). On failure the
+// reason goes to the step output "fejl", which the workflow posts on the issue.
 //
 // Anyone can open an issue, so everything from it is untrusted, and it is written
 // into .astro source that is compiled to JavaScript and run at build time. Text in
@@ -116,17 +121,53 @@ function safeHref(url) {
     .replace(/&/g, "&amp;");
 }
 
+// Query parameters that pick the content (YouTube videos and playlists). Every
+// other parameter, such as ?ref=enogtyve, is ignored when looking for duplicates.
+const KEEP_PARAMS = new Set(["v", "list"]);
+
+// Host and path without www., a trailing / or the scheme, so the same page with
+// another ref or affiliate code still counts as the same link
+function linkKey(url) {
+  const host = url.hostname.replace(/^www\./, "");
+  const path = url.pathname.replace(/\/+$/, "").toLowerCase();
+  const query = [...url.searchParams]
+    .filter(([k]) => KEEP_PARAMS.has(k))
+    .map(([k, v]) => `${k}=${v}`)
+    .sort()
+    .join("&");
+  return host + path + (query ? `?${query}` : "");
+}
+
+// The same link can't be added twice, and a reopened issue can't add its card again
+function assertNotOnPage(pageContent, url) {
+  const key = linkKey(url);
+  for (const [, raw] of pageContent.matchAll(/\shref="([^"#][^"]*)"/g)) {
+    const href = raw.replace(/&amp;/g, "&");
+    let existing;
+    try {
+      existing = new URL(href, "https://enogtyve.org/");
+    } catch {
+      continue;
+    }
+    if (["http:", "https:"].includes(existing.protocol) && linkKey(existing) === key) {
+      throw new Error(`Allerede på siden: ${href}`);
+    }
+  }
+}
+
 function buildCard({ navn, url, beskrivelse, kategori }) {
   const parsed = parseUrl(url);
-  const favicon = `https://icons.duckduckgo.com/ip3/${parsed.hostname}.ico`;
   const name = cleanText(navn);
   const desc = cleanText(beskrivelse);
+  // A name or description made only of stripped characters (e.g. backticks) ends up empty
+  if (!name || !desc) throw new Error("Navn eller beskrivelse er tom");
+  // No logo: a hotlinked icon service would contact a third party on every visit.
+  // The logo is added as a local file under /images/favicons/ before merging.
   // Cards in the NOSTR section have their own colour
   const cls = kategori === "NOSTR" ? "resource-card nostr-card" : "resource-card";
 
   return `            <a href="${safeHref(parsed)}" class="${cls}" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="${favicon}" alt="${name}" class="resource-logo" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">${name}</span>
                 <span class="resource-desc">${desc}</span>
@@ -177,48 +218,70 @@ function insertCard(fileContent, kategori, card, file) {
 }
 
 // --- Main ---
-const issueBody = process.env.ISSUE_BODY;
-if (!issueBody) {
-  console.error("Mangler ISSUE_BODY miljøvariabel");
+function setOutputs(outputs) {
+  if (process.env.GITHUB_OUTPUT) {
+    appendFileSync(
+      process.env.GITHUB_OUTPUT,
+      Object.entries(outputs).map(([k, v]) => `${k}=${v}\n`).join("")
+    );
+  }
+}
+
+function main() {
+  const issueBody = process.env.ISSUE_BODY;
+  if (!issueBody) {
+    throw new Error("Mangler ISSUE_BODY miljøvariabel");
+  }
+
+  const { navn, url, kategori, beskrivelse, sprog } = parseIssueBody(issueBody);
+
+  console.log("Parsed:");
+  console.log({ navn, url, kategori, beskrivelse, sprog });
+
+  if (!navn || !url || !kategori || !beskrivelse) {
+    throw new Error("Et eller flere påkrævede felter mangler i issue-body");
+  }
+
+  const card = buildCard({ navn, url, beskrivelse, kategori });
+  const da = readFileSync(PAGES.da, "utf-8");
+  const en = readFileSync(PAGES.en, "utf-8");
+
+  // Check both pages: a few cards link to a language version of the site
+  // (mempool.space/da on the Danish page, mempool.space on the English one)
+  const parsed = parseUrl(url);
+  assertNotOnPage(da, parsed);
+  assertNotOnPage(en, parsed);
+
+  // Build both pages before writing either, so a failure leaves neither changed
+  const updated = {
+    da: insertCard(da, kategori, card, PAGES.da),
+    en: insertCard(en, englishCategory(en, kategori), card, PAGES.en),
+  };
+
+  for (const lang of ["da", "en"]) {
+    writeFileSync(PAGES[lang], updated[lang], "utf-8");
+    console.log(`✅ Kort tilføjet til ${PAGES[lang]}`);
+  }
+
+  // Tell the workflow which page has the description in the wrong language
+  const target = sprog === "en" ? "da" : "en";
+  const outputs = {
+    beskrivelse_sprog: sprog === "en" ? "engelsk" : "dansk",
+    oversaet_til: target === "en" ? "engelsk" : "dansk",
+    oversaet_fil: PAGES[target],
+  };
+  console.log(outputs);
+  setOutputs(outputs);
+}
+
+// The reason for a failure also goes to the step output "fejl", so the
+// workflow's failure comment on the issue can say why
+try {
+  main();
+} catch (err) {
+  // One line, so the text can't start another output
+  const message = String(err?.message ?? err).replace(/\s+/g, " ").slice(0, 300);
+  console.error(message);
+  setOutputs({ fejl: message });
   process.exit(1);
-}
-
-const { navn, url, kategori, beskrivelse, sprog } = parseIssueBody(issueBody);
-
-console.log("Parsed:");
-console.log({ navn, url, kategori, beskrivelse, sprog });
-
-if (!navn || !url || !kategori || !beskrivelse) {
-  console.error("Et eller flere påkrævede felter mangler i issue-body");
-  process.exit(1);
-}
-
-const card = buildCard({ navn, url, beskrivelse, kategori });
-const da = readFileSync(PAGES.da, "utf-8");
-const en = readFileSync(PAGES.en, "utf-8");
-
-// Build both pages before writing either, so a failure leaves neither changed
-const updated = {
-  da: insertCard(da, kategori, card, PAGES.da),
-  en: insertCard(en, englishCategory(en, kategori), card, PAGES.en),
-};
-
-for (const lang of ["da", "en"]) {
-  writeFileSync(PAGES[lang], updated[lang], "utf-8");
-  console.log(`✅ Kort tilføjet til ${PAGES[lang]}`);
-}
-
-// Tell the workflow which page has the description in the wrong language
-const target = sprog === "en" ? "da" : "en";
-const outputs = {
-  beskrivelse_sprog: sprog === "en" ? "engelsk" : "dansk",
-  oversaet_til: target === "en" ? "engelsk" : "dansk",
-  oversaet_fil: PAGES[target],
-};
-console.log(outputs);
-if (process.env.GITHUB_OUTPUT) {
-  appendFileSync(
-    process.env.GITHUB_OUTPUT,
-    Object.entries(outputs).map(([k, v]) => `${k}=${v}\n`).join("")
-  );
 }

@@ -9,9 +9,9 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
   lang="da"
 >
   <section class="intro">
-    <p>Der er flere måder at anskaffe bitcoin. Nogle services giver mulighed for at <a href="/da/kom-igang/optjen-bitcoin">optjene bitcoin</a>, men mest almindeligt er det at købe via en online børs. Længere nede på siden er listet en række af disse, som kan anbefales.</p>
+    <p>Der er flere måder at anskaffe bitcoin. Nogle services giver mulighed for at <a href="/da/kom-igang/optjen-bitcoin/">optjene bitcoin</a>, men mest almindeligt er det at købe via en online børs. Længere nede på siden er listet en række af disse, som kan anbefales.</p>
     
-    <p>Vil du i gang med at anskaffe bitcoin på en god og sikker måde, har vi lavet en <a href="/da/kom-igang/guide"><strong>enkel skridt-for-skridt guide</strong></a>, der tager dig igennem de vigtigste trin – fra anskaffelse til sikker opbevaring. Følger du guiden, har du et solidt setup, som du altid kan bygge videre på.</p>
+    <p>Vil du i gang med at anskaffe bitcoin på en god og sikker måde, har vi lavet en <a href="/da/kom-igang/guide/"><strong>enkel skridt-for-skridt guide</strong></a>, der tager dig igennem de vigtigste trin – fra anskaffelse til sikker opbevaring. Følger du guiden, har du et solidt setup, som du altid kan bygge videre på.</p>
 
     <p>Vær altid opmærksom på, at mange børser også sælger og reklamerer for andre kryptovalutaer. Nogle forsøger endda at præsentere forskellige "varianter" af bitcoin, men der er kun én rigtig bitcoin (BTC). Det er i stigende grad også muligt at handle direkte person til person (P2P).</p>
 
@@ -19,27 +19,32 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
       <strong>⚠️ Vigtigt:</strong> Der er kun én rigtig bitcoin (BTC). Vær opmærksom på, at mange børser også sælger og reklamerer for andre kryptovalutaer, som ikke er bitcoin.
     </div>
 
+    <div class="warning-box" role="note">
+      <strong>Risiko og skat:</strong> Prisen på bitcoin kan svinge meget. Køb kun for penge, du kan undvære. Gevinster ved salg skal som udgangspunkt beskattes, se <a href="https://skat.dk" target="_blank" rel="noopener noreferrer">skat.dk</a>.
+    </div>
+
     <div class="info-box">
-      <p>Når du har købt bitcoin, er det vigtigt at sende dem til din egen wallet, hvor du selv har ansvaret for dine private nøgler. Vi anbefaler, at du anskaffer en hardware wallet. Se vores oversigt over anbefalede modeller her: <a href="/da/kom-igang/hardware-wallets"><strong>Hardware Wallets</strong></a>. Du kan også læse mere om sikker opbevaring her: <a href="/da/kom-igang/opbevaring-af-bitcoin"><strong>Opbevaring af bitcoin</strong></a>.</p>
+      <p>Når du har købt bitcoin, er det vigtigt at sende dem til din egen wallet, hvor du selv har ansvaret for dine private nøgler. Vi anbefaler, at du anskaffer en hardware wallet. Se vores oversigt over anbefalede modeller her: <a href="/da/kom-igang/hardware-wallets/"><strong>Hardware Wallets</strong></a>. Du kan også læse mere om sikker opbevaring her: <a href="/da/kom-igang/opbevaring-af-bitcoin/"><strong>Opbevaring af bitcoin</strong></a>.</p>
     </div>
   </section>
 
   <section class="guide-link">
-    <a href="/da/kom-igang/guide" class="guide-button" target="_blank" rel="noopener noreferrer">
+    <a href="/da/kom-igang/guide/" class="guide-button">
       📖 Enkel skridt-for-skridt guide
     </a>
   </section>
 
   <div class="quick-links">
-    <a href="/da/kom-igang/hardware-wallets" class="quick-link-btn">Hardware wallets</a>
-    <a href="/da/kom-igang/privatliv-best-practice" class="quick-link-btn">Privatliv og gode vaner</a>
-    <a href="/da/kom-igang/opbevaring-af-bitcoin" class="quick-link-btn">Opbevaring af bitcoin</a>
+    <a href="/da/kom-igang/hardware-wallets/" class="quick-link-btn">Hardware wallets</a>
+    <a href="/da/kom-igang/privatliv-best-practice/" class="quick-link-btn">Privatliv og gode vaner</a>
+    <a href="/da/kom-igang/opbevaring-af-bitcoin/" class="quick-link-btn">Opbevaring af bitcoin</a>
   </div>
 
   <section class="services-section">
     <h2>Online børser</h2>
     <p class="section-intro">Nogle af disse platforme kan bruges både på desktop og som app, mens andre kun findes i den ene form. Det er en god idé at besøge deres hjemmeside og læse lidt om dem, før du vælger.</p>
-    
+    <p class="section-intro">Nogle links er henvisningslinks: ENOGTYVE kan få en lille provision uden ekstra pris for dig. Det påvirker ikke, hvad vi anbefaler.</p>
+
     <div class="security-note">
       *Tjek altid, at du er på den rigtige URL, før du bruger en service. Brug desuden altid tofaktorbekræftelse (2FA).
     </div>
@@ -47,7 +52,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     <div class="service-grid">
       <div class="service-card">
         <Image src="/images/logos/bullbitcoin.webp" alt="BullBitcoin" width={500} height={117} class="service-logo" />
-        <h3><a href="https://app.bullbitcoin.com/registration/enogtyve" target="_blank" rel="noopener noreferrer">BullBitcoin</a></h3>
+        <h3><a href="https://app.bullbitcoin.com/registration/enogtyve" target="_blank" rel="sponsored noopener noreferrer">BullBitcoin</a></h3>
         <p>BullBitcoin er en platform, hvor du nemt kan købe bitcoin. Du overfører EUR via din bank og køber bitcoin, som sendes direkte til din wallet.</p>
         
         <div class="promo-code">
@@ -56,7 +61,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
           <span class="promo-benefit">25% rabat på gebyrer</span>
         </div>
 
-        <a href="https://app.bullbitcoin.com/registration/enogtyve" class="service-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://app.bullbitcoin.com/registration/enogtyve" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
           Besøg BullBitcoin →
         </a>
       </div>
@@ -79,7 +84,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
       <div class="service-card">
         <Image src="/images/logos/bringin.svg" alt="Bringin" width={343} height={89} class="service-logo" />
-        <h3><a href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S" target="_blank" rel="noopener noreferrer">Bringin</a></h3>
+        <h3><a href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S" target="_blank" rel="sponsored noopener noreferrer">Bringin</a></h3>
         <p>Med Bringin kan du købe bitcoin via bankoverførsel (EUR). Bringin tilbyder desuden andre funktioner, bl.a. et debitkort.</p>
         
         <div class="promo-code">
@@ -88,7 +93,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
           <span class="promo-benefit">Besparelse på gebyrer de første 3 måneder</span>
         </div>
 
-        <a href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S" class="service-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
           Besøg Bringin →
         </a>
       </div>
@@ -127,10 +132,10 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
       <div class="service-card">
         <Image src="/images/logos/hodlhodl.png" alt="HodlHodl" width={1500} height={473} class="service-logo" />
-        <h3><a href="https://hodlhodl.com/join/PJ2Y" target="_blank" rel="noopener noreferrer">HodlHodl</a></h3>
+        <h3><a href="https://hodlhodl.com/join/PJ2Y" target="_blank" rel="sponsored noopener noreferrer">HodlHodl</a></h3>
         <p>P2P-handelsplatform, der hjælper med at facilitere handler mellem køber og sælger.</p>
 
-        <a href="https://hodlhodl.com/join/PJ2Y" class="service-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://hodlhodl.com/join/PJ2Y" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
           Besøg HodlHodl →
         </a>
       </div>
@@ -236,13 +241,13 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     padding: var(--space-sm) var(--space-md);
     border-radius: 4px;
     font-size: 0.9rem;
-    color: #ff4444;
+    color: #ff6b6b;
     margin-bottom: var(--space-lg);
   }
 
   .service-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--space-md);
     margin-top: var(--space-md);
   }
@@ -336,6 +341,13 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
     .quick-links {
       flex-direction: column;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .info-box,
+    .warning-box {
+      padding: 1rem;
     }
   }
 </style>

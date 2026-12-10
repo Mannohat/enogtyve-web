@@ -1,0 +1,58 @@
+name: Check
+
+# Checks a pull request before it is merged: types, build, internal links and
+# DA/EN parity. Not run on push to main: Netlify would already have deployed.
+# Also runs from the Actions tab (workflow_dispatch), e.g. on a branch the
+# ny-ressource bot made: PRs opened with GITHUB_TOKEN do not start other workflows.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    # Actions are pinned to a commit SHA (a tag can be moved); the comment is the version
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      # package-lock.json carries 26 "extraneous" entries from netlify-cli's own
+      # shrinkwrap (rollup builds for other platforms, fsevents). Nothing uses them,
+      # but npm ci stops on them with EBADPLATFORM, and npm install puts them back.
+      # This drops them from the runner's copy only. Remove the step once netlify-cli
+      # is no longer a devDependency.
+      - name: Drop unused netlify-cli entries from the lockfile
+        run: |
+          node -e '
+            const fs = require("fs");
+            const lock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
+            for (const [k, v] of Object.entries(lock.packages)) if (v.extraneous) delete lock.packages[k];
+            fs.writeFileSync("package-lock.json", JSON.stringify(lock, null, 2) + "\n");
+          '
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: npx astro check
+
+      - name: Build
+        run: npm run build
+
+      - name: Internal links
+        run: node scripts/check-internal-links.mjs
+
+      - name: DA/EN parity
+        run: node scripts/check-parity.mjs

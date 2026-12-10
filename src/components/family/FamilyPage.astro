@@ -1,0 +1,405 @@
+---
+// Body of the "Bitcoin for families" page, shared by the Danish and English
+// routes so both always list the same resources (src/data/family-resources.ts).
+import { familyResources } from "../../data/family-resources";
+
+interface Props {
+  lang: "da" | "en";
+}
+
+const { lang } = Astro.props;
+
+const t = {
+  da: {
+    introTitle: "Lær om penge sammen",
+    intro: [
+      "Børn forstår ofte mere, end vi tror. En sparegris, der viser sats, en godnathistorie om pengenes rejse gennem tiden eller en malebog om bitcoin kan være det, der vækker nysgerrigheden og sætter gang i en god snak om opsparing og værdi.",
+      "Her har vi samlet ressourcer til børn i forskellige aldre. Næsten alt her er på engelsk (kun Lightning Piggys skærmtekster findes også på dansk), så de yngste får mest ud af det sammen med en voksen.",
+    ],
+    gridTitle: "Ressourcer til børn og familier",
+    languages: () => "Sprog",
+    noteTitle: "Godt at vide",
+    note: "Ressourcerne er lavet af andre end ENOGTYVE, og nogle af dem koster penge. Kig dem gerne selv igennem, før du viser dem til dine børn.",
+    cta: "Kender du en god ressource til børn og familier? Skriv til os i chatten →",
+    backToTop: "↑ Tilbage til toppen",
+  },
+  en: {
+    introTitle: "Learn about money together",
+    intro: [
+      "Kids often understand more than we think. A piggy bank that shows sats, a bedtime story about the history of money or a coloring book about bitcoin can be what sparks their curiosity and starts a good talk about saving and value.",
+      "Here we've collected resources for kids of different ages. All of them are in English, some also in other languages, and the youngest get the most out of them together with a grown-up.",
+    ],
+    gridTitle: "Resources for kids and families",
+    languages: (list: string) => (list.includes(",") ? "Languages" : "Language"),
+    noteTitle: "Good to know",
+    note: "These resources are made by others, not ENOGTYVE, and some of them cost money. Have a look through them yourself before you share them with your kids.",
+    cta: "Know a good resource for kids and families? Tell us in the chat →",
+    backToTop: "↑ Back to top",
+  },
+}[lang];
+
+// Shown under each card, so parents can see where the link goes
+const domain = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+---
+
+<section class="family-hero">
+  <div class="hero-text">
+    <h2>{t.introTitle}</h2>
+    {t.intro.map((p) => <p>{p}</p>)}
+  </div>
+  <picture class="hero-kids">
+    <source srcset="/images/icons/kids.avif" type="image/avif" />
+    <img src="/images/icons/kids.png" alt="" width="540" height="410" />
+  </picture>
+</section>
+
+<section class="family-section">
+  <h2 class="squiggle-title">{t.gridTitle}</h2>
+  <div class="family-grid">
+    {
+      familyResources.map((r) => (
+        <article class="family-card" style={`--accent: ${r.accent}`}>
+          <div class="logo-sticker">
+            <img src={r.logo} alt="" loading="lazy" />
+          </div>
+          <h3 class="family-title">
+            <a href={r.url} target="_blank" rel="noopener noreferrer" class="family-name">
+              {r.name}
+            </a>
+          </h3>
+          <ul class="pills">
+            <li class="pill pill-age">{r.age[lang]}</li>
+            <li class="pill">{r.kind[lang]}</li>
+            <li class="pill">{r.cost[lang]}</li>
+          </ul>
+          <p class="family-desc">{r.description[lang]}</p>
+          <div class="family-foot">
+            <span class="family-lang">
+              {t.languages(r.languages[lang])}: {r.languages[lang]}
+            </span>
+            <span class="family-domain" aria-hidden="true">{domain(r.url)} →</span>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<div class="family-note" role="note">
+  <strong>{t.noteTitle}</strong>
+  <p>{t.note}</p>
+</div>
+
+<section class="family-cta">
+  <a href="https://chat.enogtyve.org" target="_blank" rel="noopener noreferrer" class="cta-link">{t.cta}</a>
+</section>
+
+<a href="#" class="back-to-top">{t.backToTop}</a>
+
+<style>
+  /* Rounded system font where the OS has one (SF Rounded on Apple devices),
+     otherwise the site's normal heading font */
+  .family-hero h2,
+  .squiggle-title,
+  .family-name,
+  .family-note strong {
+    font-family: ui-rounded, "SF Pro Rounded", var(--font-heading);
+  }
+
+  /* --- Intro --- */
+  .family-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 3rem;
+    padding: 2rem 2.25rem;
+    border-radius: 24px;
+    border: 1px solid rgba(247, 147, 26, 0.2);
+    overflow: hidden;
+    /* Confetti dots in the card colours */
+    background:
+      radial-gradient(circle at 8% 18%, rgba(255, 120, 186, 0.35) 0 5px, transparent 6px),
+      radial-gradient(circle at 92% 12%, rgba(255, 200, 61, 0.4) 0 4px, transparent 5px),
+      radial-gradient(circle at 70% 88%, rgba(79, 209, 165, 0.35) 0 6px, transparent 7px),
+      radial-gradient(circle at 45% 8%, rgba(90, 184, 255, 0.35) 0 3px, transparent 4px),
+      radial-gradient(circle at 18% 90%, rgba(184, 147, 255, 0.35) 0 4px, transparent 5px),
+      radial-gradient(circle at 98% 60%, rgba(247, 147, 26, 0.35) 0 5px, transparent 6px),
+      linear-gradient(135deg, rgba(247, 147, 26, 0.1), rgba(255, 255, 255, 0.04));
+  }
+
+  .family-hero h2 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+
+  .family-hero p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 0.75rem;
+    max-width: 60ch;
+  }
+
+  .family-hero p:last-child {
+    margin-bottom: 0;
+  }
+
+  .hero-kids {
+    display: block;
+    width: 200px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .hero-kids img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+
+  /* --- Section title with a wavy underline --- */
+  .squiggle-title {
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.9rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q 6 0 12 4 T 24 4' fill='none' stroke='%23f7931a' stroke-opacity='0.55' stroke-width='2'/%3E%3C/svg%3E")
+      left bottom / 24px 8px repeat-x;
+  }
+
+  /* --- Cards --- */
+  .family-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
+  }
+
+  .family-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 1.25rem 1rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 5px solid var(--accent);
+    background: rgba(255, 255, 255, 0.1);
+    transition:
+      transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .family-card:hover,
+  .family-card:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.2);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    border-top-color: var(--accent);
+    /* First line is the fallback for browsers without color-mix() */
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25), 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  /* Logos sit on a light "sticker", tilted a little, so dark logos read on the
+     dark card */
+  .logo-sticker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 96px;
+    padding: 0.75rem 1rem;
+    border-radius: 16px;
+    background: #fff7ea;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 70%, #000);
+    transform: rotate(-1.5deg);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .family-card:nth-child(even) .logo-sticker {
+    transform: rotate(1.5deg);
+  }
+
+  .family-card:hover .logo-sticker,
+  .family-card:focus-within .logo-sticker {
+    transform: rotate(0) scale(1.03);
+  }
+
+  .logo-sticker img {
+    max-height: 72px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .family-title {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+
+  .family-name {
+    font-size: inherit;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .family-name:hover {
+    color: var(--accent);
+  }
+
+  /* The whole card is the link */
+  .family-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+  }
+
+  .family-name:focus-visible {
+    outline: none;
+  }
+
+  .family-name:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    color: #ddd;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .pill-age {
+    color: #1d1d1d;
+    background: var(--accent);
+  }
+
+  .family-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(224, 224, 224, 0.8);
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .family-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    font-size: 0.78rem;
+    color: rgba(224, 224, 224, 0.75);
+  }
+
+  .family-domain {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* --- Note and call to action --- */
+  .family-note {
+    margin: 2.5rem 0 2rem;
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    border: 2px dashed rgba(255, 200, 61, 0.35);
+    background: rgba(255, 200, 61, 0.06);
+  }
+
+  .family-note strong {
+    display: block;
+    color: #ffc83d;
+    margin-bottom: 0.25rem;
+  }
+
+  .family-note p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .family-cta {
+    text-align: center;
+  }
+
+  .cta-link {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(247, 147, 26, 0.4);
+    background: rgba(247, 147, 26, 0.1);
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  /* Keep the colour on hover too: the global a:hover darker orange is too
+     low-contrast on this background */
+  .cta-link,
+  .cta-link:hover {
+    color: var(--primary);
+  }
+
+  .cta-link:hover {
+    background: rgba(247, 147, 26, 0.2);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 640px) {
+    .family-hero {
+      grid-template-columns: 1fr;
+      padding: 1.5rem;
+    }
+
+    .family-hero h2 {
+      text-align: center;
+    }
+
+    .hero-kids {
+      grid-row: 1;
+      width: 160px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-kids {
+      animation: none;
+    }
+
+    .family-card,
+    .logo-sticker,
+    .cta-link {
+      transition: none;
+    }
+
+    .family-card:hover,
+    .family-card:focus-within,
+    .cta-link:hover {
+      transform: none;
+    }
+  }
+</style>

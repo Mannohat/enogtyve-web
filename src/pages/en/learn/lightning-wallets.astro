@@ -9,9 +9,9 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
   lang="en"
 >
 <section class="nav-buttons">
-    <a href="/en/learn/lightning" class="nav-btn">The Lightning Network</a>
-    <a href="/en/learn/lightning-products-and-services" class="nav-btn">Lightning products &amp; services</a>
-    <a href="/en/get-started/hardware-wallets" class="nav-btn">Hardware wallets</a>
+    <a href="/en/learn/lightning/" class="nav-btn">The Lightning Network</a>
+    <a href="/en/learn/lightning-products-and-services/" class="nav-btn">Lightning products &amp; services</a>
+    <a href="/en/get-started/hardware-wallets/" class="nav-btn">Hardware wallets</a>
 </section>
 
   <section class="intro">
@@ -22,7 +22,9 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     <div class="wallet-card">
       <Image src="/images/logos/blink.png" alt="Blink" width={1000} height={418} class="wallet-logo" />
       <h3><a href="https://www.blink.sv/" target="_blank" rel="noopener noreferrer">Blink</a></h3>
+      <span class="custody-label">Self-custody (Spark)</span>
       <p>Blink is a user-friendly wallet with many features and options, including Lightning transactions, on-chain transfers, "stable sats"*, payment codes (QR codes), and Point of Sale (POS). You're up and running in no time, and it's a great way to learn about money and Bitcoin while earning sats.</p>
+      <p><strong>Who holds the money?</strong> In Blink you hold your own recovery phrase (built on Spark). In some countries you can also choose an account where Blink holds your sats for you, so check in the app which kind of account you have. Only keep smaller amounts in a phone wallet.</p>
       <a href="https://www.blink.sv/" class="wallet-link" target="_blank" rel="noopener noreferrer">
         Read more and download Blink →
       </a>
@@ -31,6 +33,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     <div class="wallet-card">
       <Image src="/images/logos/phoenix.jpeg" alt="Phoenix Wallet" width={512} height={512} class="wallet-logo" />
       <h3><a href="https://phoenix.acinq.co/" target="_blank" rel="noopener noreferrer">Phoenix Wallet</a></h3>
+      <span class="custody-label">Self-custody</span>
       <p>Phoenix Wallet is a great Lightning wallet that lets you send on-chain bitcoin and swap to Lightning. It's a non-custodial wallet, which is always recommended for those who know how it works. Phoenix has a nice interface and is easy to get started with. Remember to back up your wallet.</p>
       <a href="https://phoenix.acinq.co/" class="wallet-link" target="_blank" rel="noopener noreferrer">
         Read more and download Phoenix Wallet →
@@ -40,7 +43,8 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     <div class="wallet-card">
       <Image src="/images/logos/wos.jpeg" alt="Wallet of Satoshi" width={500} height={500} class="wallet-logo" />
       <h3><a href="https://www.walletofsatoshi.com/" target="_blank" rel="noopener noreferrer">Wallet of Satoshi</a></h3>
-      <p>Wallet of Satoshi is a popular Lightning wallet with a simple interface and a good user experience. You get an auto-generated Lightning address that looks like an email address, to which others can send bitcoin. It's a custodial wallet, which means the company behind Wallet of Satoshi holds your sats — so it's not recommended to keep larger amounts here.</p>
+      <span class="custody-label">Self-custody (Spark)</span>
+      <p>Wallet of Satoshi is a popular Lightning wallet with a simple interface and a good user experience. You get an auto-generated Lightning address that looks like an email address, to which others can send bitcoin. It used to be the company behind Wallet of Satoshi that held your sats. Today you hold your own 12-word recovery phrase (built on Spark), and that's the default, in Denmark too. It's still not recommended to keep larger amounts here.</p>
       <p><strong>Point of Sale:</strong> Wallet of Satoshi has a nice POS feature that you can use in your business if you want to let your customers pay with bitcoin.</p>
       <a href="https://www.walletofsatoshi.com/" class="wallet-link" target="_blank" rel="noopener noreferrer">
         Read more and download Wallet of Satoshi →
@@ -50,6 +54,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
   <section class="note-section">
     <p>*"Stable sats" is a feature that lets you keep the value of your sats stable relative to a currency such as USD, without converting to a stablecoin.</p>
+    <p>Blink and Wallet of Satoshi are built on Spark. You hold your own recovery phrase, but on some points you still depend on the companies that run Spark. So it's not quite the same as full self-custody.</p>
   </section>
 
   <a href="#" class="back-to-top">
@@ -130,6 +135,17 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     opacity: 0.8;
   }
 
+  .custody-label {
+    align-self: flex-start;
+    margin-bottom: var(--space-sm);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    border: 1px solid rgba(247, 147, 26, 0.4);
+    border-radius: 4px;
+  }
+
   .wallet-card p {
     color: var(--text-light);
     line-height: 1.7;
@@ -160,6 +176,10 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     color: var(--text-light);
     font-size: 0.9rem;
     line-height: 1.7;
+  }
+
+  .note-section p + p {
+    margin-top: var(--space-sm);
   }
 
   @media (max-width: 567px) {

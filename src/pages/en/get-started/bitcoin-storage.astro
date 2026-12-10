@@ -8,9 +8,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   lang="en"
 >
   <section class="nav-buttons">
-    <a href="/en/get-started/privacy-best-practices" class="nav-btn">Privacy &amp; best practices</a>
-    <a href="/en/get-started/hardware-wallets" class="nav-btn">Hardware wallets</a>
-    <a href="/en/get-started/bitcoin-software" class="nav-btn">Bitcoin software</a>
+    <a href="/en/get-started/privacy-best-practices/" class="nav-btn">Privacy &amp; best practices</a>
+    <a href="/en/get-started/hardware-wallets/" class="nav-btn">Hardware wallets</a>
+    <a href="/en/get-started/bitcoin-software/" class="nav-btn">Bitcoin software</a>
   </section>
 
   <section class="content-section">
@@ -38,8 +38,8 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       </li>
       <li>
         Make sure to back up your
-        <a href="/en/get-started/seed-phrase">recovery words / seed phrase</a>. Read more here:
-        <a href="/en/get-started/seed-phrase">Recovery words / seed phrase</a>
+        <a href="/en/get-started/seed-phrase/">recovery words / seed phrase</a>. Read more here:
+        <a href="/en/get-started/seed-phrase/">Recovery words / seed phrase</a>
       </li>
     </ul>
   </section>
@@ -82,13 +82,17 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
   <section class="content-section cta-section">
     <p>
-      <a href="/en/get-started/hardware-wallets">
+      <a href="/en/get-started/hardware-wallets/">
         <strong>
           See more and get an overview of a selection of good hardware wallets here
         </strong>
       </a>
     </p>
   </section>
+
+  <div class="responsibility-note" role="note">
+    <p><strong>Your own responsibility:</strong> Our guides are general information, not personal advice. You are responsible for your own bitcoin and backups – always try with a small amount first.</p>
+  </div>
 
   <a href="#" class="back-to-top"> ↑ Back to top </a>
 </ResourcePageLayout>
@@ -125,7 +129,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .content-section {
     margin-bottom: 2rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -142,7 +146,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
   /* Warning text */
   .warning-text {
-    color: #e53e3e;
+    color: #ff6b6b;
     font-size: 1.05rem;
   }
 
@@ -175,6 +179,17 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
   .cta-section a {
     font-size: 1.05rem;
+  }
+
+  /* "Your own responsibility" note */
+  .responsibility-note {
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    background: rgba(247, 147, 26, 0.1);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    color: var(--text-light);
+    line-height: 1.7;
   }
 
   @media (max-width: 567px) {

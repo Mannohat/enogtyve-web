@@ -9,42 +9,72 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 >
     <div class="container policy-content">
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last updated: February 2026</p>
+        <p class="last-updated">Updated <time datetime="2026-12-10">10 December 2026</time></p>
 
         <section>
-            <h2>1. About this site</h2>
+            <h2>1. Who runs this site</h2>
             <p>
-                Enogtyve.org is a voluntarily run Danish Bitcoin community and information site. We do not collect personal data.
+                Enogtyve.org is a volunteer-run Danish Bitcoin community and information site. You don't need an account to use it. If you have questions about your data, write to us:
+            </p>
+            <p>
+                <strong>enogtyve.org</strong><br />
+                Denmark<br />
+                Email: <a href="mailto:kontakt@enogtyve.org">kontakt@enogtyve.org</a>
             </p>
         </section>
 
         <section>
-            <h2>2. Cookies and tracking</h2>
+            <h2>2. Hosting</h2>
             <p>
-                This site uses no cookies and collects no personally identifiable information. We use Umami Analytics for anonymised visit counts — it is not possible to identify individual users.
+                The site is hosted by <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Netlify</a>. When you visit a page, Netlify receives your IP address and information about your browser and keeps them in server logs, so it can deliver the page and keep it secure.
             </p>
         </section>
 
         <section>
-            <h2>3. Your rights</h2>
+            <h2>3. Visitor statistics</h2>
+            <p>
+                We count visits with Umami Cloud. Umami uses your IP address and browser information to count the visit and estimate your country and city, but does not store your IP address. The statistics contain which pages are viewed, where the visit came from, approximate country and city, browser, operating system, device type, screen size and language, and how many people click the Learning & workshops menu item. Umami sets no cookies. We do this because we have a legitimate interest in knowing which pages are used (GDPR Art. 6(1)(f)). Read more in <a href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer">Umami's privacy policy</a>.
+            </p>
+        </section>
+
+        <section>
+            <h2>4. Other services</h2>
+            <p>
+                Some features use other services, and their own privacy rules apply. When your browser connects to them, they receive your IP address and information about your browser:
+            </p>
+            <ul>
+                <li><strong>mempool.space:</strong> on the homepage and the <a href="/stillearly.html">block height page</a>, your browser loads live block data directly from mempool.space.</li>
+                <li><strong>Spotify and YouTube:</strong> the playlist and the videos only load when you click the button. After that, Spotify and YouTube may set their own cookies.</li>
+                <li><strong>BTCPay:</strong> only when you open the donate box (<em>Support with sats</em>) does your browser load the BTCPay logo from the BTCPay server btcpay.ideasarelikeflames.org. If you donate, you are taken there, and the server handles the payment.</li>
+                <li><strong>GitHub:</strong> if you suggest a resource, we pass your suggestion on to GitHub, where it is published as a public issue. Your IP address is not included, but please don't put personal information in your suggestion.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>5. Cookies and local storage</h2>
+            <p>
+                Enogtyve.org sets no cookies. The English pages store one flag in your browser (localStorage: <code>en-ai-translation-notice</code>) so the notice about AI translation is only shown once. The flag stays in your browser and is never sent anywhere.
+            </p>
+        </section>
+
+        <section>
+            <h2>6. Links to other sites</h2>
+            <p>
+                Many links to other sites include a code such as <code>?ref=enogtyve</code>, so the other site can see that you came from ENOGTYVE. Some links are referral links: ENOGTYVE may earn a small commission at no extra cost to you. It does not affect what we recommend. Once you leave enogtyve.org, the other site's privacy rules apply.
+            </p>
+        </section>
+
+        <section>
+            <h2>7. Your rights</h2>
             <p>
                 Under GDPR you have the right to access, rectification, erasure, and objection. You may also lodge a complaint with the <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener noreferrer">Danish Data Protection Agency</a>.
             </p>
         </section>
 
         <section>
-            <h2>4. Changes</h2>
+            <h2>8. Changes</h2>
             <p>
                 This policy may be updated. The date at the top indicates the latest version.
-            </p>
-        </section>
-
-        <section>
-            <h2>5. Contact</h2>
-            <p>
-                <strong>enogtyve.org</strong><br />
-                Denmark<br />
-                Email: <a href="mailto:kontakt@enogtyve.org">kontakt@enogtyve.org</a>
             </p>
         </section>
     </div>
@@ -63,7 +93,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         color: var(--primary);
     }
 
-    .last-updated {
+    .policy-content .last-updated {
         color: var(--text-light);
         font-size: 0.9rem;
         margin-bottom: 2.5rem;
@@ -85,6 +115,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         color: var(--text-light);
         line-height: 1.7;
         margin-bottom: 1rem;
+    }
+
+    .policy-content ul {
+        color: var(--text-light);
+        line-height: 1.7;
+        margin: 0 0 1rem 1.25rem;
+    }
+
+    .policy-content li {
+        margin-bottom: 0.5rem;
     }
 
     .policy-content a {

@@ -21,7 +21,9 @@ Several manufacturers make solutions for exactly this purpose — take, for exam
 
 In Denmark this is particularly interesting. We already have one of the world's best-developed district heating infrastructures — 69% of Danes are supplied with district heating.³ It's not about building something new, but about integrating a new heat source into something that already exists.
 
-*If, as a private individual or a business, you'd like an easy way to try out innovative heating solutions, there are companies like [21energy](https://21energy.com/enogtyve) and [Heatbit](https://heatbit.com/?ref=ENOGTYVE) that offer exactly this. At [enogtyve.org/discounts](https://enogtyve.org/en/discounts) you'll find links and discounts on their products.*
+*If, as a private individual or a business, you'd like an easy way to try out innovative heating solutions, there are companies like [21energy](https://21energy.com/enogtyve) and <a href="https://heatbit.com/?ref=ENOGTYVE" rel="sponsored">Heatbit</a> that offer exactly this. At [enogtyve.org/discounts](https://enogtyve.org/en/discounts/) you'll find links and discounts on their products.*
+
+<p class="referral-note">Some links are referral links: ENOGTYVE may earn a small commission at no extra cost to you. It does not affect what we recommend.</p>
 
 ## Mining as development infrastructure
 

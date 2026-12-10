@@ -75,7 +75,7 @@ const logos = [
 	},
 ];
 
-const actions = [
+const actions: { icon: string; label: string; href: string; external?: boolean }[] = [
 	{
 		icon: "/images/icons/bookmark.png",
 		label: isEn ? "Bookmarks" : "Bogmærker",
@@ -329,7 +329,7 @@ const actions = [
 	.event-more {
 		font-size: 0.8rem;
 		font-weight: 500;
-		color: rgba(204, 204, 204, 0.6);
+		color: var(--text-muted);
 		text-decoration: none;
 		transition: color 0.2s ease;
 		flex-shrink: 0;

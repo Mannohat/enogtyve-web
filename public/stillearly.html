@@ -9,7 +9,8 @@
 
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js"
-        data-website-id="ab69f237-947e-44f2-972f-ccdba2c4cd19"></script>
+        data-website-id="ab69f237-947e-44f2-972f-ccdba2c4cd19"
+        data-domains="enogtyve.org"></script>
 
     <!-- Styles -->
     <style>
@@ -340,7 +341,7 @@
 <body>
     <!-- Header Section -->
     <header>
-        <a href="https://www.enogtyve.org" target="_blank">
+        <a href="https://enogtyve.org/da/" target="_blank" rel="noopener">
             <img src="/images/logos/enogtyve_logo.png" alt="Enogtyve">
         </a>
         <div class="language-switcher">
@@ -547,6 +548,7 @@
         if (!response.ok) throw new Error(`btc-price ${response.status}`);
         const data = await response.json();
         const bitcoinPriceDkk = data.dkk;
+        if (!Number.isFinite(bitcoinPriceDkk) || bitcoinPriceDkk <= 0) throw new Error('invalid price payload');
 
         const satsValueInDkk = (bitcoinPriceDkk * 1008) / 100_000_000;
         const satsPerDkk = (100_000_000 / bitcoinPriceDkk).toFixed(0);
@@ -756,7 +758,6 @@
 
                 if (countdownValue === 0) {
                     countdownValue = 21;
-                    fetchBitcoinPrice();
                     fetchBlockHeight();
                 }
             }, 1000);
@@ -768,10 +769,13 @@
 
         setInterval(() => {
             isFirstLoad = false;
-            fetchBitcoinPrice();
             fetchBlockHeight();
             startCountdown();
         }, 21000);
+
+        // The price comes from our own Netlify function, so it is only fetched every 5 minutes.
+        // The block height (mempool.space) still updates every 21 seconds.
+        setInterval(fetchBitcoinPrice, 300000);
     </script>
 </body>
 

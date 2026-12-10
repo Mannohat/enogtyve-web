@@ -7,8 +7,6 @@ tags: ["historie", "penge", "bitcoin", "økonomi"]
 language: "da"
 ---
 
-# Penges Historie: Fra Byttehandel til Bitcoin
-
 ## Byttehandel
 For flere århundreder tilbage, inden mennesker havde penge, ville de bytte varer eller prutte om, hvordan man kunne handle en unik genstand i bytte for en anden vare eller en tjeneste.
 

@@ -11,25 +11,27 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
   <section class="intro">
     <p>New services and ways to earn bitcoin keep appearing. It might be as cashback on online purchases, by completing tasks, by viewing an ad, and so on.</p>
 
-    <p>Below is a list of different ways to earn bitcoin. If you'd rather buy bitcoin, read more about where and how here: <a href="/en/get-started/buy-bitcoin">Buying bitcoin</a></p>
+    <p>Below is a list of different ways to earn bitcoin. If you'd rather buy bitcoin, read more about where and how here: <a href="/en/get-started/buy-bitcoin/">Buying bitcoin</a></p>
+
+    <p class="referral-note">Some links are referral links: ENOGTYVE may earn a small commission at no extra cost to you. It does not affect what we recommend.</p>
   </section>
 
   <section class="services-section">
     <div class="service-grid">
       <div class="service-card">
         <Image src="/images/logos/satsback.png" alt="Satsback" width={180} height={180} class="service-logo" />
-        <h3><a href="https://satsback.com/register/6zj3laKvOmPVyKE5" target="_blank" rel="noopener noreferrer">Satsback.com</a></h3>
+        <h3><a href="https://satsback.com/register/6zj3laKvOmPVyKE5" target="_blank" rel="sponsored noopener noreferrer">Satsback.com</a></h3>
         <p>Satsback has built a browser extension that lets you earn cashback on purchases across many thousands of websites.</p>
-        <a href="https://satsback.com/register/6zj3laKvOmPVyKE5" class="service-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://satsback.com/register/6zj3laKvOmPVyKE5" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
           Read more and sign up here →
         </a>
       </div>
 
       <div class="service-card">
         <Image src="/images/logos/addslice.jpeg" alt="AddSlice" width={291} height={291} class="service-logo" />
-        <h3><a href="https://addslice.com/?crew=f5DzF" target="_blank" rel="noopener noreferrer">AddSlice.com</a></h3>
+        <h3><a href="https://addslice.com/?crew=f5DzF" target="_blank" rel="sponsored noopener noreferrer">AddSlice.com</a></h3>
         <p>Slice is a browser extension that pays you satoshis for showing ads. So you earn sats just by browsing the internet.</p>
-        <a href="https://addslice.com/?crew=f5DzF" class="service-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://addslice.com/?crew=f5DzF" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
           Read more and sign up here →
         </a>
       </div>
@@ -37,7 +39,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
   </section>
 
   <section class="contact-note">
-    <p>Know of other services? Feel free to email <a href="mailto:kontakt@enogtyve.org">kontakt@enogtyve.org</a> or post in the <a href="http://chat.enogtyve.org" target="_blank" rel="noopener noreferrer">Telegram group</a>.</p>
+    <p>Know of other services? Feel free to email <a href="mailto:kontakt@enogtyve.org">kontakt@enogtyve.org</a> or post in the <a href="https://chat.enogtyve.org" target="_blank" rel="noopener noreferrer">Telegram group</a>.</p>
   </section>
 
   <a href="#" class="back-to-top">
@@ -55,13 +57,18 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     margin-bottom: var(--space-md);
   }
 
+  .referral-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
   .services-section {
     margin: var(--space-xl) 0;
   }
 
   .service-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--space-md);
   }
 

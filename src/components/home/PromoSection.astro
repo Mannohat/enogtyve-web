@@ -27,29 +27,38 @@ const rabatHref = localizedHref("/da/rabat", lang);
 				? 'With the code "ENOGTYVE" you can save on selected conferences, products, and services at many partners.'
 				: 'Med rabatkoden "ENOGTYVE" kan du mange steder opnå besparelser på udvalgte konferencer, produkter og services.'}
 		</p>
+		<p class="referral-note">
+			{isEn
+				? "Some links are referral links: ENOGTYVE may earn a small commission at no extra cost to you. It does not affect what we recommend."
+				: "Nogle links er henvisningslinks: ENOGTYVE kan få en lille provision uden ekstra pris for dig. Det påvirker ikke, hvad vi anbefaler."}
+		</p>
 		<div class="collaborators-grid">
 			<a
 				href="https://app.bullbitcoin.com/registration/enogtyve"
 				class="collaborator-card"
 				target="_blank"
-				rel="noopener noreferrer"
+				rel="sponsored noopener noreferrer"
 			>
 				<img
 					src="/images/logos/bullbitcoin.webp"
 					alt="Bull Bitcoin"
 					class="collaborator-logo"
+					loading="lazy"
+					decoding="async"
 				/>
 			</a>
 			<a
 				href="https://shiftcrypto.ch/bitbox02/?ref=Seum0AJVdk"
 				class="collaborator-card"
 				target="_blank"
-				rel="noopener noreferrer"
+				rel="sponsored noopener noreferrer"
 			>
 				<img
 					src="/images/logos/bitbox_w.png"
 					alt="BitBox"
 					class="collaborator-logo"
+					loading="lazy"
+					decoding="async"
 				/>
 			</a>
 			<a
@@ -62,6 +71,8 @@ const rabatHref = localizedHref("/da/rabat", lang);
 					src="/images/logos/jade.png"
 					alt="Jade"
 					class="collaborator-logo"
+					loading="lazy"
+					decoding="async"
 				/>
 			</a>
 			<a
@@ -74,6 +85,8 @@ const rabatHref = localizedHref("/da/rabat", lang);
 					src="/images/logos/seedsigner.webp"
 					alt="SeedSigner by GoBrrr"
 					class="collaborator-logo"
+					loading="lazy"
+					decoding="async"
 				/>
 			</a>			<a
 				href="https://21energy.com/enogtyve"
@@ -85,18 +98,22 @@ const rabatHref = localizedHref("/da/rabat", lang);
 					src="/images/logos/21energy.png"
 					alt="21energy"
 					class="collaborator-logo"
+					loading="lazy"
+					decoding="async"
 				/>
 			</a>
 			<a
 				href="https://heatbit.com/?ref=ENOGTYVE"
 				class="collaborator-card"
 				target="_blank"
-				rel="noopener noreferrer"
+				rel="sponsored noopener noreferrer"
 			>
 				<img
 					src="/images/logos/heatbit_w.svg"
 					alt="Heatbit"
 					class="collaborator-logo"
+					loading="lazy"
+					decoding="async"
 				/>
 			</a>
 			<a
@@ -109,6 +126,8 @@ const rabatHref = localizedHref("/da/rabat", lang);
 					src="/images/logos/btcprague.png"
 					alt="BTCPrague"
 					class="collaborator-logo"
+					loading="lazy"
+					decoding="async"
 				/>
 			</a>
 			<a
@@ -121,6 +140,8 @@ const rabatHref = localizedHref("/da/rabat", lang);
 					src="/images/logos/btchel.png"
 					alt="BTCHel"
 					class="collaborator-logo"
+					loading="lazy"
+					decoding="async"
 				/>
 			</a>
 			<a
@@ -133,6 +154,8 @@ const rabatHref = localizedHref("/da/rabat", lang);
 					src="/images/logos/daylight.svg"
 					alt="Daylight"
 					class="collaborator-logo"
+					loading="lazy"
+					decoding="async"
 				/>
 			</a>
 			<a
@@ -145,6 +168,8 @@ const rabatHref = localizedHref("/da/rabat", lang);
 					src="/images/logos/shop21.png"
 					alt="Shop21"
 					class="collaborator-logo"
+					loading="lazy"
+					decoding="async"
 				/>
 			</a>
 		</div>
@@ -185,6 +210,14 @@ const rabatHref = localizedHref("/da/rabat", lang);
 		font-size: 0.95rem;
 		color: var(--text-light);
 		opacity: 0.8;
+		text-align: center;
+		margin: 0 auto 0.5rem auto;
+		max-width: 600px;
+	}
+
+	.referral-note {
+		font-size: 0.85rem;
+		color: var(--text-muted);
 		text-align: center;
 		margin: 0 auto clamp(1rem, 2vh, 1.5rem) auto;
 		max-width: 600px;

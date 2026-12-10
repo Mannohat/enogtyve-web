@@ -146,7 +146,7 @@ const categories = [
     items: [
       {
         name: "Words & Terms",
-        url: "/en/get-started/terms-and-words",
+        url: "/en/get-started/terms-and-words/",
         info: "Glossary of Bitcoin and economics terms in Danish",
         support: "",
         logo: "/images/icons/lookup.png",
@@ -411,7 +411,7 @@ const upcoming = [
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section p {
@@ -473,7 +473,7 @@ const upcoming = [
 
   .initiatives-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 0.85rem;
   }
 
@@ -502,6 +502,10 @@ const upcoming = [
 
   .initiative-card.upcoming {
     border-style: dashed;
+  }
+
+  /* Upcoming: dim only the icon, so the text stays readable */
+  .initiative-card.upcoming .card-logo {
     opacity: 0.75;
   }
 
@@ -541,7 +545,7 @@ const upcoming = [
   .card-info {
     font-size: 0.85rem;
     line-height: 1.6;
-    color: rgba(204, 204, 204, 0.7);
+    color: var(--text-muted);
     margin: 0;
     flex-grow: 1;
   }
@@ -563,7 +567,8 @@ const upcoming = [
 
   .card-support code {
     font-size: 0.73rem;
-    color: rgba(247, 147, 26, 0.7);
+    /* Lighter orange: plain --primary is too faint on the tinted card */
+    color: #f9ae53;
     background: rgba(247, 147, 26, 0.08);
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
@@ -579,7 +584,7 @@ const upcoming = [
     border: none;
     padding: 0.25rem;
     border-radius: 4px;
-    color: rgba(247, 147, 26, 0.55);
+    color: var(--primary);
     cursor: pointer;
     transition: color 0.2s ease, background 0.2s ease;
   }
@@ -610,7 +615,7 @@ const upcoming = [
 
   .upcoming-section .upcoming-note {
     font-size: 0.9rem;
-    color: rgba(204, 204, 204, 0.7);
+    color: var(--text-muted);
     margin-bottom: 1rem;
     line-height: 1.7;
   }
@@ -627,7 +632,7 @@ const upcoming = [
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: rgba(247, 147, 26, 0.8);
+    color: #f9ae53;
     background: rgba(247, 147, 26, 0.1);
     padding: 0.2rem 0.6rem;
     border-radius: 4px;

@@ -14,14 +14,15 @@ const directories = [
     },
 ];
 
-const regions = [
+type RegionLink = { name: string; url: string; desc: string; external?: boolean };
+const regions: { title: string; icon: string; links: RegionLink[] }[] = [
     {
         title: "World",
         icon: "🌍",
         links: [
             {
                 name: "Twentyone.world",
-                url: "/en/explore/twentyone-world",
+                url: "/en/explore/twentyone-world/",
                 desc: "Global Bitcoin community",
                 external: false,
             },
@@ -164,7 +165,7 @@ const regions = [
     .content-section {
         margin-bottom: 2.5rem;
         line-height: 1.8;
-        color: var(--text-light, #ccc);
+        color: var(--text-muted);
     }
 
     .content-section p {
@@ -188,7 +189,7 @@ const regions = [
     /* Links grid */
     .links-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
         gap: 0.75rem;
     }
 
@@ -220,13 +221,13 @@ const regions = [
     .link-name {
         font-weight: 600;
         font-size: 0.95rem;
-        color: var(--text-light, #ccc);
+        color: var(--text-muted);
     }
 
     .link-desc {
         font-size: 0.8rem;
         line-height: 1.5;
-        color: rgba(204, 204, 204, 0.5);
+        color: var(--text-muted);
     }
 
     .link-arrow {

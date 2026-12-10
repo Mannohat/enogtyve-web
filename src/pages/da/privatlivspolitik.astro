@@ -9,42 +9,72 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 >
     <div class="container policy-content">
         <h1>Privatlivspolitik</h1>
-        <p class="last-updated">Senest opdateret: Februar 2026</p>
+        <p class="last-updated">Opdateret <time datetime="2026-12-10">10. december 2026</time></p>
 
         <section>
-            <h2>1. Om sitet</h2>
+            <h2>1. Hvem står bag</h2>
             <p>
-                Enogtyve.org er et frivilligt drevet dansk Bitcoin-fællesskab og informationssite. Vi indsamler ikke personoplysninger.
+                Enogtyve.org er et frivilligt drevet dansk Bitcoin-fællesskab og informationssite. Du behøver ikke en konto for at bruge sitet. Har du spørgsmål om dine data, så skriv til os:
+            </p>
+            <p>
+                <strong>enogtyve.org</strong><br />
+                Danmark<br />
+                E-mail: <a href="mailto:kontakt@enogtyve.org">kontakt@enogtyve.org</a>
             </p>
         </section>
 
         <section>
-            <h2>2. Cookies og tracking</h2>
+            <h2>2. Hosting</h2>
             <p>
-                Sitet anvender ingen cookies og indsamler ingen personhenførbare oplysninger. Vi bruger Umami Analytics til anonymiserede besøgstal — det er ikke muligt at identificere individuelle brugere.
+                Sitet ligger hos <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Netlify</a>. Når du besøger en side, modtager Netlify din IP-adresse og oplysninger om din browser og gemmer dem i serverlogs, så siden kan leveres og holdes sikker.
             </p>
         </section>
 
         <section>
-            <h2>3. Dine rettigheder</h2>
+            <h2>3. Besøgsstatistik</h2>
+            <p>
+                Vi tæller besøg med Umami Cloud. Umami bruger din IP-adresse og oplysninger om din browser til at tælle besøget og anslå land og by, men gemmer ikke din IP-adresse. Statistikken indeholder, hvilke sider der bliver set, hvor besøget kom fra, omtrentligt land og by, browser, styresystem, enhedstype, skærmstørrelse og sprog, og hvor mange der klikker på menupunktet Undervisning & workshops. Umami sætter ingen cookies. Vi gør det, fordi vi har en legitim interesse i at vide, hvilke sider der bliver brugt (GDPR art. 6, stk. 1, litra f). Læs mere i <a href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer">Umamis privatlivspolitik</a>.
+            </p>
+        </section>
+
+        <section>
+            <h2>4. Andre tjenester</h2>
+            <p>
+                Nogle funktioner bruger andre tjenester, og så gælder deres egne privatlivsregler. Når din browser forbinder til dem, modtager de din IP-adresse og oplysninger om din browser:
+            </p>
+            <ul>
+                <li><strong>mempool.space:</strong> på forsiden og <a href="/stillearly.html">blokhøjde-siden</a> henter din browser live blokdata direkte fra mempool.space.</li>
+                <li><strong>Spotify og YouTube:</strong> playlisten og videoerne indlæses først, når du klikker på knappen. Derefter kan Spotify og YouTube sætte deres egne cookies.</li>
+                <li><strong>BTCPay:</strong> først når du åbner donationsboksen (<em>Støt med sats</em>), henter din browser BTCPay-logoet fra BTCPay-serveren btcpay.ideasarelikeflames.org. Giver du et bidrag, sendes du videre dertil, og serveren håndterer betalingen.</li>
+                <li><strong>GitHub:</strong> foreslår du en ressource, sender vi forslaget videre til GitHub, hvor det bliver offentliggjort som et issue. Din IP-adresse kommer ikke med, men skriv ikke personlige oplysninger i forslaget.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>5. Cookies og lokal lagring</h2>
+            <p>
+                Enogtyve.org sætter ingen cookies. De engelske sider gemmer ét flag i din browser (localStorage: <code>en-ai-translation-notice</code>), så beskeden om AI-oversættelse kun vises én gang. Flaget bliver i din browser og sendes ingen steder hen.
+            </p>
+        </section>
+
+        <section>
+            <h2>6. Links til andre sider</h2>
+            <p>
+                Mange links til andre sider har en kode som <code>?ref=enogtyve</code>, så den anden side kan se, at du kom fra ENOGTYVE. Nogle links er henvisningslinks: ENOGTYVE kan få en lille provision uden ekstra pris for dig. Det påvirker ikke, hvad vi anbefaler. Når du forlader enogtyve.org, gælder den anden sides privatlivsregler.
+            </p>
+        </section>
+
+        <section>
+            <h2>7. Dine rettigheder</h2>
             <p>
                 Under GDPR har du ret til indsigt, berigtigelse, sletning og indsigelse. Du kan også indgive klage til <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener noreferrer">Datatilsynet</a>.
             </p>
         </section>
 
         <section>
-            <h2>4. Ændringer</h2>
+            <h2>8. Ændringer</h2>
             <p>
                 Denne politik kan opdateres. Datoen øverst angiver seneste version.
-            </p>
-        </section>
-
-        <section>
-            <h2>5. Kontakt</h2>
-            <p>
-                <strong>enogtyve.org</strong><br />
-                Danmark<br />
-                E-mail: <a href="mailto:kontakt@enogtyve.org">kontakt@enogtyve.org</a>
             </p>
         </section>
     </div>
@@ -63,7 +93,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         color: var(--primary);
     }
 
-    .last-updated {
+    .policy-content .last-updated {
         color: var(--text-light);
         font-size: 0.9rem;
         margin-bottom: 2.5rem;
@@ -85,6 +115,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         color: var(--text-light);
         line-height: 1.7;
         margin-bottom: 1rem;
+    }
+
+    .policy-content ul {
+        color: var(--text-light);
+        line-height: 1.7;
+        margin: 0 0 1rem 1.25rem;
+    }
+
+    .policy-content li {
+        margin-bottom: 0.5rem;
     }
 
     .policy-content a {

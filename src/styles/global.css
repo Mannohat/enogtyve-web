@@ -11,7 +11,9 @@
   --primary-dark: #d67d15;
   --secondary: #4d4d4d;
   --text: #e0e0e0;
-  --text-light: #999;
+  --text-light: #adadad;
+  /* Secondary text that must stay readable on cards (about 7:1 on #333) */
+  --text-muted: #c4c4c4;
   --background: #222222;
   --background-alt: #000000;
   --background-nav: #1a1a1a;
@@ -49,6 +51,27 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.2;
   margin-bottom: var(--space-sm);
   font-weight: 700;
+}
+
+/* Long Danish compound words must not push headings past the screen edge.
+   Only words of 10+ letters are hyphenated, so short titles stay whole. */
+h1, h2, h3 {
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+}
+
+/* Media never wider than its column. svg only gets max-width, so inline
+   icons sized by their width/height attributes keep their height. */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  max-width: 100%;
 }
 
 a {
@@ -150,6 +173,23 @@ pre code {
 
 .search-box button:hover {
   background: var(--primary-dark);
+}
+
+/* iOS Safari zooms the page when a text field under 16px gets focus.
+   !important because component styles set smaller sizes on their fields;
+   number, checkbox and other non-text inputs are left alone. */
+@media (max-width: 768px) {
+  input:not([type]),
+  input[type="text"],
+  input[type="search"],
+  input[type="url"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 /* Search Results Dropdown */

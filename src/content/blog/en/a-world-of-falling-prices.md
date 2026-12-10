@@ -7,8 +7,6 @@ tags: ["money", "inflation", "bitcoin", "economics", "cantillon"]
 language: "en"
 ---
 
-# A World of Falling Prices
-
 **One upward trend I see is people complaining about constant price increases — and rightly so!**
 
 **Unfortunately, far too many people point in the wrong direction. Far too many blame various ideologies, people, parties, and so on as the cause. Unfortunately, we just have to dig even deeper than that, so let me give you an overview.**
@@ -322,3 +320,5 @@ Sooo — to wrap up:
 *This blog post was written by @barekev*
 
 You can follow @barekev on Nostr: https://primal.net/barekev or otherwise see [https://linktr.ee/barekev](https://linktr.ee/barekev)
+
+**Editor's note:** This is a guest post from 2023 and reflects the author's own views. Bitcoin has its own risks too: the price can swing a lot, and you can lose your bitcoin if you lose your backup or fall for a scam. The price calculation is a thought experiment, not a forecast. Only buy with money you can afford to lose.

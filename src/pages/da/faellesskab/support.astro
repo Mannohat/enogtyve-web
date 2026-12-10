@@ -11,7 +11,7 @@ const ways = [
   {
     title: "Deltag i debatten",
     desc: "Tag del i samtalen i de forskellige grupper og podcasts. Din stemme og dine erfaringer inspirerer andre.",
-    link: { label: "Se podcasts", url: "/da/podcasts" },
+    link: { label: "Se podcasts", url: "/da/podcasts/" },
     icon: "/images/icons/debate.png",
   },
 
@@ -56,7 +56,7 @@ const ways = [
     desc: "Kør din egen Bitcoin-node. Noderunners kan slutte sig til ENOGTYVE-fællesskabet på Amboss.space.",
     link: {
       label: "Amboss.space",
-      url: "http://amboss.enogtyve.org",
+      url: "https://amboss.enogtyve.org",
       external: true,
     },
     icon: "/images/icons/noderunner.png",
@@ -67,7 +67,7 @@ const ways = [
     desc: "Se listen over danske Bitcoin-initiativer. Måske kan du hjælpe et eksisterende projekt – eller starte dit eget.",
     link: {
       label: "Bitcoin-initiativer i Danmark",
-      url: "/da/faellesskab/initiativer-danmark",
+      url: "/da/faellesskab/initiativer-danmark/",
     },
     icon: "/images/icons/udforsk.png",
   },
@@ -146,7 +146,7 @@ const ways = [
         >
           Telegram-fællesskabet →
         </a>
-        <a href="/da/faellesskab/initiativer-danmark" class="closing-link">
+        <a href="/da/faellesskab/initiativer-danmark/" class="closing-link">
           Se danske initiativer →
         </a>
       </div>
@@ -187,7 +187,7 @@ const ways = [
   /* Ways grid */
   .ways-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1.25rem;
     margin-bottom: 3rem;
   }

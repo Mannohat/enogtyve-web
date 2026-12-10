@@ -1,0 +1,873 @@
+[
+  {
+    "Term": "Lightning netværket",
+    "English": "Lightning network",
+    "Description": "En løsning der bygger ovenpå Bitcoin designet til at øge skalerbarheden og hastigheden af Bitcointransaktioner.",
+    "DescriptionEn": "A solution built on top of Bitcoin, designed to make Bitcoin transactions faster and to let the network handle many more of them.",
+    "Links": [
+      {
+        "Title": "Information om Lightning netværket på enogtyve.org",
+        "Href": "https://enogtyve.org/da/laer-mere/lightning/",
+        "TitleEn": "Information about the Lightning network on enogtyve.org",
+        "HrefEn": "https://enogtyve.org/en/learn/lightning/"
+      }
+    ]
+  },
+  {
+    "Term": "Nostr",
+    "English": "Nostr",
+    "Description": "Nostr er en åben protokol og tager udgangspunkt i nogle af de samme principper som Bitcoin med public/private nøgle-par. Nostr kan bruges til mange ting, bla. til at lave et decentralt socialt netværk.",
+    "DescriptionEn": "Nostr is an open protocol built on some of the same principles as Bitcoin, using public/private key pairs. Nostr can be used for many things, for example to build a decentralized social network.",
+    "Links": [
+      {
+        "Title": "Nostr.com",
+        "Href": "https://nostr.com/"
+      }
+    ]
+  },
+  {
+    "Term": "Blokkæde",
+    "English": "Blockchain",
+    "Description": "En distribueret database, hvor Bitcoins transaktioner lagres i blokke, som er kædet sammen og transaktionerne kan derfor ikke senere ændres.",
+    "DescriptionEn": "A distributed database where Bitcoin's transactions are stored in blocks that are chained together, so the transactions cannot be changed later.",
+    "Links": []
+  },
+  {
+    "Term": "Privat nøgle",
+    "English": "Private key",
+    "Description": "En hemmelig kode, som tillader en bruger at bruge sine bitcoin.",
+    "DescriptionEn": "A secret code that lets a user spend their bitcoin.",
+    "Links": []
+  },
+  {
+    "Term": "Offentlig nøgle",
+    "English": "Public key",
+    "Description": "En kode der er udledt fra en privat nøgle som en brugers bitcoin tilknyttes.",
+    "DescriptionEn": "A code derived from a private key, which a user's bitcoin are tied to.",
+    "Links": []
+  },
+  {
+    "Term": "Minedrift",
+    "English": "Mining",
+    "Description": "Processen hvor nye Bitcoins bliver skabt og transaktioner bliver bekræftet på netværket.",
+    "DescriptionEn": "The process by which new bitcoin are created and transactions are confirmed on the network.",
+    "Links": []
+  },
+  {
+    "Term": "Minedriver",
+    "English": "Miner",
+    "Description": "En person, gruppe eller firma der udfører minedrift.",
+    "DescriptionEn": "A person, group or company that does mining.",
+    "Links": []
+  },
+  {
+    "Term": "Knudepunkt",
+    "English": "Node",
+    "Description": "En computer, der deltager i Bitcoin-netværket og validerer blokke.",
+    "DescriptionEn": "A computer that takes part in the Bitcoin network and checks (validates) blocks and transactions.",
+    "Links": []
+  },
+  {
+    "Term": "Satoshi (enhed)",
+    "English": "Satoshi",
+    "Description": "Den mindste enhed af bitcoin, svarende til 0.00000001 BTC.",
+    "DescriptionEn": "The smallest unit of bitcoin, equal to 0.00000001 BTC.",
+    "Links": []
+  },
+  {
+    "Term": "Transaktionsgebyr",
+    "English": "Transaction fee",
+    "Description": "Et gebyr der betales til minedriverne for at få en Bitcoin-transaktion behandlet og bekræftet af netværket.",
+    "DescriptionEn": "A fee paid to miners to have a Bitcoin transaction processed and confirmed by the network.",
+    "Links": []
+  },
+  {
+    "Term": "Bekræftelse",
+    "English": "Confirmation",
+    "Description": "En proces, hvor en transaktion gennemgår validering og tilføjes til blokkæden.",
+    "DescriptionEn": "The process in which a transaction is validated and added to the blockchain. Each new block added after it counts as one more confirmation.",
+    "Links": []
+  },
+  {
+    "Term": "Konsensus",
+    "English": "Consensus",
+    "Description": "Måden hvorpå Bitcoin-netværket bliver enige om verificering og bekræftelse af transaktioner.",
+    "DescriptionEn": "The way the Bitcoin network agrees on which transactions are valid and confirmed.",
+    "Links": []
+  },
+  {
+    "Term": "Halvering",
+    "English": "Halving",
+    "Description": "En begivenhed i Bitcoin-netværket, hvor belønningen for minedrift halveres, hvilket sker omtrent hvert 4. år.",
+    "DescriptionEn": "An event in the Bitcoin network where the reward for mining new blocks is cut in half. It happens every 210,000 blocks, roughly every four years.",
+    "Links": []
+  },
+  {
+    "Term": "Peer-to-peer netværk (P2P)",
+    "English": "Peer-to-peer network",
+    "Description": "Et decentraliseret netværk, hvor to parter kan interagere direkte uden en mellemliggende tredjepart.",
+    "DescriptionEn": "A decentralized network where two parties can deal with each other directly, without a third party in between.",
+    "Links": []
+  },
+  {
+    "Term": "Offline opbevaring",
+    "English": "Cold storage",
+    "Description": "En sikkerhedsmetode til opbevaring af Bitcoin offline, væk fra potentielle internettets trusler.",
+    "DescriptionEn": "A security method where the keys to your bitcoin are kept offline, away from threats on the internet.",
+    "Links": []
+  },
+  {
+    "Term": "Tegnebog",
+    "English": "Wallet",
+    "Description": "En digital tegnebog, hvor brugere opbevarer deres Bitcoin.",
+    "DescriptionEn": "A digital wallet where users keep their bitcoin. Strictly speaking, the wallet holds the keys that control the bitcoin, while the bitcoin themselves are recorded on the blockchain.",
+    "Links": []
+  },
+  {
+    "Term": "Multisignatur",
+    "English": "Multisignature (Multisig)",
+    "Description": "En type Bitcoin-tegnebog, der kræver godkendelse fra flere parter for at udføre en transaktion. Dette kan øge sikkerheden.",
+    "DescriptionEn": "A type of Bitcoin wallet that needs approval from several keys, for example 2 out of 3, before a transaction can be made. This can increase security.",
+    "Links": []
+  },
+  {
+    "Term": "Anti-fragilitet",
+    "English": "Anti-fragility",
+    "Description": "Et koncept introduceret af Nassim Nicholas Taleb, der beskriver systemer, som ikke kun er resistente over for stress og chok, men som faktisk bliver stærkere under sådanne forhold.",
+    "DescriptionEn": "A concept introduced by Nassim Nicholas Taleb that describes systems which do not just withstand stress and shocks, but actually get stronger from them.",
+    "Links": []
+  },
+  {
+    "Term": "Genstandspenge",
+    "English": "Artifact Money",
+    "Description": "En form for penge, der får sin værdi fra det fysiske materiale, det er lavet af, og den kulturelle betydning, det har. Historisk set kunne dette være sjældne skaller, perler, eller specielle sten.",
+    "DescriptionEn": "A form of money that gets its value from the physical material it is made of and from its cultural meaning. Historically, this could be rare shells, beads or special stones.",
+    "Links": []
+  },
+  {
+    "Term": "Østrigske Økonomiske Skole",
+    "English": "Austrian economics",
+    "Description": "En skole inden for økonomisk tænkning, som vægter den individuelle aktørs rolle, tidspræference, og subjektiv værdi. Det er en skole, der ofte er kritisk over for centralbanker og interventionistisk økonomisk politik.",
+    "DescriptionEn": "A school of economic thought that stresses the role of the individual, time preference and subjective value. It is often critical of central banks and of interventionist economic policy.",
+    "Links": []
+  },
+  {
+    "Term": "Byttehandel",
+    "English": "Barter",
+    "Description": "Den ældste form for handel, hvor varer og tjenester byttes direkte uden brug af penge som mellemled.",
+    "DescriptionEn": "The oldest form of trade, where goods and services are exchanged directly, without money as a go-between.",
+    "Links": []
+  },
+  {
+    "Term": "Grundpenge",
+    "English": "Base money",
+    "Description": "Den mest grundlæggende form for penge i et givent penge- og banksystem, ofte centralbankens penge, som ikke har gæld tilknyttet.",
+    "DescriptionEn": "The most basic form of money in a given money and banking system, often the central bank's money, which is not tied to any debt.",
+    "Links": []
+  },
+  {
+    "Term": "Ihændehaveraktiv",
+    "English": "Bearer asset",
+    "Description": "En aktivtype, hvor ejendomsretten bestemmes af besiddelse. Den, der fysisk besidder aktivet, ejer og kontrollerer det.",
+    "DescriptionEn": "A type of asset where ownership is decided by possession: whoever physically holds the asset owns and controls it.",
+    "Links": []
+  },
+  {
+    "Term": "Blokbelønning",
+    "English": "Block reward",
+    "Description": "Belønningen, som miners modtager for at bekræfte transaktioner og tilføje nye blokke til blokkæden.",
+    "DescriptionEn": "The reward miners receive for confirming transactions and adding new blocks to the blockchain. It is made up of the block subsidy plus the transaction fees in the block.",
+    "Links": []
+  },
+  {
+    "Term": "Bloktilskud",
+    "English": "Block subsidy",
+    "Description": "En fast mængde der gives til en minedriver for at finde en blok.",
+    "DescriptionEn": "A fixed amount of new bitcoin given to the miner who finds a block. The amount is cut in half at every halving.",
+    "Links": []
+  },
+  {
+    "Term": "Krigen om bitcoins uforanderlighed",
+    "English": "Block Size War",
+    "Description": "En kontrovers indenfor Bitcoin-samfundet vedrørende, hvor store blokke i blokkæden bør være og hvorvidt Bitcoin kan ændres.",
+    "DescriptionEn": "A dispute in the Bitcoin community, mainly from 2015 to 2017, about how large the blocks in the blockchain should be and whether Bitcoin's rules can be changed.",
+    "Links": []
+  },
+  {
+    "Term": "Konjunkturcyklus",
+    "English": "Boom-and-bust cycle",
+    "Description": "En økonomisk cyklus karakteriseret ved perioder med hurtig økonomisk vækst (boom) efterfulgt af recessioner (bust).",
+    "DescriptionEn": "An economic cycle marked by periods of rapid economic growth (boom) followed by recessions (bust).",
+    "Links": []
+  },
+  {
+    "Term": "Kapitalgoder",
+    "English": "Capital goods",
+    "Description": "Varer, der anvendes til produktion af andre varer og tjenesteydelser snarere end at blive solgt til forbrugeren direkte.",
+    "DescriptionEn": "Goods that are used to produce other goods and services, rather than being sold directly to consumers.",
+    "Links": []
+  },
+  {
+    "Term": "Kontanter",
+    "English": "Cash",
+    "Description": "Fysiske penge, såsom mønter og sedler, eller bitcoin der tillader direkte, peer-to-peer transaktioner uden behov for en mellemliggende part eller godkendelse. Dets brug er svær at censurere, da det ikke kræver en central autoritet.",
+    "DescriptionEn": "Physical money, such as coins and notes, or bitcoin, which allow direct peer-to-peer payments without a middleman or anyone's approval. Its use is hard to censor because it does not require a central authority.",
+    "Links": []
+  },
+  {
+    "Term": "Modstandsdygtig overfor censur",
+    "English": "Censorship resistance",
+    "Description": "Evnen for et system (f.eks. Bitcoin) til at fungere uden at blive forstyrret eller kontrolleret af en central autoritet.",
+    "DescriptionEn": "The ability of a system (such as Bitcoin) to keep working without being disrupted or controlled by a central authority.",
+    "Links": []
+  },
+  {
+    "Term": "Sammenfald i ønsker",
+    "English": "Coincidence of wants",
+    "Description": "Situationen hvor to parter hver har noget, den anden ønsker, hvilket er nødvendigt for byttehandel.",
+    "DescriptionEn": "The situation where each of two parties has something the other wants, which is needed for barter to work.",
+    "Links": []
+  },
+  {
+    "Term": "Råvarer",
+    "English": "Commodities",
+    "Description": "Grundlæggende varer, der kan købes og sælges, ofte brugt som input i fremstillingen af andre varer eller tjenesteydelser.",
+    "DescriptionEn": "Basic goods that can be bought and sold, often used as inputs when making other goods or services.",
+    "Links": []
+  },
+  {
+    "Term": "Konsensusregler",
+    "English": "Consensus rules",
+    "Description": "De regler, som alle deltagere i et netværk (f.eks. Bitcoin) skal følge for at opretholde netværkets integritet og sikkerhed.",
+    "DescriptionEn": "The rules that all participants in a network (such as Bitcoin) must follow to keep the network sound and secure.",
+    "Links": []
+  },
+  {
+    "Term": "Modpartsrisiko",
+    "English": "Counterparty risk",
+    "Description": "Risikoen for, at en af parterne i en finansiel transaktion vil misligholde eller ikke vil være i stand til at opfylde sine forpligtelser.",
+    "DescriptionEn": "The risk that one of the parties in a financial transaction defaults or is unable to meet its obligations.",
+    "Links": []
+  },
+  {
+    "Term": "Depotforvalter",
+    "English": "Custodial service",
+    "Description": "Tjenester, hvor en tredjepart opbevarer og styrer aktiver (f.eks. Bitcoin) på vegne af en bruger. Dermed har brugeren ikke længere fuld kontrol over aktivet.",
+    "DescriptionEn": "A service where a third party holds and manages assets (such as bitcoin) on behalf of a user. This means the user no longer has full control over the asset.",
+    "Links": []
+  },
+  {
+    "Term": "Cypherpunk",
+    "English": "Cypherpunk",
+    "Description": "En bevægelse fokuseret på brug af kryptografi til at skabe privatliv og politisk forandring. Bitcoin udsprang af denne bevægelse.",
+    "DescriptionEn": "A movement focused on using cryptography to protect privacy and bring about political change. Bitcoin grew out of this movement.",
+    "Links": []
+  },
+  {
+    "Term": "Devaluering",
+    "English": "Debasement",
+    "Description": "Processen med at reducere værdien af en valuta, ofte ved at øge mængden af den.",
+    "DescriptionEn": "The process of reducing the value of a currency, often by increasing the amount of it.",
+    "Links": []
+  },
+  {
+    "Term": "Depression",
+    "English": "Depression",
+    "Description": "En langvarig nedgang i økonomisk aktivitet, ofte karakteriseret ved en dyb recession.",
+    "DescriptionEn": "A long-lasting decline in economic activity, often marked by a deep recession.",
+    "Links": []
+  },
+  {
+    "Term": "Valuta",
+    "English": "Currency",
+    "Description": "Et betalingsmiddel, der er almindeligt accepteret i bytte for varer og tjenester.",
+    "DescriptionEn": "A means of payment that is widely accepted in exchange for goods and services.",
+    "Links": []
+  },
+  {
+    "Term": "Dobbeltforbrugsproblemet",
+    "English": "Double-spending problem",
+    "Description": "Risikoen for, at en digital valuta kan bruges flere gange. Dette problem er unikt for digitale valutaer.",
+    "DescriptionEn": "The risk that the same digital money can be spent more than once, since digital data can be copied. This problem is unique to digital currencies. Bitcoin solves it without a central party, using proof-of-work and the blockchain.",
+    "Links": []
+  },
+  {
+    "Term": "Økonomisk udregning",
+    "English": "Economic calculation",
+    "Description": "Måden vi bruger priser til at beslutte, hvad, hvordan og hvor meget der skal produceres. Tænk på det som at bruge priser til at hjælpe os med at træffe smarte økonomiske beslutninger, så vi får mest muligt ud af vores ressourcer.",
+    "DescriptionEn": "The way we use prices to decide what to produce, how to produce it and how much. Think of it as using prices to help us make smart economic decisions, so we get the most out of our resources.",
+    "Links": []
+  },
+  {
+    "Term": "Federal Reserve",
+    "English": "The Federal Reserve",
+    "Description": "USA's centralbank, ansvarlig for landets pengepolitik.",
+    "DescriptionEn": "The central bank of the United States, responsible for the country's monetary policy.",
+    "Links": []
+  },
+  {
+    "Term": "Endelig afvikling",
+    "English": "Final settlement",
+    "Description": "Det sidste skridt i en betalingsproces, hvor betaling er foretaget og ikke længere kan ændres.",
+    "DescriptionEn": "The last step in a payment process, where the payment has been made and can no longer be changed.",
+    "Links": []
+  },
+  {
+    "Term": "Forgrening",
+    "English": "Fork",
+    "Description": "En ændring eller opdeling i en blokkæde, hvor der skabes en ny version af kæden.",
+    "DescriptionEn": "A change to, or split in, a blockchain, where a new version of the chain is created.",
+    "Links": []
+  },
+  {
+    "Term": "Brøkreservebankvæsen",
+    "English": "Fractional reserve banking",
+    "Description": "Et bankvæsen, hvor banker kun holder en brøkdel af kundens indskud i reserve og låner resten ud.",
+    "DescriptionEn": "A banking system where banks keep only a fraction of their customers' deposits in reserve and lend out the rest.",
+    "Links": []
+  },
+  {
+    "Term": "Guldstandard",
+    "English": "Gold standard",
+    "Description": "Et pengesystem, hvor en valutas værdi er direkte knyttet til guld.",
+    "DescriptionEn": "A monetary system where a currency's value is directly tied to gold.",
+    "Links": []
+  },
+  {
+    "Term": "Stærke penge",
+    "English": "Hard money",
+    "Description": "Penge hvis mængde det er svært at udvide.",
+    "DescriptionEn": "Money whose supply is hard to increase.",
+    "Links": []
+  },
+  {
+    "Term": "Uforanderlig",
+    "English": "Immutable",
+    "Description": "Noget, der ikke kan ændres eller modificeres. F.eks. er reglerne for Bitcoin-protokollen uforanderlige.",
+    "DescriptionEn": "Something that cannot be changed or modified. For example, transactions recorded in Bitcoin's blockchain cannot be changed afterwards, and Bitcoin's core rules are designed to be very hard to change.",
+    "Links": []
+  },
+  {
+    "Term": "Individuel suverænitet",
+    "English": "Individual sovereignty",
+    "Description": "En persons ret og evne til at have fuld kontrol over sin egen person og ejendom uden indgriben fra eksterne styringsmekanismer som f.eks. staten.",
+    "DescriptionEn": "A person's right and ability to have full control over their own person and property, without interference from outside powers such as the state.",
+    "Links": []
+  },
+  {
+    "Term": "Hovedbog",
+    "English": "Ledger",
+    "Description": "En optegnelse over alle transaktioner i et givent system, som for eksempel Bitcoin's blokkæde.",
+    "DescriptionEn": "A record of all transactions in a given system, such as Bitcoin's blockchain.",
+    "Links": []
+  },
+  {
+    "Term": "Lovligt betalingsmiddel",
+    "English": "Legal tender",
+    "Description": "Penge, som ifølge lov skal accepteres som betaling for gæld og bruges til at betale skatter.",
+    "DescriptionEn": "Money that by law must be accepted as payment of debts and can be used to pay taxes.",
+    "Links": []
+  },
+  {
+    "Term": "Tidspræference",
+    "English": "Time preference rate",
+    "Description": "Hvor meget en person værdisætter en belønning nu, sammenlignet med en belønning i fremtiden. En person med en høj tidspræference vil være villig til at optage et lån med høje renter, mens en person med en lav tidspræference kun vil låne penge til en lav rente.",
+    "DescriptionEn": "How much a person values a reward now compared with a reward in the future. A person with a high time preference will be willing to take out a loan at a high interest rate, while a person with a low time preference will only borrow money at a low rate.",
+    "Links": []
+  },
+  {
+    "Term": "Fejlinvesteringer",
+    "English": "Malinvestments",
+    "Description": "Investeringer, der er gjort på grund af fejlagtige signaler i markedet, ofte pga. forstyrrelser i renten.",
+    "DescriptionEn": "Investments made because of false signals in the market, often caused by distorted interest rates.",
+    "Links": []
+  },
+  {
+    "Term": "Marginal nytteværdi",
+    "English": "Marginal utility",
+    "Description": "Den værdi en person tillægger at forbruge en ekstra enhed af noget. De fleste vil værdisætte det første og det syvende stykke kage forskelligt.",
+    "DescriptionEn": "The value a person places on consuming one more unit of something. Most people value the first and the seventh piece of cake differently.",
+    "Links": []
+  },
+  {
+    "Term": "Markedsboble",
+    "English": "Market bubble",
+    "Description": "En periode hvor priserne på aktiver stiger langt over deres faktiske værdi.",
+    "DescriptionEn": "A period when the prices of assets rise far above their actual value.",
+    "Links": []
+  },
+  {
+    "Term": "Betalingsmiddel",
+    "English": "Medium of exchange",
+    "Description": "Den vare der bruges til at bytte for varer og tjenester, dvs. typisk penge.",
+    "DescriptionEn": "The thing used to trade for goods and services, which is usually money.",
+    "Links": []
+  },
+  {
+    "Term": "Monetær ekspansion",
+    "English": "Monetary expansion",
+    "Description": "Når mængden af penge i et økonomisk system øges.",
+    "DescriptionEn": "When the amount of money in an economy is increased.",
+    "Links": []
+  },
+  {
+    "Term": "Pengemængde",
+    "English": "Money supply",
+    "Description": "Den samlede mængde penge tilgængelig i en økonomi på et bestemt tidspunkt.",
+    "DescriptionEn": "The total amount of money available in an economy at a given time.",
+    "Links": []
+  },
+  {
+    "Term": "Alternativomkostning",
+    "English": "Opportunity cost",
+    "Description": "Omkostningen ved at træffe en beslutning ifht. en anden beslutning.",
+    "DescriptionEn": "The cost of a choice, measured by what you give up: the value of the best alternative you did not choose.",
+    "Links": []
+  },
+  {
+    "Term": "Bevis-for-arbejde",
+    "English": "Proof-of-Work (PoW)",
+    "Description": "En metode i en blokkæde til at forhindre spam og cyberangreb ved at kræve, at brugere udfører nogle beregninger. Bevis-for-arbejde er med til at skabe Bitcoin's sikkerhed.",
+    "DescriptionEn": "A method used in a blockchain to prevent spam and attacks by requiring computing work. In Bitcoin, miners must do this work to add new blocks, and it is a key part of Bitcoin's security.",
+    "Links": []
+  },
+  {
+    "Term": "Salgbar",
+    "English": "Salable",
+    "Description": "Evnen til hurtigt og let at omdanne et aktiv til kontanter eller bytte det for noget andet. Penge er som udgangspunkt det mest salgbare aktiv, mens ejendomme til sammenligning typisk ikke er specielt salgbare.",
+    "DescriptionEn": "How quickly and easily an asset can be turned into cash or exchanged for something else. Money is normally the most salable asset, while property, by comparison, is usually not very salable.",
+    "Links": []
+  },
+  {
+    "Term": "Skaleringsproblem",
+    "English": "Scaling problem",
+    "Description": "Udfordringen ved at øge kapaciteten af netværk. Det kan f.eks. være udfordringen ved at få Bitcoin til at håndtere flere transaktioner.",
+    "DescriptionEn": "The challenge of increasing a network's capacity, for example getting Bitcoin to handle more transactions.",
+    "Links": []
+  },
+  {
+    "Term": "Knaphed",
+    "English": "Scarcity",
+    "Description": "Graden af hvor tilgængelig en ressource eller vare er.",
+    "DescriptionEn": "How limited the supply of a resource or good is.",
+    "Links": []
+  },
+  {
+    "Term": "Værdipapirer",
+    "English": "Securities",
+    "Description": "Finansielle instrumenter, der repræsenterer ejerskab (aktier), en gældsaftale (obligationer) eller ejerrettigheder (optioner).",
+    "DescriptionEn": "Financial instruments that represent ownership (shares), a debt agreement (bonds) or rights to buy or sell something (options).",
+    "Links": []
+  },
+  {
+    "Term": "Afvikling",
+    "English": "Settlement",
+    "Description": "Afslutningen af en transaktion eller en aftale, hvor aktiver byttes.",
+    "DescriptionEn": "The completion of a transaction or agreement, where the assets change hands.",
+    "Links": []
+  },
+  {
+    "Term": "Intelligente kontrakter",
+    "English": "Smart contracts",
+    "Description": "Kryptografiske systemer med intelligente kontrakter  skriver kontrakter ind i en blokkæde for at gøre dem selvudførende, uden mulighed for appel eller tilbageførsel og uden for rækkevidde af domstole og politi.",
+    "DescriptionEn": "Contracts written as code on a blockchain, so they carry themselves out automatically. Once running, they cannot be appealed or reversed and are out of reach of courts and police. Bitcoin supports simple smart contracts, such as multisig and time locks.",
+    "Links": []
+  },
+  {
+    "Term": "Stabile penge",
+    "English": "Sound money",
+    "Description": "Penge, der har en stabil værdi over tid, ofte fordi det er baseret på en begrænset ressource som guld eller Bitcoin.",
+    "DescriptionEn": "Money that keeps its value well over time, often because its supply is limited, as with gold or bitcoin.",
+    "Links": []
+  },
+  {
+    "Term": "Forhold mellem lager og produktion",
+    "English": "Stock-to-flow ratio",
+    "Description": "Forholdet, der sammenligner den mængde af en vare, der er tilgængelig, med mængden af den vare, der produceres og tilføjes årligt.",
+    "DescriptionEn": "A ratio that compares the amount of a good that already exists (stock) with the amount produced and added each year (flow). A high ratio means new production barely changes the total supply.",
+    "Links": []
+  },
+  {
+    "Term": "Værdilager",
+    "English": "Store of value",
+    "Description": "Noget, der beholder sin værdi over tid og kan bruges til at gemme rigdom.",
+    "DescriptionEn": "Something that keeps its value over time and can be used to save wealth.",
+    "Links": []
+  },
+  {
+    "Term": "Bitcoinstandarden",
+    "English": "The Bitcoin Standard",
+    "Description": "En bog af Saifedean Ammous, der forklarer økonomiske principper og deres relation til Bitcoin.",
+    "DescriptionEn": "A book by Saifedean Ammous that explains economic principles and how they relate to Bitcoin.",
+    "Links": []
+  },
+  {
+    "Term": "Tillidsløse transaktioner",
+    "English": "Trustless transactions",
+    "Description": "Transaktioner, der ikke kræver tillid mellem parterne, typisk sikret ved kryptografi og decentraliserede systemer såsom en blokkæde.",
+    "DescriptionEn": "Transactions that do not require trust between the parties, usually secured by cryptography and decentralized systems such as a blockchain.",
+    "Links": []
+  },
+  {
+    "Term": "Regnskabsenhed",
+    "English": "Unit of account",
+    "Description": "En enhed, der bruges til at repræsentere den virkelige værdi (eller omkostning) af varer, tjenesteydelser og andre økonomiske transaktioner. For nuværende vil de fleste danske firmaer bruge danske kroner som regnskabsenhed.",
+    "DescriptionEn": "A unit used to express the value (or cost) of goods, services and other economic transactions. Today, most Danish companies use Danish kroner as their unit of account.",
+    "Links": []
+  },
+  {
+    "Term": "Tegnebogsadresser",
+    "English": "Wallet addresses",
+    "Description": "En adresse, som bitcoin kan sendes til. Adressen er pseudonym og offentlig.",
+    "DescriptionEn": "An address that bitcoin can be sent to. Addresses are public and pseudonymous. For better privacy, use a new address for each payment.",
+    "Links": []
+  },
+  {
+    "Term": "UTXO",
+    "English": "Unspent Transaction Output (UTXO)",
+    "Description": "En del af transaktionen, der ikke er blevet brugt og kan anvendes i en fremtidig transaktion i Bitcoin.",
+    "DescriptionEn": "An unspent output of a Bitcoin transaction: an amount of bitcoin that has been received but not yet spent, and that can be used in a future transaction.",
+    "Links": []
+  },
+  {
+    "Term": "Anarko-kapitalisme",
+    "English": "Anarcho-capitalism",
+    "Description": "En politisk og økonomisk teori, der foreslår afskaffelse af centraliserede stater til fordel for selvstyre, privat ejendomsret og frie markeder.",
+    "DescriptionEn": "A political and economic theory that proposes abolishing centralized states in favor of self-government, private property rights and free markets.",
+    "Links": []
+  },
+  {
+    "Term": "Aktiv",
+    "English": "Asset",
+    "Description": "Noget af værdi ejet af en person eller organisation.",
+    "DescriptionEn": "Something of value owned by a person or organization.",
+    "Links": []
+  },
+  {
+    "Term": "Forpligtelse",
+    "English": "Liability",
+    "Description": "En forpligtelse, typisk af økonomisk art, som man skylder en anden person eller enhed.",
+    "DescriptionEn": "An obligation, usually financial, that you owe to another person or entity.",
+    "Links": []
+  },
+  {
+    "Term": "Rentesats",
+    "English": "Interest rate",
+    "Description": "Procentdelen af et beløb (hovedstol), der betales som en belønning for at låne penge eller som en omkostning for at låne penge.",
+    "DescriptionEn": "The percentage of an amount (the principal) that is paid as a reward for lending money, or as a cost for borrowing it.",
+    "Links": []
+  },
+  {
+    "Term": "Pseudonym",
+    "English": "Pseudonym",
+    "Description": "Et fiktivt navn, især et, som en forfatter bruger i stedet for sit rigtige navn. I Bitcoin refererer det ofte til den ikke-identificerbare adresse, som brugere benytter for transaktioner.",
+    "DescriptionEn": "A made-up name, especially one that an author uses instead of their real name. In Bitcoin, it often refers to addresses, which are not directly tied to a person's identity.",
+    "Links": []
+  },
+  {
+    "Term": "51% angreb",
+    "English": "51% attack",
+    "Description": "51%-angrebet er en metode der benytter store mængder beregningskraft til at generere svigagtige transaktioner. Dette kan blandt resultere i et dobbeltforbrugsangreb, hvor den samme coin bruges to gange, og dermed bliver en af transaktionerne annulleret, hvilket bedrager modtageren. Det kan også bruges til at forstyrre netværket generelt.",
+    "DescriptionEn": "An attack where someone controls more than half of the network's mining power. They could then reverse their own recent transactions and spend the same coins twice (a double spend), cheating the recipient, or stop new transactions from being confirmed. They cannot take other people's bitcoin or change Bitcoin's rules.",
+    "Links": []
+  },
+  {
+    "Term": "Anti-hvidvaskning",
+    "English": "Anti-Money Laundering (AML)",
+    "Description": "Lovgivning og procedurer designet til at forhindre kriminelle i at skjule ulovligt opnåede penge.",
+    "DescriptionEn": "Laws and procedures designed to stop criminals from hiding money obtained illegally.",
+    "Links": []
+  },
+  {
+    "Term": "Applikationsspecifikt integreret kredsløb",
+    "English": "Application-Specific Integrated Circuit (ASIC)",
+    "Description": "En type hardware specialdesignet til et specifikt formål. Indenfor bitcoin findes der ASICer der bliver benyttet til minedrift.",
+    "DescriptionEn": "A type of hardware designed for one specific purpose. In Bitcoin, ASICs are used for mining.",
+    "Links": []
+  },
+  {
+    "Term": "Bear Market",
+    "English": "Bear Market",
+    "Description": "En periode med faldende priser for et bestemt aktiv, ofte med 20% eller mere fra en nylig højde.",
+    "DescriptionEn": "A period of falling prices for a given asset, often 20% or more below a recent high.",
+    "Links": []
+  },
+  {
+    "Term": "Bitcoin",
+    "English": "Bitcoin",
+    "Description": "Den første decentraliserede kryptovaluta, oprettet i 2009 af en anonym person eller gruppe under pseudonymet Satoshi Nakamoto.",
+    "DescriptionEn": "The first decentralized cryptocurrency, launched in 2009 by an anonymous person or group using the pseudonym Satoshi Nakamoto.",
+    "Links": []
+  },
+  {
+    "Term": "Blok",
+    "English": "Block",
+    "Description": "En samling af transaktionsdata. Når flere blokke kædes sammen i en blokkæde så bliver de permanente og uforanderlige.",
+    "DescriptionEn": "A collection of transaction data. When blocks are chained together in a blockchain, they become permanent and cannot be changed.",
+    "Links": []
+  },
+  {
+    "Term": "Blokudforsker",
+    "English": "Block Explorer",
+    "Description": "Et onlineværktøj, der giver mulighed for at se oplysninger om blokke, transaktioner og adresser på Bitcoins netværk.",
+    "DescriptionEn": "An online tool that lets you look up information about blocks, transactions and addresses on the Bitcoin network.",
+    "Links": []
+  },
+  {
+    "Term": "Blok højde",
+    "English": "Block height",
+    "Description": "Nummeret på en bestemt blok i en blokkæde. Kan også referere til højden på den seneste blok der er minet.",
+    "DescriptionEn": "The number of a particular block in a blockchain, counted from the first block. It can also mean the height of the most recently mined block.",
+    "Links": []
+  },
+  {
+    "Term": "Bull market",
+    "English": "Bull market",
+    "Description": "En periode med stigende priser for et bestemt aktiv.",
+    "DescriptionEn": "A period of rising prices for a given asset.",
+    "Links": []
+  },
+  {
+    "Term": "Digital centralbankvaluta",
+    "English": "Central Bank Digital Currency (CBDC)",
+    "Description": "En digital valuta udstedt af en centralbank som en officiel form for penge.",
+    "DescriptionEn": "A digital currency issued by a central bank as an official form of money.",
+    "Links": []
+  },
+  {
+    "Term": "Decentraliseret",
+    "English": "Decentralized",
+    "Description": "Et system, hvor beslutningstagning og databehandling spredes over flere punkter eller enheder i stedet for at være centreret på et enkelt sted.",
+    "DescriptionEn": "A system where decision-making and data processing are spread across many points or participants instead of being concentrated in one place.",
+    "Links": []
+  },
+  {
+    "Term": "Vanskelighedsjustering",
+    "English": "Difficulty adjustment",
+    "Description": "En ændring i, hvor svært det er at mine nye blokke på en blokkæde, ofte for at sikre stabil blokdannelse over tid.",
+    "DescriptionEn": "An automatic change in how hard it is to mine new blocks. In Bitcoin, it happens every 2,016 blocks (about every two weeks), so that a new block is found roughly every 10 minutes on average, however much mining power joins or leaves.",
+    "Links": []
+  },
+  {
+    "Term": "Distribueret netværk",
+    "English": "Distributed network",
+    "Description": "Et netværk af computere, der arbejder sammen, men opererer uafhængigt af hinanden.",
+    "DescriptionEn": "A network of computers that work together but operate independently of each other.",
+    "Links": []
+  },
+  {
+    "Term": "Fiatpenge",
+    "English": "Fiat",
+    "Description": "Penge uden iboende værdi, som har værdi, fordi en stat siger det, f.eks. kronen, dollaren eller euroen.",
+    "DescriptionEn": "Money with no intrinsic value, which has value because a state says so, such as the Danish krone, the dollar or the euro.",
+    "Links": []
+  },
+  {
+    "Term": "FUD",
+    "English": "Fear, Uncertainty, Doubt (FUD)",
+    "Description": "Misinformation eller spekulation spredt med det formål at skræmme eller skabe usikkerhed omkring et bestemt emne eller aktiv.",
+    "DescriptionEn": "Misinformation or speculation spread to frighten people or create uncertainty about a particular topic or asset.",
+    "Links": []
+  },
+  {
+    "Term": "Hardware tegnebog",
+    "English": "Hardware wallet",
+    "Description": "En fysisk enhed designet specifikt til at opbevare kryptografiske nøgler sikkert.",
+    "DescriptionEn": "A physical device designed specifically to keep cryptographic keys safe, so the private keys never leave the device.",
+    "Links": []
+  },
+  {
+    "Term": "Lag 2",
+    "English": "Layer 2",
+    "Description": "En sekundær teknologi eller protokol, der er bygget oven på en eksisterende blokkæde for at øge dens kapacitet eller funktioner. Et eksempel er Lightning netværket.",
+    "DescriptionEn": "A secondary technology or protocol built on top of an existing blockchain to increase its capacity or add features. One example is the Lightning network.",
+    "Links": []
+  },
+  {
+    "Term": "Margin",
+    "English": "Margin",
+    "Description": "Beløbet af lånte midler, der bruges til at købe eller handle aktiver, hvilket øger både potentiel gevinst og potentiel tab.",
+    "DescriptionEn": "The amount of borrowed money used to buy or trade assets, which increases both the potential gain and the potential loss.",
+    "Links": []
+  },
+  {
+    "Term": "Bitcoinmaksimalist",
+    "English": "Bitcoin maximalist",
+    "Description": "En person, der stærkt tror på, at Bitcoin er overlegen sammenlignet med andre kryptovalutaer. Kendte bitcoinmaksimalister inkluderer bla. Saifedean Ammous, Max Keiser, og Giacomo Zucco.",
+    "DescriptionEn": "A person who strongly believes that Bitcoin is superior to other cryptocurrencies. Well-known Bitcoin maximalists include Saifedean Ammous, Max Keiser and Giacomo Zucco.",
+    "Links": []
+  },
+  {
+    "Term": "Onchain analyse",
+    "English": "Onchain analysis",
+    "Description": "Undersøgelse af transaktionsdata direkte på blokkæden for at forstå mønstre, adfærd og tendenser.",
+    "DescriptionEn": "Studying transaction data directly on the blockchain to understand patterns, behavior and trends.",
+    "Links": []
+  },
+  {
+    "Term": "Tilladelsesløs",
+    "English": "Permissionless",
+    "Description": "Et system, hvor enhver kan deltage uden behov for tilladelse eller godkendelse fra en central myndighed.",
+    "DescriptionEn": "A system that anyone can join without needing permission or approval from a central authority.",
+    "Links": []
+  },
+  {
+    "Term": "Bevis-for-indsats",
+    "English": "Proof-of-Stake (PoS)",
+    "Description": "En konsensusmekanisme, hvor blokproducenter er valgt baseret på deres andel af en kryptovaluta.",
+    "DescriptionEn": "A consensus mechanism where the participants who produce blocks are chosen based on how much of a cryptocurrency they own and have locked up (staked). Bitcoin does not use it.",
+    "Links": []
+  },
+  {
+    "Term": "Gendannelsesord",
+    "English": "Seed Phrase",
+    "Description": "En række ord, der genererer en privat nøgle, ofte brugt til gendannelse af tegnebøger.",
+    "DescriptionEn": "A list of words, usually 12 or 24, from which a wallet's private keys are generated. It is used to restore a wallet, so anyone who has it can take the bitcoin. Keep it secret and offline.",
+    "Links": []
+  },
+  {
+    "Term": "Selvforvaring",
+    "English": "Self-custody",
+    "Description": "Når individer holder og administrerer deres egne kryptovalutaer uden brug af tredjepartstjenester.",
+    "DescriptionEn": "When people hold and manage their own bitcoin or other cryptocurrency themselves, by holding the keys, instead of using a third-party service.",
+    "Links": []
+  },
+  {
+    "Term": "Token",
+    "English": "Token",
+    "Description": "Digitale repræsentationer af værdi eller rettigheder, der kan overføres eller handles.",
+    "DescriptionEn": "Digital representations of value or rights that can be transferred or traded.",
+    "Links": []
+  },
+  {
+    "Term": "Hval",
+    "English": "Whale",
+    "Description": "En person eller organisation, der ejer en meget stor mængde kryptovaluta.",
+    "DescriptionEn": "A person or organization that owns a very large amount of bitcoin or another cryptocurrency.",
+    "Links": []
+  },
+  {
+    "Term": "Bitcoin hvidbog",
+    "English": "Bitcoin White Paper",
+    "Description": "Et teknisk dokument skrevet af Satoshi Nakamoto i 2008, der introducerede konceptet og teknologien bag Bitcoin.",
+    "DescriptionEn": "A technical document written by Satoshi Nakamoto in 2008, titled \"Bitcoin: A Peer-to-Peer Electronic Cash System\", which introduced the idea and the technology behind Bitcoin.",
+    "Links": [
+      {
+        "Title": "Bitcoins hvidbog (engelsk)",
+        "Href": "https://bitcoin.org/bitcoin.pdf",
+        "TitleEn": "The Bitcoin white paper"
+      }
+    ]
+  },
+  {
+    "Term": "Onchain",
+    "English": "Onchain",
+    "Description": "Henviser til transaktioner og andre operationer, der finder sted direkte på blokkæden og dermed forbliver der permanent.",
+    "DescriptionEn": "Refers to transactions and other operations that take place directly on the blockchain and therefore stay there permanently.",
+    "Links": []
+  },
+  {
+    "Term": "Offchain",
+    "English": "Offchain",
+    "Description": "Henviser til transaktioner og operationer, der sker uden for blokkæden, ofte for at øge hastigheden eller effektiviteten. Disse kan senere verificeres og tilføjes til blokkæden senere efter behov.",
+    "DescriptionEn": "Refers to transactions and operations that happen outside the blockchain, often to make them faster or more efficient. They can later be settled on the blockchain when needed.",
+    "Links": []
+  },
+  {
+    "Term": "Protokol",
+    "English": "Protocol",
+    "Description": "Et defineret sæt regler og standarder, der sikrer korrekt kommunikation mellem enheder i et netværk. I sammenhæng med Bitcoin refererer dette til de underliggende regler, der styrer netværket.",
+    "DescriptionEn": "A defined set of rules and standards that make sure devices in a network communicate correctly. In Bitcoin, it refers to the underlying rules that govern the network.",
+    "Links": []
+  },
+  {
+    "Term": "Mempool",
+    "English": "Mempool",
+    "Description": "En midlertidig \"ventesal\" for alle de transaktioner, der venter på at blive bekræftet og tilføjet til blokkæden. Mempoolen giver et overblik over alle transaktioner i netværket der endnu ikke er blevet en del af blokkæden.",
+    "DescriptionEn": "A temporary \"waiting room\" for transactions that are waiting to be confirmed and added to the blockchain. The mempool gives an overview of the transactions on the network that are not yet part of the blockchain. Each node keeps its own mempool.",
+    "Links": [
+      {
+        "Title": "mempool.space - et værktøj til at undersøge Bitcoins mempool og transaktioner",
+        "Href": "https://mempool.space/",
+        "TitleEn": "mempool.space - a tool for exploring Bitcoin's mempool and transactions"
+      }
+    ]
+  },
+  {
+    "Term": "Hashing",
+    "English": "Hashing",
+    "Description": "En proces, der tager inputdata af vilkårlig størrelse og omdanner det til en fast længde, typisk en numerisk værdi. I Bitcoin bruges hashing til at sikre dataintegritet og til at oprette adresser for nye transaktioner.",
+    "DescriptionEn": "A process that takes input data of any size and turns it into a fixed-length output, called a hash, which works like a digital fingerprint. Even a tiny change in the input gives a completely different hash. In Bitcoin, hashing is used in mining, to link blocks together and to create addresses.",
+    "Links": []
+  },
+  {
+    "Term": "Kryptografi",
+    "English": "Cryptography",
+    "Description": "Videnskaben om at sikre kommunikation og information mod uønsket adgang. Kryptografi gør det muligt at omdanne almindelig tekst til krypteret tekst og tilbage igen, og den er fundamentet for sikkerheden i Bitcoin.",
+    "DescriptionEn": "The science of protecting communication and information from unwanted access. Cryptography makes it possible to turn plain text into encrypted text and back again. In Bitcoin, cryptography, especially digital signatures and hashing, is the foundation of the network's security.",
+    "Links": []
+  },
+  {
+    "Term": "Ikke-forvaltende",
+    "English": "Non-custodial",
+    "Description": "Refererer til en type tegnebog eller service, hvor brugeren beholder fuld kontrol over sine Bitcoinnøgler og -midler, i modsætning til at overlade forvaltningen til en tredjepart eller service.",
+    "DescriptionEn": "Describes a wallet or service where the user keeps full control of their own bitcoin keys and funds, instead of handing them over to a third party or service.",
+    "Links": []
+  },
+  {
+    "Term": "Cantillon effekten",
+    "English": "Cantillon effect",
+    "Description": "Cantillon-effekten er et fænomen, der opstår, når nye penge introduceres, og dermed sker der en øgelse af pengemængden i en økonomi. Når nye penge tilføjes, har det en tendens til at gå til visse mennesker eller virksomheder først, og disse første modtagere har en fordel over andre, fordi de får mulighed for at bruge de nye penge, før priserne stiger. Dette får priserne på nogle varer og tjenester til at stige mere end andre, hvilket betyder, at de mennesker, der får de nye penge først, drager fordel, mens dem, der får dem senere, er dårligere stillet. Denne effekt blev først beskrevet af økonomen Richard Cantillon i sammenhæng med mere hårde penge, såsom guld og sølv, men den er endnu mere relevant i dag i en verden, der opererer på en fiat-standard. Når en regering eller centralbank skaber en masse ny fiat-valuta, kan det føre til stigende priser og ulige fordeling af rigdom, da nogle mennesker og virksomheder er i stand til lettere at få adgang til kredit og drage fordel af stigende aktivpriser.",
+    "DescriptionEn": "The Cantillon effect describes what happens when new money is introduced and the money supply in an economy grows. New money tends to reach certain people or companies first. These first recipients have an advantage, because they can spend the new money before prices rise. As a result, the prices of some goods and services rise more than others, so the people who get the new money first benefit, while those who get it later are worse off. The effect was first described by the economist Richard Cantillon in a time of harder money, such as gold and silver, but it is even more relevant today, in a world that runs on a fiat standard. When a government or central bank creates a lot of new fiat currency, it can lead to rising prices and an unequal distribution of wealth, because some people and companies find it easier to get credit and benefit from rising asset prices.",
+    "Links": []
+  },
+  {
+    "Term": "Thiers lov",
+    "English": "Thiers' law",
+    "Description": "Thiers lov er et koncept, der diskuterer, hvad der kan ske, hvis folk og virksomheder nægter at acceptere eller bruge en lavere kvalitet af valuta. I stedet for at forsvinde fra cirkulationen kunne den højere kvalitetsform af penge handles til en præmie eller til en højere værdi end dens pålydende værdi. Thiers lov antyder, at hvis en regering forsøger at tvinge folk til at bruge en lavere kvalitet valuta ved at gøre den til lovligt betalingsmiddel, vil det blive ignoreret. Med andre ord kan folk og virksomheder vælge ikke at acceptere den lavere kvalitet valuta og i stedet foretrække at bruge den højere kvalitet eller andre betalingsformer.",
+    "DescriptionEn": "Thiers' law describes what can happen when people and businesses refuse to accept a lower-quality currency. Instead of disappearing from circulation, the better money stays in use and may even be valued at a premium above its face value. It suggests that if a government tries to force people to use a weaker currency by making it legal tender, people may simply ignore it and choose the better money or other means of payment instead. In short: when people are free to choose, good money drives out bad. It is often seen as the counterpart to Gresham's law.",
+    "Links": []
+  },
+  {
+    "Term": "Greshams lov",
+    "English": "Gresham's law",
+    "Description": "Greshams lov er et koncept, der forklarer, hvordan folk har en tendens til at bruge forskellige typer valuta på forskellige måder, når de er i omløb sammen. Hvis to former for valuta er givet samme værdi af en regering eller anden autoritet, men den ene er lavet af et mere værdifuldt materiale, vil folk være mere tilbøjelige til at spare op i den mere værdifulde valuta og forbruge med den mindre værdifulde. Dette kan ske, når en regering forringer sin valuta eller gør den mindre værd ved at mindske mængden af værdifuldt materiale, den indeholder. Resultatet er, at folk mister tilliden til den forringede valuta og foretrækker at holde fast i den mere værdifulde i stedet. Dette princip kan også gælde for fiat-valuta, som ikke er bakket op af en fysisk vare som guld eller sølv. Hvis udbuddet af valutaen øges på en måde, der gør den mindre værd, kan dette føre til, at folk sparer i den mere stabile valuta og bruger den devaluerede valuta hurtigere. I de senere år har fremkomsten af bitcoin som en digital valuta ført til en tendens, hvor folk sparer i bitcoin og bruger deres traditionelle valuta, eller \"fiat,\" hurtigere. Dette skyldes, at bitcoin anses for at have en højere værdi over tid og dermed opretholde eller øge købekraften mere end det er tilfældet ved at holde på fiatvalutaer.",
+    "DescriptionEn": "Gresham's law explains how people tend to use different kinds of money differently when they circulate side by side. If a government or other authority gives two forms of money the same value, but one is made of a more valuable material, people will tend to save the more valuable money and spend the less valuable one. This can happen when a government debases its currency, for example by reducing the amount of precious metal in its coins. People lose trust in the debased money and prefer to hold on to the more valuable one. In short: bad money drives out good. The principle can also apply to fiat currency, which is not backed by a physical commodity such as gold or silver. If the supply of a currency grows in a way that makes it worth less, people may save in a more stable money and spend the devalued currency faster. In recent years, this has led many people to save in bitcoin and spend their traditional currency, or \"fiat\", faster, because they expect bitcoin to hold or increase its purchasing power over time better than fiat currencies.",
+    "Links": []
+  },
+  {
+    "Term": "Monetær præmie",
+    "English": "Monetary premium",
+    "Description": "Hvis værdien af penge ikke er baseret på dens knaphed, er det muligt, at det ikke er så pålideligt som en måde at opbevare værdi på. I dette tilfælde kan andre ting, der er knappe, såsom aktiver eller ressourcer, blive mere værdifulde og bruges som erstatning for penge. Denne ekstra værdi er kendt som en monetær præmie. Når den sædvanlige form for penge ikke fungerer godt, kan folk vende sig til andre ting, der er sjældne eller svære at få fat i, som en måde at udveksle værdi på. Nogle historiske former for penge havde ingen anden brug eller værdi udover at blive brugt som en måde at handle for andre ting. Forskellen mellem værdien af noget som penge og dets værdi til andre anvendelser er den monetære præmie.",
+    "DescriptionEn": "The extra value something gets because people use it as money or to store value, on top of its value for other uses. When the usual form of money does a poor job of storing value, for example because its supply keeps growing, people turn to other scarce things, such as property, shares or gold, to protect their savings. Those assets then become more valuable than their practical use alone would justify. Some historical forms of money had no other use or value than as a way to trade for other things. The difference between something's value as money and its value for other uses is its monetary premium.",
+    "Links": []
+  },
+  {
+    "Term": "Knap ressource",
+    "English": "Scarce resource",
+    "Description": "Når der ikke er nok ressourcer til alle, konkurrerer mennesker og organisationer om dem. Denne konkurrence afspejles ofte i prisen på varer og tjenester på et frit marked. Hvis efterspørgslen efter en bestemt ressource stiger hurtigere end udbuddet, kan den blive knap og mere værdifuld. Penge bruges ofte som en måde at købe ting på, fordi de er lette at handle med og er værdifulde, fordi de er knappe. Bitcoin er en digital form for penge, der har et fast udbud, hvilket gør den sjælden og værdifuld. Tanken om, at der aldrig er uendeligt meget af noget, er et grundlæggende princip i økonomi, men det ignoreres ofte i politiske beslutninger.",
+    "DescriptionEn": "When there are not enough resources for everyone, people and organizations compete for them. This competition is often reflected in prices on a free market. If demand for a resource grows faster than supply, it can become scarce and more valuable. Money is used to buy things because it is easy to trade with, and it is valuable because it is scarce. Bitcoin is a digital form of money with a fixed supply of 21 million coins, which makes it scarce and valuable. The idea that nothing exists in unlimited amounts is a basic principle of economics, but it is often ignored in political decisions.",
+    "Links": []
+  },
+  {
+    "Term": "Mikrobetalinger",
+    "English": "Micropayments",
+    "Description": "Mikrobetalinger refererer til meget små finansielle transaktioner, ofte beløb på mindre end 5 kroner. Disse typer betalinger kan være vanskelige at foretage ved hjælp af traditionelle finansielle systemer, da de ofte har minimumsbeløb, der kan overføres, samt faste gebyrer, der kan gøre små betalinger upraktiske. Lightning-netværket giver mulighed for at foretage mikrobetalinger ved hjælp af Bitcoin. Det gør det muligt for brugere at sende meget små mængder af Bitcoin, ned til 1 satoshi, uden risikoen for at miste kontrol over deres midler til en tredjepart (kaldet “forvaltningsrisiko”). I modsætning til Bitcoin-blockchain, som i øjeblikket har minimumstransaktionsbeløb samt gebyrer, der gør mikrobetalinger upraktiske, giver Lightning-netværket altså mulighed for meget små betalinger i fraktioner af bitcoin (satoshi). Dette åbner muligheden for at skabe nye markeder og gøre små betalinger mere praktiske.",
+    "DescriptionEn": "Micropayments are very small financial transactions, often less than 5 Danish kroner (under one euro). These payments can be hard to make with traditional financial systems, which often have minimum transfer amounts and fixed fees that make small payments impractical. The Lightning network makes micropayments possible with bitcoin. Users can send very small amounts, down to 1 satoshi, without handing control of their funds to a third party (known as custodial risk). Unlike payments directly on the Bitcoin blockchain, which have minimum amounts and fees that make tiny payments impractical, Lightning allows very small payments in fractions of a bitcoin (satoshis). This opens up new markets and makes small payments practical.",
+    "Links": []
+  },
+  {
+    "Term": "Jevons paradoks",
+    "English": "Jevons Paradox",
+    "Description": "Jevons Paradoks er et fænomen, der opstår, når vi bruger mere af en ressource, selv når vi bruger den mere effektivt. Dette sker, fordi øget effektivitet ofte fører til lavere omkostninger, hvilket kan øge efterspørgslen efter ressourcen. Et eksempel på dette er brugen af kul som energikilde. I slutningen af 1700-tallet troede folk, at kullagrene var ved at slippe op, men James Watts dampmaskine gjorde det muligt at bruge kul mere effektivt. Dette førte til en stigning i efterspørgslen efter kul, selvom det blev brugt mere effektivt. Forholdet mellem energi og penge er også vigtigt at overveje. Nogle mennesker har foreslået at bruge energi som et mål for værdi for penge, men dette har ikke været succesfuldt i praksis. Bitcoin bruger derimod et system kaldet proof of work, som motiverer folk til at bruge energi effektivt for at opnå et afkast. Selvom nogle kritiserer brugen af energi på denne måde, er det vigtigt at huske, at mennesker konstant finder nye måder at generere energi på, og vi bør ikke antage, at energi er en fast eller begrænset ressource.",
+    "DescriptionEn": "Jevons paradox describes how we can end up using more of a resource even as we learn to use it more efficiently. This happens because better efficiency often lowers costs, which can increase demand for the resource. The classic example is coal. In the 1860s, the economist William Stanley Jevons pointed out that James Watt's more efficient steam engine had not reduced Britain's coal use. Instead, coal became cheaper to use, and demand rose sharply. The link between energy and money is also worth considering. Some people have proposed using energy as a measure of value for money, but this has not worked in practice. Bitcoin instead uses a system called proof-of-work, which gives people an incentive to use energy efficiently to earn a return. Although some criticize using energy this way, it is worth remembering that people keep finding new ways to produce energy, and we should not assume that energy is a fixed or limited resource.",
+    "Links": []
+  },
+  {
+    "Term": "Nash-ligevægt",
+    "English": "Nash equilibrium",
+    "Description": "Et Nash Equilibrium er et koncept inden for spilteori, der henviser til en situation, hvor ingen spiller kan opnå en fordel ved at ændre deres strategi. I forbindelse med valg af værdilager betyder at opnå en Nash Equilibrium, at samfundet er konvergeret omkring et enkelt værdilager, hvilket i høj grad letter handel og arbejdsdeling. Sjovt faktum: Bitcoin refereres ofte som et eksempel på en Nash Equilibrium, da det er blevet den dominerende kryptovaluta på grund af dets opfattede værdi og udbredt adoption.",
+    "DescriptionEn": "A Nash equilibrium is a concept from game theory: a situation where no player can gain anything by changing their strategy on their own. When it comes to choosing a store of value, reaching a Nash equilibrium means that society has settled on a single store of value, which makes trade and the division of labor much easier. Fun fact: Bitcoin is often described as an example of a Nash equilibrium, since it has become the dominant cryptocurrency thanks to its perceived value and wide adoption.",
+    "Links": []
+  }
+]

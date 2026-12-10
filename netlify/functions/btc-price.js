@@ -6,6 +6,11 @@
 // COINGECKO_DEMO_KEY. If present it's sent as the x-cg-demo-api-key header,
 // which gives the dedicated 100 calls/min Demo quota instead of the
 // throttled keyless pool. Works fine with no key too.
+//
+// Caching: browsers keep the price for 1 minute. Netlify's CDN keeps one
+// shared copy for 5 minutes (and serves it while it refreshes in the
+// background), so CoinGecko and this function are called about once every
+// 5 minutes in total, however many tabs are open.
 
 export const handler = async function () {
   const apiKey = process.env.COINGECKO_DEMO_KEY;
@@ -16,7 +21,8 @@ export const handler = async function () {
   try {
     const res = await fetch(
       "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=dkk",
-      { headers }
+      // Give up after 4 s so a hanging CoinGecko can't keep the function running (and billed).
+      { headers, signal: AbortSignal.timeout(4000) }
     );
     if (!res.ok) throw new Error(`CoinGecko ${res.status}`);
 
@@ -28,15 +34,27 @@ export const handler = async function () {
       statusCode: 200,
       headers: {
         "Content-Type": "application/json",
+        "X-Content-Type-Options": "nosniff",
         "Cache-Control": "public, max-age=60",
+        "Netlify-CDN-Cache-Control":
+          "public, durable, s-maxage=300, stale-while-revalidate=600",
       },
       body: JSON.stringify({ dkk }),
     };
   } catch (e) {
+    console.error("btc-price:", e.message);
+    // 200 (not 5xx) so Netlify's CDN caches the failure for 30 s instead of
+    // calling CoinGecko on every visit during an outage. The clients treat
+    // dkk: null as "no price".
     return {
-      statusCode: 502,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ error: e.message }),
+      statusCode: 200,
+      headers: {
+        "Content-Type": "application/json",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-store",
+        "Netlify-CDN-Cache-Control": "public, max-age=30",
+      },
+      body: JSON.stringify({ dkk: null, error: "upstream unavailable" }),
     };
   }
 };

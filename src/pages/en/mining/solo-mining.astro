@@ -167,9 +167,8 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       <div class="info-row">
         <span class="info-label">Your statistics:</span>
         <span class="info-value">
-          <a href="https://pool.enogtyve.org/api/v1/users/bitcoinaddress" target="_blank" rel="noopener noreferrer">
-            pool.enogtyve.org/api/v1/users/<em>bitcoinaddress</em>
-          </a>
+          <code>pool.enogtyve.org/api/v1/users/<em>bitcoinaddress</em></code>
+          <span class="info-note">(Replace <em>bitcoinaddress</em> with the bitcoin address you mine to, then paste it into your browser)</span>
         </span>
       </div>
       <div class="info-row">
@@ -189,11 +188,14 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       Remember that you can often get a discount by entering the
       <strong>discount code "ENOGTYVE"</strong> at checkout.
     </p>
+    <p class="note referral-note">
+      Some links are referral links: ENOGTYVE may earn a small commission at no extra cost to you. It does not affect what we recommend.
+    </p>
     <div class="info-table">
       <div class="info-row">
         <span class="info-label">The popular BitAxe and others</span>
         <span class="info-value">
-          <a href="https://bitronics.store/?ref=1089" target="_blank" rel="noopener noreferrer">
+          <a href="https://bitronics.store/?ref=1089" target="_blank" rel="sponsored noopener noreferrer">
             <strong>Bitronics</strong>
           </a>
         </span>
@@ -201,7 +203,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       <div class="info-row">
         <span class="info-label">Heat up with Bitcoin mining (Heatbit)</span>
         <span class="info-value">
-          <a href="https://heatbit.com/?ref=ENOGTYVE" target="_blank" rel="noopener noreferrer">
+          <a href="https://heatbit.com/?ref=ENOGTYVE" target="_blank" rel="sponsored noopener noreferrer">
             <strong>Heatbit</strong>
           </a>
         </span>
@@ -254,7 +256,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <p>
       <strong>
         Read more about Bitcoin mining for heating here:
-        <a href="/en/mining/mining-for-heating">Mining for heating</a>
+        <a href="/en/mining/mining-for-heating/">Mining for heating</a>
       </strong>
     </p>
   </section>
@@ -267,7 +269,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .content-section {
     margin-bottom: 2rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -323,7 +325,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .info-label {
     flex: 0 0 40%;
     font-weight: 500;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .info-value {

@@ -7,8 +7,6 @@ tags: ["bitcoin", "grundlæggende", "satoshi", "teknologi"]
 language: "da"
 ---
 
-# Hvad er Bitcoin og Hvorfor Blev Det Skabt?
-
 ## Fiat-valuta
 Det post-1971 fiat-valutasystem kræver tillid på alle niveauer, fordi det er gældsbaseret og mangler et vigtigt element, nemlig knaphed. Dette inkluderer tillid til evnen til at betale gæld tilbage i fremtiden, tillid til at kommercielle samt centralbanker ikke devaluerer valutaen og tillid til at de lader folk have adgang og frihed til at bruge deres midler og foretage transaktioner.
 
@@ -95,7 +93,7 @@ Når en bruger ønsker at sende en transaktion på Bitcoin-netværket, skal de s
 
 Mining er processen med at tilføje transaktioner til Bitcoin-blockchain. Når en transaktion sendes til netværket, opfanges den af minere, der verificerer, at transaktionen er gyldig (dvs. brugeren har de nødvendige midler, og den private nøgle, der bruges til at signere transaktionen, svarer til den offentlige nøgle, der er forbundet med midlerne).
 
-Når en transaktion er verificeret, tilføjes den til en blok af transaktioner sammen med et matematisk puslespil. Minere konkurrerer om at løse puslespillet, og den første, der løser det, får lov til at tilføje blokken til blockchain og kræve en belønning i bitcoin. Belønningen er i øjeblikket 6,25 bitcoin, plus eventuelle transaktionsgebyrer, der var inkluderet i blokken.
+Når en transaktion er verificeret, tilføjes den til en blok af transaktioner sammen med et matematisk puslespil. Minere konkurrerer om at løse puslespillet, og den første, der løser det, får lov til at tilføje blokken til blockchain og kræve en belønning i bitcoin. Belønningen er i dag 3,125 bitcoin (siden halveringen i april 2024) plus transaktionsgebyrerne i blokken. Den halveres igen omkring 2028.
 
 Ud over at tilføje transaktioner til blockchain bidrager miningaktiviteterne til sikkerheden af Bitcoin-netværket. Dette skyldes, at det kræver betydelig computerregnekraft at løse puslespillet, og tilføjelsen af en blok til blockchain kræver, at andre minere verificerer løsningen. Alt dette gør det meget vanskeligt for en enkelt person eller gruppe at manipulere Bitcoins blockchain.
 
@@ -113,6 +111,6 @@ Minere skal konkurrere om at løse puslespillet gennem brute-force-beregninger, 
 ## Vanskelighedsjusteringen
 Et afgørende element i Bitcoin-protokollen er Vanskelighedsjusteringen. Denne algoritme sikrer, at nye blokke findes cirka hvert 10. minut i gennemsnit.
 
-Når flere minere tilslutter sig netværket, falder den gennemsnitlige tid, der kræves for at finde en ny blok. I det modsatte tilfælde, når minere forlader netværket, tager det længere tid at tilføje en ny blok. Vanskelighedsjusteringsalgoritmen justerer vanskeligheden af det matematiske puslespil for at matche ændringer i den samlede beregningskraft hos alle minere. Dette forhindrer skabelsen af flere (eller færre) bitcoin-enheder end de fastsatte 21 millioner.
+Når flere minere tilslutter sig netværket, falder den gennemsnitlige tid, der kræves for at finde en ny blok. I det modsatte tilfælde, når minere forlader netværket, tager det længere tid at tilføje en ny blok. Vanskelighedsjusteringsalgoritmen justerer vanskeligheden af det matematiske puslespil for at matche ændringer i den samlede beregningskraft hos alle minere. Det sørger for, at nye blokke – og dermed nye bitcoin – kommer i et jævnt tempo. Selve loftet på 21 millioner bitcoin kommer fra halveringerne: Belønningen halveres cirka hvert fjerde år (hver 210.000. blok), indtil der ikke udstedes flere nye bitcoin.
 
 Dette står i skarp kontrast til fysisk minedrift for ædle metaller som guld, hvor tilføjelsen af flere guldminere fører til et højere udbud af guld og derfor en prisnedgang. I Bitcoin bidrager tilføjelsen af nye minere dog kun mere sikkerhed til netværket.

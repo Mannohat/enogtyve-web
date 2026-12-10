@@ -5,10 +5,10 @@
  * X-Robots-Tag header for /tools* in public/_headers and the sitemap filter in astro.config.mjs.
  */
 import BaseLayout from "./BaseLayout.astro";
-interface Props { title: string; description?: string; lang?: "da" | "en" }
-const { title, description, lang = "en" } = Astro.props;
+interface Props { title: string; description?: string; lang?: "da" | "en"; analytics?: boolean }
+const { title, description, lang = "en", analytics = true } = Astro.props;
 ---
-<BaseLayout title={title} description={description} lang={lang} searchable={false}>
+<BaseLayout title={title} description={description} lang={lang} searchable={false} analytics={analytics}>
   <div class="resource-page" data-pagefind-ignore>
     <div class="resource-container">
       <header class="page-header">

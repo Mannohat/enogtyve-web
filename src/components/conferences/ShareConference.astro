@@ -20,7 +20,7 @@ const text = [
   `${conf.name} · ${date} · ${conf.location[lang]}`,
   ...(conf.discount ? [`🎟️ ${conf.discount[lang]}`] : []),
 ].join("\n");
-const url = new URL(`${localizedHref("/da/udforsk/konferencer", lang)}/#${conf.id}`, Astro.site).href;
+const url = new URL(`${localizedHref("/da/udforsk/konferencer", lang)}#${conf.id}`, Astro.site).href;
 ---
 <button
   type="button"

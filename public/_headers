@@ -3,7 +3,11 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://mempool.space https://cloud.umami.is https://gateway.umami.is; font-src 'self'; frame-src https://open.spotify.com; object-src 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://mempool.space https://cloud.umami.is https://gateway.umami.is; font-src 'self'; frame-src https://open.spotify.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'
+
+# Nostr NIP-05: web clients fetch this from other sites, so it needs CORS
+/.well-known/nostr.json
+  Access-Control-Allow-Origin: *
 
 # /tools is unlisted: tell search engines not to index it
 /tools
@@ -16,3 +20,10 @@
   Content-Type: text/calendar; charset=utf-8
 /en/calendar/*
   Content-Type: text/calendar; charset=utf-8
+
+# Browser caching. /_astro files have a content hash in their names, so they can be cached forever.
+# /images files keep their names when replaced: give a changed image a new file name if visitors must see it at once.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/*
+  Cache-Control: public, max-age=86400

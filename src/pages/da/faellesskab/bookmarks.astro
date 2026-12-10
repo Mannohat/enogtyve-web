@@ -14,6 +14,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
             det igen. Siden her er et forsøg på at samle disse og forhåbentlig
             gøre det overskueligt og nemt at finde frem til igen eller bare gå på opdagelse.
         </p>
+        <p class="referral-note">
+            Nogle links er henvisningslinks: ENOGTYVE kan få en lille provision uden ekstra pris for dig. Det påvirker ikke, hvad vi anbefaler.
+        </p>
     </section>
 
     <section class="search-section">
@@ -45,15 +48,16 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
             <div class="modal-body">
                 <p class="modal-intro">Kender du en god Bitcoin-ressource der mangler her? Udfyld formularen og vi kigger på den.</p>
                 <div class="form-group">
-                    <label for="f-navn">Navn <span class="required">*</span></label>
-                    <input type="text" id="f-navn" placeholder="fx Mempool.space" />
+                    <label for="f-navn">Navn på ressourcen <span class="required">*</span></label>
+                    <input type="text" id="f-navn" placeholder="fx Mempool.space" maxlength="120" />
                 </div>
                 <div class="form-group">
                     <label for="f-url">URL <span class="required">*</span></label>
-                    <input type="url" id="f-url" placeholder="https://..." />
+                    <input type="url" id="f-url" placeholder="https://..." maxlength="500" />
                 </div>
                 <div class="form-group">
                     <label for="f-kategori">Kategori <span class="required">*</span></label>
+                    <!-- Same list as CATEGORIES in netlify/functions/create-issue.js -->
                     <select id="f-kategori">
                         <option value="">Vælg kategori…</option>
                         <option>Essentielt</option>
@@ -94,6 +98,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
                 </div>
                 <div class="modal-actions">
                     <button class="btn-send" id="suggest-send">Send forslag</button>
+                    <p class="modal-note">Forslag bliver offentliggjort som et <a href="https://github.com/Mannohat/enogtyve-web/issues" target="_blank" rel="noopener noreferrer">issue på GitHub</a>. Skriv ikke personlige oplysninger.</p>
                 </div>
                 <p class="modal-status" id="modal-status"></p>
                 <div class="modal-post-actions" id="modal-post-actions" style="display:none">
@@ -109,35 +114,35 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://bitcoin.org/bitcoin.pdf?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bitcoin.png" alt="Bitcoin Whitepaper" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bitcoin.png" alt="Bitcoin Whitepaper" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">The Bitcoin Whitepaper</span>
                 <span class="resource-desc">Satoshi Nakamotos originale 9-siders dokument fra 2008</span>
             </a>
             <a href="/pdf/bitcoin_dk.pdf" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bitcoin.png" alt="Bitcoin Whitepaper på dansk" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bitcoin.png" alt="Bitcoin Whitepaper på dansk" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoin Whitepaper på dansk</span>
                 <span class="resource-desc">Satoshi Nakamotos whitepaper oversat til dansk af Rasmus Hansen</span>
             </a>
             <a href="https://www.youtube.com/watch?v=ONvg9SbauMg" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/youtube.com.png" alt="The Stories We Tell About Money" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/youtube.com.png" alt="The Stories We Tell About Money" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">The Stories We Tell About Money</span>
                 <span class="resource-desc">Andreas Antonopoulos om penges natur og Bitcoin</span>
             </a>
             <a href="https://www.youtube.com/watch?v=Z9HbQsTgrtk" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/youtube.com.png" alt="Speech about Money – Atlas Shrugged" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/youtube.com.png" alt="Speech about Money – Atlas Shrugged" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Speech about Money – Atlas Shrugged</span>
                 <span class="resource-desc">Ayn Rands berømte tale om guld fra Atlas Shrugged</span>
             </a>
             <a href="https://www.youtube.com/playlist?list=PLE88E9ICdiphYjJkeeLL2O09eJoC8r7Dc" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/youtube.com.png" alt="Hidden Secrets of Money" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/youtube.com.png" alt="Hidden Secrets of Money" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Hidden Secrets of Money</span>
                 <span class="resource-desc">Mike Maloneys videoserie om pengenes og valutaernes historie</span>
@@ -150,14 +155,14 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
                         <a href="https://www.enogtyve.org" class="resource-card">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/enogtyve_logo.png" alt="ENOGTYVE" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/enogtyve_logo.png" alt="ENOGTYVE" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">ENOGTYVE</span>
                 <span class="resource-desc">Det bedste sted at komme i gang — find ressourcer, og mød andre bitcoinere</span>
             </a>
             <a href="https://www.bitcoinskolen.net?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bitcoinskolen.png" alt="Bitcoinskolen" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bitcoinskolen.png" alt="Bitcoinskolen" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoinskolen.net</span>
                 <span class="resource-desc">Dansk Bitcoin-undervisningsplatform</span>
@@ -165,7 +170,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://www.bitcoinstandarden.dk?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/bitcoinstandarden.dk.png" alt="Bitcoinstandarden" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/bitcoinstandarden.dk.png" alt="Bitcoinstandarden" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoinstandarden.dk</span>
                 <span class="resource-desc">Dansk oversættelse af The Bitcoin Standard</span>
@@ -173,7 +178,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://bitcoin.org/en?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bitcoin.png" alt="Bitcoin.org" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bitcoin.png" alt="Bitcoin.org" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoin.org</span>
                 <span class="resource-desc">Den officielle Bitcoin-hjemmeside og introduktion</span>
@@ -181,7 +186,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://www.hope.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/hope.com.png" alt="Hope.com" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/hope.com.png" alt="Hope.com" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Hope.com</span>
                 <span class="resource-desc">Bitcoin som håb for global finansiel frihed</span>
@@ -189,7 +194,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://bitcoin.rocks?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/bitcoin.rocks.png" alt="Bitcoin.rocks" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/bitcoin.rocks.png" alt="Bitcoin.rocks" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoin.rocks</span>
                 <span class="resource-desc">Enkel introduktion til Bitcoin for nybegyndere</span>
@@ -197,7 +202,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://www.lightningpiggy.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.lightningpiggy.com.png" alt="Lightning Piggy" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.lightningpiggy.com.png" alt="Lightning Piggy" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Lightning Piggy</span>
                 <span class="resource-desc">Projekt med formål at lære børn at spare op i bitcoin</span>
@@ -205,7 +210,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://learnmeabitcoin.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/learnmeabitcoin.com.ico" alt="Learnmeabitcoin" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/learnmeabitcoin.com.ico" alt="Learnmeabitcoin" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Learnmeabitcoin.com</span>
                 <span class="resource-desc">Teknisk og visuel forklaring af hvordan Bitcoin virker</span>
@@ -213,7 +218,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://www.learnbitcoin.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.learnbitcoin.com.png" alt="LearnBitcoin" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.learnbitcoin.com.png" alt="LearnBitcoin" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">LearnBitcoin.com</span>
                 <span class="resource-desc">Gratis guidet forløb fra hvad penge er til at køre din egen node</span>
@@ -221,7 +226,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://yzer.io?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/yzer.png" alt="Yzer" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/yzer.png" alt="Yzer" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Yzer</span>
                 <span class="resource-desc">App til at lære om Bitcoin i bidestørre portioner</span>
@@ -229,7 +234,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://www.saylor.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/sayloracademy.svg" alt="Saylor Academy" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/sayloracademy.svg" alt="Saylor Academy" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Saylor Academy</span>
                 <span class="resource-desc">Gratis online kurser inkl. Bitcoin for Everybody</span>
@@ -237,7 +242,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://nakamotoinstitute.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/nakamotoinstitute.png" alt="Nakamoto Institute" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/nakamotoinstitute.png" alt="Nakamoto Institute" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Nakamotoinstitute</span>
                 <span class="resource-desc">Samling af Satoshis originale skrifter og vigtige tekster</span>
@@ -245,7 +250,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://value4value.info?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/value4value.info.svg" alt="Value4Value" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/value4value.info.svg" alt="Value4Value" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Value4value.info</span>
                 <span class="resource-desc">Introduktion til Value4Value-modellen for indholdsskabere</span>
@@ -253,7 +258,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://orange-wheel.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/ow_logo.svg" alt="Orange Wheel" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/ow_logo.svg" alt="Orange Wheel" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Orange Wheel</span>
                 <span class="resource-desc">Hjælper energiproducenter med at opnå nye indtægtsstrømme via Bitcoin</span>
@@ -261,35 +266,35 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://bitcoin-resources.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/bitcoin-resources.com.png" alt="Bitcoin Resources" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/bitcoin-resources.com.png" alt="Bitcoin Resources" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoin-resources.com</span>
                 <span class="resource-desc">Kurateret samling af Bitcoin-ressourcer på tværs af medier</span>
             </a>
             <a href="https://wehodlbtc.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/wehodlbtc.com.png" alt="WE HODL BTC" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/wehodlbtc.com.png" alt="WE HODL BTC" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">WE HODL BTC</span>
-                <span class="resource-desc">Opinionated guides that cut through the noise to help you easily self-custody your Bitcoin.</span>
+                <span class="resource-desc">Guides med klare holdninger, der skærer igennem støjen og gør det nemt selv at opbevare dine bitcoin.</span>
             </a>
             <a href="https://www.bitcoin4youth.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.bitcoin4youth.com.png" alt="Bitcoin Juniors Club" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.bitcoin4youth.com.png" alt="Bitcoin Junior Club" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
-                <span class="resource-name">Bitcoin Juniors Club</span>
+                <span class="resource-name">Bitcoin Junior Club</span>
                 <span class="resource-desc">Ressourcer for Bitcoin læring og leg om familier og børn</span>
             </a>
             <a href="https://1stbitcoinminer.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/1stbitcoinminer.com.png" alt="1stbitcoinminer.com" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/1stbitcoinminer.com.png" alt="1stbitcoinminer.com" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">1stbitcoinminer.com</span>
                 <span class="resource-desc">Hvem var den første bitcoin miner?</span>
             </a>
             <a href="https://hashexplained.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/hashexplained.com.png" alt="Hash Explained" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/hashexplained.com.png" alt="Hash Explained" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Hash Explained</span>
                 <span class="resource-desc">Visualisering af entropi</span>
@@ -301,14 +306,14 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://shop21.dk/?apply_coupon=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/shop21.png" alt="Shop21" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/shop21.png" alt="Shop21" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Shop21</span>
                 <span class="resource-desc">Danske bøger om Bitcoin, frihed og økonomi</span>
             </a>
             <a href="https://www.bitcoinerbooks.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/_generic.svg" alt="Bitcoinerbooks" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/_generic.svg" alt="Bitcoinerbooks" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoinerbooks.com</span>
                 <span class="resource-desc">Kurateret samling af engelske Bitcoin-bøger</span>
@@ -320,21 +325,21 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://www.youtube.com/@BTCSessions/videos" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/content/btcsessions.jpg" alt="BTC Sessions" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/content/btcsessions.jpg" alt="BTC Sessions" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">BTCSessions Youtube</span>
                 <span class="resource-desc">Trin-for-trin videoguides til wallets, noder og mere</span>
             </a>
             <a href="https://www.lopp.net?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/lopp.net.png" alt="Jameson Lopp" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/lopp.net.png" alt="Jameson Lopp" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Jameson Lopp</span>
                 <span class="resource-desc">Omfattende Bitcoin-ressourcesamling fra Casa CTO</span>
             </a>
             <a href="https://bitcoiner.guide?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/bitcoiner.guide.ico" alt="Bitcoiner Guide" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/bitcoiner.guide.ico" alt="Bitcoiner Guide" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoiner.guide</span>
                 <span class="resource-desc">Praktiske guides til wallets, noder og privatliv</span>
@@ -346,56 +351,56 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="/da/podcasts/" class="resource-card">
                 <div class="resource-logo-wrap">
-                <img src="/images/mediekit/en-og-tyve-pod.png" alt="ENOGTYVE" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/mediekit/en-og-tyve-pod.png" alt="ENOGTYVE" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">ENOGTYVE Podcasts</span>
                 <span class="resource-desc">Alle podcasts fra det danske Bitcoin-fællesskab ENOGTYVE</span>
             </a>
             <a href="https://open.spotify.com/show/7nfP1BCWhGzGkGJd8wzV8h?si=eja1j8ULSHqLAtEt1ACZeA" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/content/rhr.jpg" alt="RHR" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/content/rhr.jpg" alt="RHR" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">RHR Spotify</span>
                 <span class="resource-desc">Rigtige Hårde Råd — dansk podcast om Bitcoin og frihed</span>
             </a>
             <a href="https://open.spotify.com/show/0mWUJuONiilW5JSBBFZ0s7?si=gkzemn2QSlCp6AwnbE8waQ&nd=1&dlsi=aac6edec63f24d4b" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/content/wbd.webp" alt="WBD" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/content/wbd.webp" alt="WBD" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">WBD Spotify</span>
                 <span class="resource-desc">What Bitcoin Did — Peter McCormacks Bitcoin-podcast</span>
             </a>
             <a href="https://open.spotify.com/show/4wWzXFEyAJtM6aOLA6c4Q2?si=_EK1qep4QjOaQ9bRCyzmhw" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/content/oncebitten.jpg" alt="Once Bitten" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/content/oncebitten.jpg" alt="Once Bitten" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Once Bitten Spotify</span>
                 <span class="resource-desc">Bitcoin-podcast med Daniel Prince om livsstil og adoption</span>
             </a>
             <a href="https://www.noderunners.network?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/noderunners.png" alt="Noderunners" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/noderunners.png" alt="Noderunners" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Noderunners.network</span>
                 <span class="resource-desc">Podcast og fællesskab for Bitcoin node-operatører</span>
             </a>
             <a href="https://youtube.com/playlist?list=PL2jAZ0x9H0bQFY6wIbQfnrnIlqMcSHd6X" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/youtube.com.png" alt="The What is Money Show" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/youtube.com.png" alt="The What is Money Show" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">WiM – The Saylor Series</span>
                 <span class="resource-desc">Michael Saylors dybdegående gennemgang af Bitcoin</span>
             </a>
             <a href="https://youtube.com/playlist?list=PLutwRFLXGQz0CxnvWaT0yVKxVvpleRk_p" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/youtube.com.png" alt="What Bitcoin Did" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/youtube.com.png" alt="What Bitcoin Did" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">WBD – Beginners Guide</span>
                 <span class="resource-desc">What Bitcoin Did's guide til nye bitcoinere</span>
             </a>
             <a href="https://bitcoinpodcasts.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/bitcoinpodcasts.com.png" alt="Bitcoinpodcasts" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/bitcoinpodcasts.com.png" alt="Bitcoinpodcasts" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoinpodcasts.com</span>
                 <span class="resource-desc">Samlet oversigt over alle Bitcoin-podcasts</span>
@@ -407,35 +412,35 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://youtu.be/jzwVNHJxgHE?feature=shared" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/youtube.com.png" alt="The Great Reset and the Rise of Bitcoin" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/youtube.com.png" alt="The Great Reset and the Rise of Bitcoin" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">The Great Reset and the Rise of Bitcoin</span>
                 <span class="resource-desc">Dokumentar om Bitcoin som modvægt til The Great Reset</span>
             </a>
             <a href="https://www.hardmoneyfilm.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/hardmoneyfilm.com.png" alt="Hard Money Film" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/hardmoneyfilm.com.png" alt="Hard Money Film" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Hard Money Film</span>
                 <span class="resource-desc">Dokumentar om sunde penge, guld og Bitcoin</span>
             </a>
             <a href="https://www.petrodollarsfilm.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/petrodollarsfilm.com.png" alt="Petrodollars Film" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/petrodollarsfilm.com.png" alt="Petrodollars Film" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Petrodollars Film</span>
                 <span class="resource-desc">Dokumentar om petrodollar-systemets globale konsekvenser</span>
             </a>
             <a href="https://www.anatomystatefilm.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/anatomystatefilm.com.png" alt="Anatomy of the State Film" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/anatomystatefilm.com.png" alt="Anatomy of the State Film" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Anatomy of the State Film</span>
                 <span class="resource-desc">Film baseret på Murray Rothbards klassiske essay</span>
             </a>
             <a href="https://timechaintv.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/timechaintv.com.png" alt="Timechain TV" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/timechaintv.com.png" alt="Timechain TV" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Timechain TV</span>
                 <span class="resource-desc">Bitcoin-videoplatform med indhold om Bitcoin, Lightning og frihed</span>
@@ -448,7 +453,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://europeanbitcoiners.com/tag/dan?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/europeanbitcoiners.com.png" alt="European Bitcoiners" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/europeanbitcoiners.com.png" alt="European Bitcoiners" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">European Bitcoiners</span>
                 <span class="resource-desc">Europæiske Bitcoin-nyheder og artikler med dansk sektion</span>
@@ -456,7 +461,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://www.nobsbitcoin.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/nobsbitcoin.png" alt="NoBSBitcoin" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/nobsbitcoin.png" alt="NoBSBitcoin" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">NoBSBitcoin.com</span>
                 <span class="resource-desc">Bitcoin-nyheder uden støj, reklamer eller altcoins</span>
@@ -464,7 +469,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://www.stacker.news?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/stackernews.png" alt="Stacker News" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/stackernews.png" alt="Stacker News" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Stacker.news</span>
                 <span class="resource-desc">Bitcoin-fokuseret nyhedsaggregator med Lightning-tips</span>
@@ -472,7 +477,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://bitcoinnews.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bitcoinnewscom.png" alt="Bitcoin News" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bitcoinnewscom.png" alt="Bitcoin News" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoinnews.com</span>
                 <span class="resource-desc">Daglige nyheder om Bitcoin og Lightning Network</span>
@@ -480,7 +485,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://bitcoinmagazine.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/btcmag.png" alt="Bitcoin Magazine" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/btcmag.png" alt="Bitcoin Magazine" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoin Magazine</span>
                 <span class="resource-desc">Verdens ældste Bitcoin-publikation siden 2012</span>
@@ -488,7 +493,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://lightning.news?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/lightningnews.webp" alt="Lightning News" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/lightningnews.webp" alt="Lightning News" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Lightning News</span>
                 <span class="resource-desc">Nyheder og opdateringer om Lightning Network</span>
@@ -496,14 +501,14 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://bitcoinops.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/bitcoinops.org.ico" alt="Bitcoin Optech" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/bitcoinops.org.ico" alt="Bitcoin Optech" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoinops.org</span>
                 <span class="resource-desc">Teknisk nyhedsbrev og dokumentation for Bitcoin-udviklere</span>
             </a>
             <a href="https://proofofworkmagazine.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/proofofworkmagazine.com.png" alt="Proof of Work Magazine" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/proofofworkmagazine.com.png" alt="Proof of Work Magazine" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Proof of Work Magazine</span>
                 <span class="resource-desc">Digitalt magasin og mediebibliotek, der udforsker Bitcoin-økosystemet.</span>
@@ -515,84 +520,84 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://www.enogtyve.org/stillearly.html" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/enogtyve_logo.png" alt="Blokhøjde" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/enogtyve_logo.png" alt="Blokhøjde" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Blokhøjde og epoker</span>
                 <span class="resource-desc">Se aktuel blokhøjde og tid til næste halvering</span>
             </a>
             <a href="https://mempool.space/da?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/mempool.png" alt="Mempool" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/mempool.png" alt="Mempool" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Mempool.space</span>
                 <span class="resource-desc">Blokkæde-udforsker og live mempool-visualisering</span>
             </a>
             <a href="https://timechaincalendar.com/en?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/timechaincal.png" alt="Timechain Calendar" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/timechaincal.png" alt="Timechain Calendar" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Timechaincalendar.com</span>
                 <span class="resource-desc">Bitcoins historik og milepæle vist som kalender</span>
             </a>
             <a href="https://bitcoin.clarkmoody.com/dashboard?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/clarkmoody.png" alt="Clark Moody" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/clarkmoody.png" alt="Clark Moody" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Clarkmoody Dashboard</span>
                 <span class="resource-desc">Realtids Bitcoin-dashboard med on-chain nøgletal</span>
             </a>
             <a href="https://www.lookintobitcoin.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/lookintobitcoin.com.png" alt="Lookintobitcoin" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/lookintobitcoin.com.png" alt="Lookintobitcoin" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Lookintobitcoin.com</span>
                 <span class="resource-desc">On-chain analyse og visualisering af markedscyklusser</span>
             </a>
             <a href="https://pricedinbitcoin21.com/?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/pricedinbitcoin21.com.png" alt="Priced in Bitcoin" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/pricedinbitcoin21.com.png" alt="Priced in Bitcoin" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Pricedinbitcoin21.com</span>
                 <span class="resource-desc">Se prisen på alt — fra guld til aktier — målt i bitcoin</span>
             </a>
             <a href="https://timechainstats.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/timechainstats.com.png" alt="Timechainstats" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/timechainstats.com.png" alt="Timechainstats" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Timechainstats.com</span>
                 <span class="resource-desc">Statistik og grafer over Bitcoin-netværket</span>
             </a>
             <a href="https://miningpool.observer?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/miningpool.observer.png" alt="Miningpool Observer" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/miningpool.observer.png" alt="Miningpool Observer" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Miningpool.observer</span>
                 <span class="resource-desc">Overblik over minepuljer og blokproduktion</span>
             </a>
             <a href="https://www.utxo.live?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/_generic.svg" alt="UTXO.live" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/_generic.svg" alt="UTXO.live" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">UTXO.live</span>
                 <span class="resource-desc">Interaktiv visualisering af det samlede UTXO-sæt</span>
             </a>
             <a href="https://iancoleman.io?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/iancoleman.io.ico" alt="Iancoleman" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/iancoleman.io.ico" alt="Iancoleman" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Iancoleman.io</span>
-                <span class="resource-desc">BIP39 seed-ord og HD-nøgleafledningsværktøj</span>
+                <span class="resource-desc">BIP39 seed-ord og HD-nøgleafledningsværktøj. Kun til test eller på en offline computer. Skriv aldrig dine rigtige ord ind på en hjemmeside.</span>
             </a>
             <a href="https://bitfeed.live?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/bitfeed.live.png" alt="Bitfeed" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/bitfeed.live.png" alt="Bitfeed" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitfeed.live</span>
                 <span class="resource-desc">Smuk live-visualisering af Bitcoin-transaktioner</span>
             </a>
             <a href="https://fork.observer?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/_generic.svg" alt="https://fork.observer/" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/_generic.svg" alt="https://fork.observer/" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">https://fork.observer/</span>
                 <span class="resource-desc">Bitcoin-noder i realtid. Fork observer.</span>
@@ -604,28 +609,28 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://bitbo.io?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bitbo.png" alt="Bitbo" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bitbo.png" alt="Bitbo" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitbo.io</span>
                 <span class="resource-desc">Live Bitcoin-dashboard med priser og on-chain metrikker</span>
             </a>
             <a href="https://bitcointicker.co?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/content/bitcoinlogo.png" alt="Bitcoin Ticker" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/content/bitcoinlogo.png" alt="Bitcoin Ticker" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcointicker.co</span>
                 <span class="resource-desc">Minimalistisk realtidspristicker for Bitcoin</span>
             </a>
             <a href="https://btcdash.org/?tv=1&ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/btcdash.org.png" alt="BTCDash" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/btcdash.org.png" alt="BTCDash" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">BTCDash</span>
                 <span class="resource-desc">Bitcoin dashboard med mange metrics</span>
             </a>
             <a href="https://situationroom.space?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/situationroom.space.png" alt="The Situation Room" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/situationroom.space.png" alt="The Situation Room" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">The Situation Room</span>
                 <span class="resource-desc">Nyheder, kurser og historik i et pænt layout med tilpasningsmuligheder.</span>
@@ -637,76 +642,77 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://www.walletofsatoshi.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/wos.jpeg" alt="Wallet of Satoshi" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/wos.jpeg" alt="Wallet of Satoshi" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Wallet of Satoshi</span>
-                <span class="resource-desc">Enkel custodial Lightning-wallet til nybegyndere</span>
+                <span class="resource-desc">Enkel Lightning-wallet til nybegyndere – du har selv en gendannelsesfrase (bygget på Spark)</span>
             </a>
             <a href="https://coinos.io?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/coinos.io.png" alt="Coinos" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/coinos.io.png" alt="Coinos" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Coinos.io</span>
                 <span class="resource-desc">Wallet med støtte til Nostr Wallet Connect og eCash</span>
             </a>
             <a href="https://phoenix.acinq.co?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/phoenix.jpeg" alt="Phoenix Wallet" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/phoenix.jpeg" alt="Phoenix Wallet" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Phoenix Wallet</span>
                 <span class="resource-desc">Selvkustodial Lightning-wallet fra ACINQ</span>
             </a>
             <a href="https://breez.technology?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/breez.technology.svg" alt="Breez" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/breez.technology.svg" alt="Breez" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Breez</span>
                 <span class="resource-desc">Selvkustodial Lightning-wallet med indbygget podcast-afspiller</span>
             </a>
             <a href="https://zeusln.app?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/zeusln.app.png" alt="Zeus LN" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/zeusln.app.png" alt="Zeus LN" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Zeus LN</span>
                 <span class="resource-desc">Avanceret Lightning-wallet til node-operatører</span>
             </a>
             <a href="https://bluewallet.io?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/bluewallet.io.png" alt="Blue Wallet" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/bluewallet.io.png" alt="Blue Wallet" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Blue Wallet</span>
                 <span class="resource-desc">Bitcoin og Lightning-wallet til iOS og Android</span>
             </a>
             <a href="https://bitari2100.vercel.app/t" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/bitari2100.vercel.app.png" alt="Bitari 2100" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/bitari2100.vercel.app.png" alt="Bitari 2100" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitari 2100</span>
                 <span class="resource-desc">Gamified Bitcoin-læringsplatform og ressourcesamling</span>
             </a>
             <a href="https://numopay.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/numopay.org.png" alt="Numopay" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/numopay.org.png" alt="Numopay" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Numopay</span>
                 <span class="resource-desc">Modtag satoshis via NFC</span>
             </a>
             <a href="https://www.blink.sv?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.blink.sv.png" alt="Blink" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.blink.sv.png" alt="Blink" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Blink</span>
                 <span class="resource-desc">Super brugervenlig og nem hverdags lightning wallet med dansk sprog mulighed</span>
+            </a>
             <a href="https://nunchuk.io?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/nunchuk.io.png" alt="Nunchuk" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/nunchuk.io.png" alt="Nunchuk" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Nunchuk</span>
                 <span class="resource-desc">Wallet app med NFC, Multisig, Inheritance løsninger og mange andre funktioner</span>
             </a>
             <a href="https://modulo.network?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/modulo.network.svg" alt="Modulo" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/modulo.network.svg" alt="Modulo" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Modulo</span>
                 <span class="resource-desc">Offline nøgle generering og opbevaringsløsninger i rustfrit stål</span>
@@ -716,58 +722,58 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <section class="category-section">
         <h2>Hardware Wallets</h2>
         <div class="resources-grid">
-            <a href="https://affil.trezor.io/aff_c?offer_id=352&aff_id=36562" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://affil.trezor.io/aff_c?offer_id=352&aff_id=36562" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/trezor.webp" alt="Trezor" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/trezor.webp" alt="Trezor" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Trezor</span>
                 <span class="resource-desc">Populær hardware wallet til sikker opbevaring af bitcoin</span>
             </a>
-            <a href="https://shiftcrypto.ch/bitbox02/?ref=Seum0AJVdk" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://shiftcrypto.ch/bitbox02/?ref=Seum0AJVdk" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bitbox_w.png" alt="BitBox02" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bitbox_w.png" alt="BitBox02" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">BitBox02</span>
                 <span class="resource-desc">Schweizisk hardware wallet — Bitcoin-only model tilgængelig</span>
             </a>
             <a href="https://store.coinkite.com/promo/F5E096EEF1AEDDAC4255" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/coinkite.png" alt="Coinkite" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/coinkite.png" alt="Coinkite" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Coinkite</span>
                 <span class="resource-desc">Bitcoin-only sikkerhedsprodukter og gadgets</span>
             </a>
             <a href="https://rewards.blockstream.com/enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/jade.png" alt="Blockstream Jade" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/jade.png" alt="Blockstream Jade" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Blockstream Jade</span>
                 <span class="resource-desc">Hardware wallet fra Blockstream med open source firmware</span>
             </a>
             <a href="https://www.seedsigner.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/seedsigner.webp" alt="SeedSigner" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/seedsigner.webp" alt="SeedSigner" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">SeedSigner</span>
                 <span class="resource-desc">Open source DIY hardware wallet baseret på Raspberry Pi</span>
             </a>
             <a href="https://sparrowwallet.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/sparrow.png" alt="Sparrow Wallet" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/sparrow.png" alt="Sparrow Wallet" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Sparrow Wallet</span>
                 <span class="resource-desc">Avanceret Bitcoin desktop wallet med fuld coin control</span>
             </a>
-            <a href="https://blockstream.com/green" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://blockstream.com/app" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/blockstream.com.png" alt="Blockstream Green" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/blockstream.com.png" alt="Blockstream app" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
-                <span class="resource-name">Blockstream Green</span>
-                <span class="resource-desc">Multisig Bitcoin wallet fra Blockstream</span>
+                <span class="resource-name">Blockstream app</span>
+                <span class="resource-desc">Multisig Bitcoin wallet fra Blockstream (tidligere Blockstream Green)</span>
             </a>
             <a href="https://wasabiwallet.io" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/wasabi.svg" alt="Wasabi Wallet" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/wasabi.svg" alt="Wasabi Wallet" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Wasabi Wallet</span>
                 <span class="resource-desc">Privacy-fokuseret Bitcoin wallet med CoinJoin</span>
@@ -779,28 +785,28 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://www.amboss.space?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/amboss.png" alt="Amboss" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/amboss.png" alt="Amboss" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Amboss.space</span>
                 <span class="resource-desc">Lightning Network-udforsker med node- og kanalstatistik</span>
             </a>
             <a href="https://www.1ml.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/1ml.png" alt="1ML" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/1ml.png" alt="1ML" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">1ml.com</span>
                 <span class="resource-desc">Søgemaskine og statistik for Lightning-noder og -kanaler</span>
             </a>
             <a href="https://lightningnetwork.plus?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/lnnetplus.svg" alt="Lightning Network Plus" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/lnnetplus.svg" alt="Lightning Network Plus" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Lightningnet.plus</span>
                 <span class="resource-desc">Platform til at organisere Lightning-kanalringe</span>
             </a>
             <a href="https://lightning.network?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/_generic.svg" alt="Lightning.network" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/_generic.svg" alt="Lightning.network" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Lightning.network</span>
                 <span class="resource-desc">Skalerbare, øjeblikkelige bitcoin betalinger</span>
@@ -812,21 +818,14 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://liquid.net?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/liquid.svg" alt="Liquid Network" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/liquid.svg" alt="Liquid Network" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Liquid Network</span>
                 <span class="resource-desc">Bitcoin sidechain med hurtige, fortrolige transaktioner og udstedte aktiver (L-BTC)</span>
             </a>
-            <a href="https://blockstream.com/liquid/" class="resource-card" target="_blank" rel="noopener noreferrer">
-                <div class="resource-logo-wrap">
-                <img src="/images/favicons/blockstream.com.png" alt="Blockstream Liquid" class="resource-logo" onerror="this.remove()"/>
-                </div>
-                <span class="resource-name">Blockstream Liquid</span>
-                <span class="resource-desc">Overblik over Liquid Network, peg-ins og udviklerværktøjer</span>
-            </a>
             <a href="https://sideswap.io" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/sideswap.io.png" alt="SideSwap" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/sideswap.io.png" alt="SideSwap" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">SideSwap</span>
                 <span class="resource-desc">Non-custodial swap og handel på Liquid</span>
@@ -838,28 +837,28 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://cashu.space" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/cashu.space.png" alt="Cashu" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/cashu.space.png" alt="Cashu" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Cashu</span>
                 <span class="resource-desc">Open source eCash-protokol bygget på Bitcoin</span>
             </a>
             <a href="https://wallet.cashu.me" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/wallet.cashu.me.png" alt="Cashu.me" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/wallet.cashu.me.png" alt="Cashu.me" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Cashu.me</span>
                 <span class="resource-desc">Browser-baseret Cashu eCash wallet</span>
             </a>
             <a href="https://www.minibits.cash" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.minibits.cash.png" alt="Minibits" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.minibits.cash.png" alt="Minibits" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Minibits</span>
                 <span class="resource-desc">Mobilwallet til Cashu eCash og Lightning</span>
             </a>
             <a href="https://nutstash.app" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/nutstash.app.png" alt="Nutstash" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/nutstash.app.png" alt="Nutstash" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Nutstash</span>
                 <span class="resource-desc">Web-baseret Cashu wallet med multi-mint support</span>
@@ -871,7 +870,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://arklabs.xyz" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/arklabs.xyz.png" alt="Ark Labs" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/arklabs.xyz.png" alt="Ark Labs" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Ark Labs</span>
                 <span class="resource-desc">Ark-protokollen til skalerbare, tillidsminimerede Bitcoin-betalinger</span>
@@ -883,35 +882,35 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://www.getumbrel.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.getumbrel.com.png" alt="Umbrel" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.getumbrel.com.png" alt="Umbrel" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Umbrel</span>
                 <span class="resource-desc">Brugervenlig Bitcoin og Lightning node til hjemmet</span>
             </a>
             <a href="https://start9.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/start9.com.png" alt="Start9" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/start9.com.png" alt="Start9" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Start9</span>
                 <span class="resource-desc">Selvhostet server til Bitcoin node og andre tjenester</span>
             </a>
             <a href="https://raspiblitz.org" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/_generic.svg" alt="RaspiBlitz" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/_generic.svg" alt="RaspiBlitz" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">RaspiBlitz</span>
                 <span class="resource-desc">Open source Bitcoin og Lightning node på Raspberry Pi</span>
             </a>
             <a href="https://specter.solutions/desktop" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/specter.png" alt="Specter" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/specter.png" alt="Specter" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Specter</span>
                 <span class="resource-desc">Desktop app til multisig Bitcoin wallet og node-styring</span>
             </a>
             <a href="https://www.voltage.cloud" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.voltage.cloud.png" alt="Voltage Cloud" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.voltage.cloud.png" alt="Voltage Cloud" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Voltage Cloud</span>
                 <span class="resource-desc">Cloud-hostet Lightning node til udviklere og virksomheder</span>
@@ -923,63 +922,63 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://relai.app?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/relai_logo.png" alt="Relai" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/relai_logo.png" alt="Relai" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Relai</span>
                 <span class="resource-desc">Enkel app til automatisk opsparing i Bitcoin (DCA)</span>
             </a>
-            <a href="https://app.bullbitcoin.com/registration/enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://app.bullbitcoin.com/registration/enogtyve" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bullbitcoin.webp" alt="Bull Bitcoin" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bullbitcoin.webp" alt="Bull Bitcoin" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bull Bitcoin</span>
                 <span class="resource-desc">Non-custodial Bitcoin-only købs- og salgsplatform</span>
             </a>
             <a href="https://peachbitcoin.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/peachbitcoin.svg" alt="Peach Bitcoin" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/peachbitcoin.svg" alt="Peach Bitcoin" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Peach Bitcoin</span>
                 <span class="resource-desc">Peer-to-peer Bitcoin-handel uden KYC</span>
             </a>
-            <a href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bringin.svg" alt="Bringin" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bringin.svg" alt="Bringin" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bringin</span>
                 <span class="resource-desc">Modtag din løn eller del af den udbetalt i Bitcoin</span>
             </a>
             <a href="https://hodlhodl.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/hodlhodl.png" alt="HodlHodl" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/hodlhodl.png" alt="HodlHodl" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">HodlHodl</span>
                 <span class="resource-desc">Non-custodial peer-to-peer Bitcoin-handelsplatform</span>
             </a>
             <a href="https://bisq.network?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bisq.svg" alt="Bisq" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bisq.svg" alt="Bisq" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bisq</span>
                 <span class="resource-desc">Decentraliseret peer-to-peer Bitcoin-børs uden konto</span>
             </a>
-            <a href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/flash.png" alt="Flash" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/flash.png" alt="Flash" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Flash</span>
                 <span class="resource-desc">Lightning betalingsplatform til online forretninger</span>
             </a>
-            <a href="https://swiss-bitcoin-pay.ch/?refCode=ENOGTYVE" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://sattle.me/?refCode=ENOGTYVE" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/swissbitcoinpay_w.png" alt="Swiss Bitcoin Pay" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/sattle-me_w.svg" alt="sattle.me" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
-                <span class="resource-name">Swiss Bitcoin Pay</span>
-                <span class="resource-desc">Betalingsløsning til forretninger der vil modtage Bitcoin</span>
+                <span class="resource-name">sattle.me</span>
+                <span class="resource-desc">Betalingsløsning til forretninger der vil modtage Bitcoin (tidl. Swiss Bitcoin Pay)</span>
             </a>
-            <a href="https://app.wave.space/auth/sign-up/?affiliate=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://app.wave.space/auth/sign-up/?affiliate=enogtyve" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/wavespace.jpeg" alt="Wave Space" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/wavespace.jpeg" alt="Wave Space" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Wave Space</span>
                 <span class="resource-desc">Bitcoin-fokuseret co-working og fællesskabsplatform</span>
@@ -989,16 +988,16 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <section class="category-section">
         <h2>Optjen Bitcoin</h2>
         <div class="resources-grid">
-            <a href="https://satsback.com/register/6zj3laKvOmPVyKE5" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://satsback.com/register/6zj3laKvOmPVyKE5" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/satsback.png" alt="Satsback" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/satsback.png" alt="Satsback" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Satsback</span>
                 <span class="resource-desc">Tjen sats tilbage ved køb hos udvalgte forhandlere</span>
             </a>
-            <a href="https://addslice.com/?crew=f5DzF" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://addslice.com/?crew=f5DzF" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/addslice.jpeg" alt="AddSlice" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/addslice.jpeg" alt="AddSlice" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">AddSlice</span>
                 <span class="resource-desc">Tjen sats ved at besvare spørgsmål online</span>
@@ -1010,56 +1009,56 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://github.com/BitMaker-hub/NerdMiner_v2" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/github.com.png" alt="NerdMiner" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/github.com.png" alt="NerdMiner" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">NerdMiner</span>
                 <span class="resource-desc">Open source solo-mining enhed baseret på ESP32</span>
             </a>
             <a href="https://www.sololuck.com/?ref=enogtyve.org" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/sololuck.com.png" alt="SoloLuck" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/sololuck.com.png" alt="SoloLuck" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Sololuck.com</span>
                 <span class="resource-desc">Statistik og sandsynlighed for solo-minere</span>
             </a>
             <a href="https://21energy.com/enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/21energy.png" alt="21energy" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/21energy.png" alt="21energy" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">21energy.com</span>
                 <span class="resource-desc">Bitcoin-miner til opvarmning af hjemmet</span>
             </a>
-            <a href="https://heatbit.com/?ref=ENOGTYVE" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://heatbit.com/?ref=ENOGTYVE" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/heatbit_w.svg" alt="Heatbit" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/heatbit_w.svg" alt="Heatbit" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Heatbit</span>
                 <span class="resource-desc">Bitcoin-miner der fungerer som varmeapparat</span>
             </a>
             <a href="https://braiins.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/braiins.com.png" alt="Braiins" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/braiins.com.png" alt="Braiins" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Braiins</span>
                 <span class="resource-desc">Mining pool og firmware til Bitcoin ASIC-minere</span>
             </a>
             <a href="https://miningwholesale.eu" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/miningwholesale.eu.png" alt="Mining Wholesale EU" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/miningwholesale.eu.png" alt="Mining Wholesale EU" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Mining Wholesale EU</span>
                 <span class="resource-desc">Europæisk forhandler af Bitcoin mining-udstyr</span>
             </a>
             <a href="https://hashrateindex.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/hashrateindex.com.png" alt="Hashrate Index" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/hashrateindex.com.png" alt="Hashrate Index" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Hashrate Index</span>
                 <span class="resource-desc">Hashrate statistik og research</span>
             </a>
             <a href="https://zappool.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/_generic.svg" alt="Zappool" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/_generic.svg" alt="Zappool" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Zappool</span>
                 <span class="resource-desc">En proxy mining pool med nostr integration for hobby minere</span>
@@ -1069,30 +1068,30 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <section class="category-section">
         <h2>Konferencer</h2>
         <div class="resources-grid">
-            <a href="https://www.bitcoincopenhagen.dk?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://bitcoinkonferencen.dk/" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/btccph.png" alt="Bitcoin Copenhagen" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bitcoinkonferencen.png" alt="Bitcoinkonferencen" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
-                <span class="resource-name">Bitcoin Copenhagen</span>
-                <span class="resource-desc">Dansk Bitcoin-konference</span>
+                <span class="resource-name">Bitcoinkonferencen</span>
+                <span class="resource-desc">Dansk Bitcoin-konference (tidligere Bitcoin Copenhagen)</span>
             </a>
             <a href="https://btchel.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/btchel.png" alt="BTCHel" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/btchel.png" alt="BTCHel" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">BTCHel</span>
                 <span class="resource-desc">Bitcoin-konference i Helsinki</span>
             </a>
             <a href="https://btcprg.me/ENOGTYVE" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/btcprague.png" alt="BTC Prague" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/btcprague.png" alt="BTC Prague" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">BTC Prague</span>
                 <span class="resource-desc">Europas største Bitcoin-konference i Praha</span>
             </a>
             <a href="https://lncal.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/lncal.com.png" alt="LNCal" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/lncal.com.png" alt="LNCal" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">LNCal</span>
                 <span class="resource-desc">Kalender over kommende Bitcoin og Lightning events</span>
@@ -1104,42 +1103,42 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://www.btcmap.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/btcmap.svg" alt="BTCMap.org" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/btcmap.svg" alt="BTCMap.org" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">BTCMap.org</span>
                 <span class="resource-desc">Verdenskort over alle steder der accepterer Bitcoin</span>
             </a>
             <a href="https://einundzwanzig.space?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/einundzwanzig.space.png" alt="Einundzwanzig" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/einundzwanzig.space.png" alt="Einundzwanzig" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Einundzwanzig</span>
                 <span class="resource-desc">Tysk Bitcoin-fællesskab — søsterorganisation til ENOGTYVE</span>
             </a>
             <a href="https://www.twentyone.world?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/twentyone.world.ico" alt="Twentyone World" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/twentyone.world.ico" alt="Twentyone World" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Twentyone.world</span>
                 <span class="resource-desc">Globalt netværk af Bitcoin-fællesskaber på tværs af sprog</span>
             </a>
             <a href="https://signup.cluborange.org/co/jake-4" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/cluborange.svg" alt="Club Orange" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/cluborange.svg" alt="Club Orange" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Club Orange</span>
                 <span class="resource-desc">Find andre bitcoinere i nærheden af dig</span>
             </a>
             <a href="https://www.satlantis.io?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/satlantis.png" alt="Satlantis" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/satlantis.png" alt="Satlantis" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Satlantis</span>
                 <span class="resource-desc">Social platform og netværk for bitcoinere</span>
             </a>
             <a href="https://free-communities.org" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/free-communities.org.png" alt="Free Communities" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/free-communities.org.png" alt="Free Communities" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Free Communities</span>
                 <span class="resource-desc">Oversigt over frie samfund og Bitcoin-adopterede steder</span>
@@ -1151,77 +1150,63 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://btcpayserver.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/btcpayserver.org.png" alt="BTCPay Server" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/btcpayserver.org.png" alt="BTCPay Server" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">BTCPay Server</span>
                 <span class="resource-desc">Open source Bitcoin betalingsprocessor til forretninger</span>
             </a>
             <a href="https://zaprite.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/zaprite.com.png" alt="Zaprite" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/zaprite.com.png" alt="Zaprite" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Zaprite</span>
                 <span class="resource-desc">Bitcoin og Lightning fakturerings- og betalingsværktøj</span>
             </a>
             <a href="https://www.lnbits.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/lnbits.com.ico" alt="LNbits" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/lnbits.com.ico" alt="LNbits" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">LNbits</span>
                 <span class="resource-desc">Gratis Lightning-kontosystem med apps og plugins</span>
             </a>
-            <a href="https://lightsats.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
-                <div class="resource-logo-wrap">
-                <img src="/images/favicons/lightsats.com.png" alt="Lightsats" class="resource-logo" onerror="this.remove()"/>
-                </div>
-                <span class="resource-name">Lightsats.com</span>
-                <span class="resource-desc">Send sats som gave til Bitcoin-nybegyndere</span>
-            </a>
             <a href="https://tipcards.io?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/tipcards.io.png" alt="Tipcards" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/tipcards.io.png" alt="Tipcards" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Tipcards.io</span>
                 <span class="resource-desc">Fysiske Lightning-gavekort med QR-kode</span>
             </a>
             <a href="https://boltz.exchange" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/boltz.exchange.png" alt="Boltz Exchange" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/boltz.exchange.png" alt="Boltz Exchange" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Boltz Exchange</span>
                 <span class="resource-desc">Non-custodial swap mellem on-chain Bitcoin og Lightning</span>
             </a>
             <a href="https://lightningdecoder.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/lightningdecoder.com.png" alt="Lightning Decoder" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/lightningdecoder.com.png" alt="Lightning Decoder" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Lightning Decoder</span>
                 <span class="resource-desc">Dekoder Lightning-fakturaer og LNURL-links</span>
             </a>
             <a href="https://opentip.io?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/_generic.svg" alt="Opentip" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/_generic.svg" alt="Opentip" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Opentip.io</span>
                 <span class="resource-desc">Modtag Bitcoin Lightning-tips som indholdsskaber</span>
             </a>
             <a href="https://www.borderwallets.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/borderwallets.com.png" alt="Borderwallets" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/borderwallets.com.png" alt="Borderwallets" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Borderwallets.com</span>
-                <span class="resource-desc">Kreativ metode til at huske og gemme seed-fraser</span>
-            </a>
-            <a href="https://bcrypt-generator.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
-                <div class="resource-logo-wrap">
-                <img src="/images/favicons/bcrypt-generator.com.ico" alt="Bcrypt Generator" class="resource-logo" onerror="this.remove()"/>
-                </div>
-                <span class="resource-name">Bcrypt Generator</span>
-                <span class="resource-desc">Generer og verificer bcrypt password-hashes online</span>
+                <span class="resource-desc">Kreativ metode til at huske og gemme seed-fraser. Kun til test eller på en offline computer. Skriv aldrig dine rigtige ord ind på en hjemmeside.</span>
             </a>
             <a href="https://www.travala.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.travala.com.png" alt="Travala" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.travala.com.png" alt="Travala" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Travala</span>
                 <span class="resource-desc">Book hotel og rejser og betal med Bitcoin</span>
@@ -1232,9 +1217,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <h2>Musik</h2>
         <div class="resources-grid">
 
-            <a href="/da/faellesskab/playliste" class="resource-card">
+            <a href="/da/faellesskab/playliste/" class="resource-card">
                 <div class="resource-logo-wrap">
-                <img src="/images/content/enogtyve_playlist.png" alt="Spotify" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/content/enogtyve_playlist.png" alt="Spotify" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">ENOGTYVE Spotify playliste</span>
                 <span class="resource-desc">Bitcoin playliste fra ENOGTYVE</span>
@@ -1242,23 +1227,23 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://fountain.fm?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/fountain.fm.ico" alt="Fountain" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/fountain.fm.ico" alt="Fountain" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Fountain.fm</span>
                 <span class="resource-desc">Podcast-app med Lightning Value4Value-støtte</span>
             </a>
 
-            <a href="https://wavelake.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://wavlake.com/?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/wavelake.webp" alt="Wavlake" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/wavelake.webp" alt="Wavlake" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
-                <span class="resource-name">Wavelake</span>
+                <span class="resource-name">Wavlake</span>
                 <span class="resource-desc">Musikstreaming finansieret med Lightning-betalinger</span>
             </a>
 
             <a href="https://zap.stream?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/zap.stream.png" alt="Zap Stream" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/zap.stream.png" alt="Zap Stream" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Zap.stream</span>
                 <span class="resource-desc">Live streaming finansieret med Lightning Zaps</span>
@@ -1266,7 +1251,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
             <a href="https://radio.noderunners.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/noderunners.png" alt="Noderunners" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/noderunners.png" alt="Noderunners" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Noderunners.fm</span>
                 <span class="resource-desc">Bitcoin-radiostation der spiller døgnet rundt</span>
@@ -1278,42 +1263,42 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://www.citadel21.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/citadel21.webp" alt="Citadel21" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/citadel21.webp" alt="Citadel21" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Citadel21</span>
                 <span class="resource-desc">Online magasin med Bitcoin-essays, kunst og zines</span>
             </a>
             <a href="https://www.madex.art?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/madex.webp" alt="MADEX" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/madex.webp" alt="MADEX" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">MADEX</span>
                 <span class="resource-desc">Markedsplads for Bitcoin-kunst og digitale kunstværker</span>
             </a>
             <a href="https://21ism.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/21ism.png" alt="21ism" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/21ism.png" alt="21ism" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">21ism.com</span>
                 <span class="resource-desc">Bitcoin-kunst, kultur og essays</span>
             </a>
-            <a href="https://btcpins.com/?aff=fUg2UWK3p5o1VYn4Wx_UQuwJhpOGaAYDChJ4KlRhfsErWsCqa69PYohMWcCOGK9tK1rAqmuvT2KITFnAjhivbfOajnP3D8A8O09Hi-OY4K8" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://btcpins.com/?aff=fUg2UWK3p5o1VYn4Wx_UQuwJhpOGaAYDChJ4KlRhfsErWsCqa69PYohMWcCOGK9tK1rAqmuvT2KITFnAjhivbfOajnP3D8A8O09Hi-OY4K8" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/btcpins.png" alt="BTCPins" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/btcpins.png" alt="BTCPins" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">BTCPins</span>
                 <span class="resource-desc">Håndlavede pins, emalje og Bitcoin-badges</span>
             </a>
             <a href="https://www.cypherpunknow.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/cypherpunk_future_is_now.webp" alt="CypherPunkNow" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/cypherpunk_future_is_now.webp" alt="CypherPunkNow" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">CypherPunkNow</span>
                 <span class="resource-desc">Signerede og nummererede silketrykte Bitcoin-kunstplakater</span>
             </a>
             <a href="https://thepriceinsats.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/thepriceinsats.com.png" alt="The Price in Sats" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/thepriceinsats.com.png" alt="The Price in Sats" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Thepriceinsats.com</span>
                 <span class="resource-desc">Se hverdagsvarer og priser omregnet til satoshis</span>
@@ -1325,28 +1310,28 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://citadelarcade.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/_generic.svg" alt="Citadel Arcade" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/_generic.svg" alt="Citadel Arcade" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Citadel Arcade</span>
                 <span class="resource-desc">Hjemstedet for Citadel Gaming Universe</span>
             </a>
             <a href="https://spacezappers.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/spacezappers.com.png" alt="SpaceZappers" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/spacezappers.com.png" alt="SpaceZappers" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">SpaceZappers</span>
                 <span class="resource-desc">Spil med leaderboard hvor du betaler med sats via lightning</span>
             </a>
             <a href="https://www.bitlisten.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.bitlisten.com.ico" alt="Bitlisten (Tidligere Listen to Bitcoin)" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.bitlisten.com.ico" alt="Bitlisten (Tidligere Listen to Bitcoin)" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitlisten (Tidligere Listen to Bitcoin)</span>
                 <span class="resource-desc">Live bitcoin transaktions visualisering og lyd</span>
             </a>
             <a href="https://chainduel.net?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/chainduel.net.png" alt="Chain Duel" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/chainduel.net.png" alt="Chain Duel" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Chain Duel</span>
                 <span class="resource-desc">Bitcoin Lightning spil hvor man kan være flere spillere og spille om sats.</span>
@@ -1358,42 +1343,42 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://buy.daylightcomputer.com/enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/daylight.svg" alt="Daylight Computer" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/daylight.svg" alt="Daylight Computer" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Daylight Computer</span>
                 <span class="resource-desc">Skærmvenlig tablet designet til fokus og velvære</span>
             </a>
-            <a href="http://www.mitochondriak.com/?a_box=gepydbhk" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.mitochondriak.com/?a_box=gepydbhk" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/mito.webp" alt="Mitochondriak" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/mito.webp" alt="Mitochondriak" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Mitochondriak</span>
                 <span class="resource-desc">Kosttilskud og produkter til mitokondrie-sundhed</span>
             </a>
             <a href="https://drinksote.com/ENOGTYVE" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/sote.jpg" alt="Salt of the Earth" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/sote.jpg" alt="Salt of the Earth" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Salt of the Earth</span>
                 <span class="resource-desc">Naturlige elektrolytdrikke til optimal hydrering</span>
             </a>
             <a href="https://sauna.lyn.page?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/lynsauna.png" alt="SAUNA." class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/lynsauna.png" alt="SAUNA." class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">SAUNA.</span>
                 <span class="resource-desc">seven modules. one sauna.</span>
             </a>
             <a href="https://www.bitcoinrunners.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.bitcoinrunners.org.png" alt="Bitcoin Runners" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.bitcoinrunners.org.png" alt="Bitcoin Runners" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoin Runners</span>
                 <span class="resource-desc">Fællesskab for folk, der kombinerer interessen for Bitcoin med en sund, aktiv livsstil.</span>
             </a>
             <a href="https://goingbeyondbitcoin.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/goingbeyondbitcoin.com.png" alt="Beyond Bitcoin" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/goingbeyondbitcoin.com.png" alt="Beyond Bitcoin" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Beyond Bitcoin</span>
                 <span class="resource-desc">Et anderledes event for Bitcoiners der er interesseret i at udforske spiritualitet, bevidsthed, helbred mv.</span>
@@ -1405,7 +1390,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://cashsats.com/" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/cashsats.com.png" alt="Cash Sats" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/cashsats.com.png" alt="Cash Sats" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Cash Sats</span>
                 <span class="resource-desc">Bitcoin-markedsplads, hvor du køber, sælger og lejer alt muligt for sats — direkte mellem personer</span>
@@ -1417,91 +1402,84 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://shop21.dk/?apply_coupon=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/shop21.png" alt="Shop21" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/shop21.png" alt="Shop21" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Shop21</span>
                 <span class="resource-desc">Danske bøger om Bitcoin, frihed og økonomi</span>
             </a>
             <a href="https://www.bitrefill.com/dk/en?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bitrefill.png" alt="Bitrefill" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bitrefill.png" alt="Bitrefill" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitrefill</span>
                 <span class="resource-desc">Køb gavekort og topup-kort med Bitcoin og Lightning</span>
             </a>
             <a href="https://www.satoshistore.io?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/satoshistore.io.png" alt="Satoshistore" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/satoshistore.io.png" alt="Satoshistore" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Satoshistore.io</span>
                 <span class="resource-desc">Bredt udvalg af Bitcoin-merchandise fra Europa</span>
             </a>
             <a href="https://copiaro.de/en?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/copiaro.de.png" alt="Copiaro" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/copiaro.de.png" alt="Copiaro" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Copiaro.de</span>
                 <span class="resource-desc">Rustfri stålplader til sikker backup af seed-fraser</span>
             </a>
-            <a href="https://www.storeofvalue.eu/discount/enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
-                <div class="resource-logo-wrap">
-                <img src="/images/logos/storeofvalue.png" alt="Store of Value" class="resource-logo" onerror="this.remove()"/>
-                </div>
-                <span class="resource-name">Store of Value</span>
-                <span class="resource-desc">Bitcoin-merchandise — brug koden ENOGTYVE for rabat</span>
-            </a>
             <a href="https://www.gobrrr.me/?coupon=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/gobrrr.svg" alt="GoBrrr" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/gobrrr.svg" alt="GoBrrr" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">GoBrrr.me</span>
                 <span class="resource-desc">Østrigsk Bitcoin-only shop — 5% rabat med koden ENOGTYVE</span>
             </a>
             <a href="https://tinyseed.io/enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/tinyseed.png" alt="Tinyseed" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/tinyseed.png" alt="Tinyseed" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Tinyseed.io</span>
                 <span class="resource-desc">Titaniumsplade til brandsikker backup af seed-fraser</span>
             </a>
             <a href="https://btclock.store?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/btclock.store.png" alt="BTClock" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/btclock.store.png" alt="BTClock" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">BTClock</span>
                 <span class="resource-desc">Bitcoin-ur der viser live pris og blokhøjde</span>
             </a>
             <a href="https://pleb.style?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/plebstyle.webp" alt="Pleb Style" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/plebstyle.webp" alt="Pleb Style" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Pleb.style</span>
                 <span class="resource-desc">Bitcoin-tøj og merchandise</span>
             </a>
-            <a href="https://www.cryptocloaks.com/aff/enogtyve/" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.cryptocloaks.com/aff/enogtyve/" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/cryptocloaks.com.png" alt="Cryptocloaks" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/cryptocloaks.com.png" alt="Cryptocloaks" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Cryptocloaks</span>
                 <span class="resource-desc">3D-printede Bitcoin-accessories og mining-tilbehør</span>
             </a>
-            <a href="https://bitronics.store/?ref=1089" class="resource-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://bitronics.store/?ref=1089" class="resource-card" target="_blank" rel="sponsored noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/bitronics.svg" alt="Bitronics" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/bitronics.svg" alt="Bitronics" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitronics</span>
                 <span class="resource-desc">Bitcoin hardware og gadgets til entusiaster</span>
             </a>
             <a href="https://shop.freemadeira.org/discount/enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/freemadeira.webp" alt="Free Madeira Shop" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/freemadeira.webp" alt="Free Madeira Shop" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Free Madeira Shop</span>
                 <span class="resource-desc">Merchandise fra det Bitcoin-venlige Free Madeira-projekt</span>
             </a>
             <a href="https://diynodes.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/diynodes.com.png" alt="DIYnodes" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/diynodes.com.png" alt="DIYnodes" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">DIYnodes</span>
                 <span class="resource-desc">Forskellige DIY ting for noder, Seedsigners, Specter mv.</span>
@@ -1513,42 +1491,42 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
             <a href="https://www.dergigi.com" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.dergigi.com.png" alt="Der Gigi" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.dergigi.com.png" alt="Der Gigi" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Der Gigi</span>
                 <span class="resource-desc">Essays og bøger om Bitcoin af den kendte forfatter Gigi</span>
             </a>
             <a href="https://endthefud.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/_generic.svg" alt="End the FUD" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/_generic.svg" alt="End the FUD" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">End the FUD</span>
                 <span class="resource-desc">Veldokumenterede svar på den mest udbredte Bitcoin-kritik</span>
             </a>
             <a href="https://bitcoindeaths.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/bitcoindeaths.com.png" alt="Bitcoin Deaths" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/bitcoindeaths.com.png" alt="Bitcoin Deaths" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Bitcoindeaths.com</span>
                 <span class="resource-desc">Arkiv over alle de gange Bitcoin er blevet erklæret død</span>
             </a>
             <a href="https://mises.org?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/mises.org.ico" alt="Mises Institute" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/mises.org.ico" alt="Mises Institute" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Mises.org</span>
                 <span class="resource-desc">Ludwig von Mises Institute for østrigsk økonomi</span>
             </a>
             <a href="https://planb.network?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/planb.network.png" alt="PlanB Network" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/planb.network.png" alt="PlanB Network" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">PlanB Network</span>
                 <span class="resource-desc">Gratis Bitcoin-uddannelsesnetværk med kurser og ressourcer</span>
             </a>
             <a href="https://www.freedom.tech" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/favicons/www.freedom.tech.png" alt="Freedom.Tech" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/favicons/www.freedom.tech.png" alt="Freedom.Tech" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Freedom.Tech</span>
                 <span class="resource-desc">God oversigt over forskellige freedom-teknologier — samt podcast</span>
@@ -1560,21 +1538,21 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <div class="resources-grid">
                         <a href="https://www.nostr.dk?ref=enogtyve" class="resource-card nostr-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/nostrdk.png" alt="Nostr.dk" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/nostrdk.png" alt="Nostr.dk" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Nostr.dk</span>
                 <span class="resource-desc">Dansk portal og introduktion til Nostr-protokollen</span>
             </a>
                         <a href="https://primal.net/home?ref=enogtyve" class="resource-card nostr-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/primal.png" alt="Primal" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/primal.png" alt="Primal" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Primal.net</span>
                 <span class="resource-desc">Brugervenlig Nostr-klient til web og mobil</span>
             </a>
                         <a href="https://damus.io?ref=enogtyve" class="resource-card nostr-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
-                <img src="/images/logos/damus.png" alt="Damus" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/logos/damus.png" alt="Damus" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Damus</span>
                 <span class="resource-desc">iOS-app til Nostr med indbygget Lightning-integration</span>
@@ -1584,9 +1562,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     <section class="category-section">
         <h2>Rabat</h2>
         <div class="resources-grid">
-                        <a href="/da/rabat" class="resource-card">
+                        <a href="/da/rabat/" class="resource-card">
                 <div class="resource-logo-wrap">
-                <img src="/images/icons/promo.png" alt="Rabatter" class="resource-logo" onerror="this.remove()"/>
+                <img src="/images/icons/promo.png" alt="Rabatter" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Rabatter</span>
                 <span class="resource-desc">Eksklusive rabatkoder til Bitcoin-produkter og -tjenester</span>
@@ -1604,6 +1582,12 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         color: var(--text-light);
     }
 
+    .referral-note {
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
     .category-section {
         margin-bottom: 2rem;
     }
@@ -1617,7 +1601,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     }
 
     .nostr-section h2 {
-        color: #7b42d1;
+        color: #a77bff;
         border-bottom-color: rgba(55, 26, 118, 0.3);
     }
 
@@ -1670,49 +1654,54 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
     .resource-logo {
         max-height: 44px;
-        max-width: 96px;
+        /* min() keeps wide logos inside the box on narrow phone cards */
+        max-width: min(96px, 100%);
         width: auto;
         height: auto;
         object-fit: contain;
         filter: drop-shadow(0 0 1px rgba(0,0,0,0.15));
     }
 
-    .resource-logo[src*="duckduckgo"] {
-        max-height: 24px;
-        max-width: 24px;
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-        filter: none;
-    }
-
     .resource-name {
-        color: var(--text-light);
+        color: var(--text);
         font-size: 0.85rem;
         font-weight: 500;
-        opacity: 0.85;
         text-align: center;
         line-height: 1.3;
+        overflow-wrap: anywhere;
     }
 
     .resource-card > .resource-name:first-child {
         font-size: 0.9rem;
         font-weight: 600;
-        opacity: 1;
     }
 
     .resource-desc {
-        color: var(--text-light);
-        font-size: 0.75rem;
-        opacity: 0.6;
+        color: var(--text-muted);
+        font-size: 0.8rem;
         text-align: center;
         line-height: 1.35;
         margin-top: auto;
+        overflow-wrap: anywhere;
     }
 
     @media (max-width: 567px) {
         .resources-grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .resource-card {
+            padding: 1.25rem 0.75rem;
+        }
+
+        /* Long compound words and domain names break at a hyphen where possible */
+        .resource-name,
+        .resource-desc {
+            -webkit-hyphens: auto;
+            hyphens: auto;
+            /* only words of 10+ letters, so short words like "Money" stay whole */
+            hyphenate-limit-chars: 10 4 4;
         }
     }
 
@@ -1808,8 +1797,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     .modal-intro {
         margin: 0;
         font-size: 0.85rem;
-        color: var(--text-light);
-        opacity: 0.7;
+        color: var(--text-muted);
     }
 
     .form-group {
@@ -1820,8 +1808,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
     .form-group label {
         font-size: 0.8rem;
-        color: var(--text-light);
-        opacity: 0.8;
+        color: var(--text-muted);
     }
 
     .required { color: var(--primary); }
@@ -1869,6 +1856,18 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     .btn-send:hover { opacity: 0.85; }
     .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
 
+    .modal-note {
+        margin: 0.6rem 0 0;
+        font-size: 0.75rem;
+        line-height: 1.4;
+        text-align: center;
+        color: var(--text-muted);
+    }
+
+    .modal-note a {
+        color: var(--primary);
+    }
+
     .modal-status {
         margin: 0;
         font-size: 0.85rem;
@@ -1878,7 +1877,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     }
 
     .modal-status.success { color: #4caf7d; }
-    .modal-status.error   { color: #e05252; }
+    .modal-status.error   { color: #ff6b6b; }
 
     .modal-post-actions {
         display: flex;
@@ -2045,7 +2044,6 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
 <script is:inline>
     (function () {
-        var GITHUB_REPO = "Mannohat/enogtyve-web";
         var GITHUB_LABEL = "ny-ressource";
 
         var openBtn  = document.getElementById("suggest-open");
@@ -2090,15 +2088,48 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
             if (e.key === "Escape") closeModal();
         });
 
+        // The same checks as oneLine() and parseUrl() in
+        // netlify/functions/create-issue.js, so problems show up here: one line
+        // without backticks, and a link that is http(s) with a plain hostname
+        // (https:// is added when missing), no user:password, no "__" and no spaces
+        function clean(s) {
+            return s.replace(/`/g, "").replace(/\s+/g, " ").trim();
+        }
+
+        function checkUrl(s) {
+            if (/\s/.test(s)) return false;
+            var raw = /^[a-z][a-z0-9+.-]*:/i.test(s) ? s : "https://" + s;
+            try {
+                var u = new URL(raw);
+                return (u.protocol === "http:" || u.protocol === "https:") &&
+                    /^[a-z0-9.-]+$/.test(u.hostname) &&
+                    !u.username && !u.password &&
+                    u.href.indexOf("__") === -1;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function showError(text) {
+            status.textContent = text;
+            status.className = "modal-status error";
+            sendBtn.disabled = false;
+        }
+
         sendBtn.addEventListener("click", async function () {
-            var navn        = document.getElementById("f-navn").value.trim();
-            var url         = document.getElementById("f-url").value.trim();
+            var navn        = clean(document.getElementById("f-navn").value);
+            var url         = clean(document.getElementById("f-url").value);
             var kategori    = document.getElementById("f-kategori").value;
-            var beskrivelse = document.getElementById("f-beskrivelse").value.trim();
+            var beskrivelse = clean(document.getElementById("f-beskrivelse").value);
 
             if (!navn || !url || !kategori || !beskrivelse) {
-                status.textContent = "Udfyld venligst alle felter.";
-                status.className = "modal-status error";
+                showError("Udfyld venligst alle felter.");
+                return;
+            }
+
+            if (!checkUrl(url)) {
+                showError("Tjek at linket er korrekt.");
+                document.getElementById("f-url").focus();
                 return;
             }
 
@@ -2131,12 +2162,20 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
                     postActions.style.display = "flex";
                     sendBtn.style.display = "none";
                 } else {
-                    throw new Error("HTTP " + res.status);
+                    // The function answers with a short reason (see create-issue.js)
+                    var reason = await res.text();
+                    if (res.status === 429) {
+                        showError(reason && reason.length < 200 ? reason : "Der er sendt mange forslag. Prøv igen senere.");
+                    } else if (res.status === 400 && (reason === "Invalid URL" || reason === "url too long")) {
+                        showError("Tjek at linket er korrekt.");
+                    } else if (res.status === 400) {
+                        showError("Tjek felterne og prøv igen.");
+                    } else {
+                        showError("Noget gik galt. Prøv igen senere.");
+                    }
                 }
             } catch (err) {
-                status.textContent = "Noget gik galt. Prøv igen senere.";
-                status.className = "modal-status error";
-                sendBtn.disabled = false;
+                showError("Noget gik galt. Prøv igen senere.");
             }
         });
     })();

@@ -12,6 +12,10 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     <p><strong>Recovery words, or a "seed phrase",</strong> are a series of words that generate a private key and are typically used as a backup. <a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki" target="_blank" rel="noopener noreferrer">BIP39</a> is a standard for generating these recovery words and is used to generate and back up cryptographic keys. The standard defines a method for converting a random sequence of bytes into a list of easily memorable words, also called a mnemonic seed phrase. A typical BIP39 mnemonic phrase consists of 12, 15, 18, 21, or 24 words, with 12 or 24 words being the most common.</p>
   </section>
 
+  <div class="warning-box" role="note">
+    <p><strong>Beware of scams:</strong> Nobody from ENOGTYVE, your hardware wallet maker or anyone else will ever ask for your recovery words. Never type them into a phone, computer or website. Admins in our Telegram group never message you privately first. If you get a private message offering help, it is a scam.</p>
+  </div>
+
   <section class="content-section">
     <h2>How it works</h2>
     <ol class="process-list">
@@ -54,7 +58,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
   <section class="content-section">
     <h2>Generating recovery words</h2>
-    <p>All of the information shown in the examples is critical to the security of your bitcoin, and it's very important that no one else gains access to any of it. For that reason, this information should never come into contact with devices that have internet access. By generating your recovery words with a <a href="/en/get-started/hardware-wallets">bitcoin wallet / hardware wallet</a> built specifically for that purpose, you achieve good security.</p>
+    <p>All of the information shown in the examples is critical to the security of your bitcoin, and it's very important that no one else gains access to any of it. For that reason, this information should never come into contact with devices that have internet access. By generating your recovery words with a <a href="/en/get-started/hardware-wallets/">bitcoin wallet / hardware wallet</a> built specifically for that purpose, you achieve good security.</p>
   </section>
 
   <section class="content-section">
@@ -77,6 +81,10 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
       </a>
     </div>
   </section>
+
+  <div class="warning-box" role="note">
+    <p><strong>Your own responsibility:</strong> Our guides are general information, not personal advice. You are responsible for your own bitcoin and backups – always try with a small amount first.</p>
+  </div>
 
   <a href="#" class="back-to-top">
     ↑ Back to top
@@ -235,4 +243,22 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     opacity: 0.7;
   }
 
+  .warning-box {
+    background: rgba(247, 147, 26, 0.1);
+    border-left: 4px solid var(--primary);
+    padding: var(--space-md);
+    margin-bottom: 3rem;
+    border-radius: 4px;
+    line-height: 1.7;
+  }
+
+  .warning-box p {
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .warning-box {
+      padding: 1rem;
+    }
+  }
 </style>

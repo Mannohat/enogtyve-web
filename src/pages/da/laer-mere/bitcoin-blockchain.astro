@@ -9,9 +9,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   lang="da"
 >
   <section class="nav-buttons">
-    <a href="/da/kom-igang/privatliv-best-practice" class="nav-btn">Privatliv og best practice</a>
-    <a href="/da/kom-igang/opbevaring-af-bitcoin" class="nav-btn">Opbevaring af bitcoin</a>
-    <a href="/da/kom-igang/bitcoin-software" class="nav-btn">Bitcoin software</a>
+    <a href="/da/kom-igang/privatliv-best-practice/" class="nav-btn">Privatliv og best practice</a>
+    <a href="/da/kom-igang/opbevaring-af-bitcoin/" class="nav-btn">Opbevaring af bitcoin</a>
+    <a href="/da/kom-igang/bitcoin-software/" class="nav-btn">Bitcoin software</a>
   </section>
 
   <section class="content-section">
@@ -63,7 +63,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
           </a>
         </p>
         <p>
-          <a href="/da/mining/mempool-guide">
+          <a href="/da/mining/mempool-guide/">
             Læs vores vejledning til mempool.space →
           </a>
         </p>
@@ -191,7 +191,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -208,6 +208,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
   .section-logo {
     height: 26px;
+    width: auto;
     object-fit: contain;
     vertical-align: middle;
     margin-right: 0.5rem;
@@ -297,9 +298,11 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   }
 
   .tool-name {
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
     font-size: 0.95rem;
     font-weight: 500;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 567px) {
@@ -313,7 +316,12 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
     }
 
     .tools-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-card {
+      padding: 1rem;
     }
   }
 </style>

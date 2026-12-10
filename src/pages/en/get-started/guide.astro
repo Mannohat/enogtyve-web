@@ -15,6 +15,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
       <ul>
         <li>1 bitcoin = 100,000,000 sats. If you acquire, say, 1 million sats (1/100 of a bitcoin), you'll often see it shown as 0.01 BTC.</li>
         <li>Since there are many ways to acquire and secure your bitcoin, this is just a simple suggestion that most people will be able to follow.</li>
+        <li>Some links are referral links: ENOGTYVE may earn a small commission at no extra cost to you. It does not affect what we recommend.</li>
       </ul>
       <p><strong>Read through all the steps first, so you have an overall idea of what to do — then start with step 1.</strong></p>
       <p>If you have questions or need help, see step 5 at the bottom of the page.</p>
@@ -24,6 +25,9 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
   <section class="step-section">
     <h2>Step 1 — Create an account with Bull Bitcoin</h2>
     <p><strong>Bull Bitcoin is a Bitcoin-only platform where you can safely and easily acquire bitcoin.</strong></p>
+    <div class="warning-box" role="note">
+      <p class="warning-text"><strong>Risk and tax:</strong> The price of bitcoin can swing a lot. Only buy with money you can afford to lose. As a rule, gains when you sell are taxable in Denmark – see <a href="https://skat.dk" target="_blank" rel="noopener noreferrer">skat.dk</a>.</p>
+    </div>
     <p>As always, remember to use the discount code <code>enogtyve</code> to get a discount on fees.</p>
     <div class="service-card">
       <Image src="/images/logos/bullbitcoin.webp" alt="Bull Bitcoin" width={500} height={117} class="service-logo" />
@@ -32,23 +36,23 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
         <code>enogtyve</code>
         <span class="promo-benefit">25% off fees</span>
       </div>
-      <a href="https://app.bullbitcoin.com/registration/enogtyve" class="service-link" target="_blank" rel="noopener noreferrer">
+      <a href="https://app.bullbitcoin.com/registration/enogtyve" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
         Go to Bull Bitcoin →
       </a>
     </div>
-    <p><a href="/en/get-started/buy-bitcoin">Read about other services for acquiring bitcoin</a></p>
+    <p><a href="/en/get-started/buy-bitcoin/">Read about other services for acquiring bitcoin</a></p>
   </section>
 
   <section class="step-section">
     <h2>Step 2 — Get a hardware wallet</h2>
-    <p><strong>The BitBox02 is good and very easy to use.</strong> It ships from Switzerland, so you won't risk having to pay import duties. Make sure to choose the Bitcoin-only version.</p>
+    <p><strong>The BitBox02 Nova is good and very easy to use.</strong> It ships from BitBox's warehouse in Germany (inside the EU), so there is no customs duty on delivery. Make sure to choose the Bitcoin-only version.</p>
     <div class="service-card">
-      <img src="https://shiftcrypto.ch/assets/friends/bitbox02-700x394.png" alt="BitBox02 Hardware Wallet" class="service-logo-wide" />
-      <a href="https://shiftcrypto.ch/bitbox02/?ref=Seum0AJVdk" class="service-link" target="_blank" rel="noopener noreferrer">
-        Order a BitBox02 →
+      <img src="/images/content/bitbox02-nova.png" alt="BitBox02 Nova hardware wallet" width="537" height="292" style="width: auto;" class="service-logo-wide" loading="lazy" decoding="async" />
+      <a href="https://shop.bitbox.swiss/?ref=Seum0AJVdk" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
+        Order a BitBox02 Nova →
       </a>
     </div>
-    <p><a href="/en/get-started/hardware-wallets">Read about other hardware wallets</a></p>
+    <p><a href="/en/get-started/hardware-wallets/">Read about other hardware wallets</a></p>
   </section>
 
   <section class="step-section">
@@ -61,6 +65,9 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
         <li><strong>MicroSD card backup and/or 24-word backup</strong> – Store these safely and <strong>never on devices with internet access.</strong> Follow the instructions that come with your hardware wallet.</li>
         <li><strong>Passphrase (if used)</strong> – Store it separately from your 24 words. <strong>IMPORTANT❗ A password and a passphrase are two different things.</strong> A password is the code that unlocks your hardware wallet. A passphrase is an extra word used together with your backup — extra security, but also a risk if you lose it.</li>
       </ul>
+    </div>
+    <div class="warning-box" role="note">
+      <p class="warning-text"><strong>Beware of scams:</strong> Nobody from ENOGTYVE, BitBox or anyone else will ever ask for your 24 words. Never type them into a phone, computer or website. Admins in our Telegram group never message you privately first. If you get a private message offering help, it is a scam.</p>
     </div>
   </section>
 
@@ -78,7 +85,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
   <section class="step-section">
     <h2>Step 5 — Take the next step</h2>
-    <p>There's much more information to be found on <a href="/en">Enogtyve.org</a>. Ready to acquire bitcoin? Then go back to step 1.</p>
+    <p>There's much more information to be found on <a href="/en/">Enogtyve.org</a>. Ready to acquire bitcoin? Then go back to step 1.</p>
     <p>Want to take part in the many great conversations about Bitcoin, or need help? Drop into our chat on Telegram, where we help each other and talk about all sorts of things related to Bitcoin. You'll find a link to the group below.</p>
     <p>Have fun! 🧡</p>
     <div class="service-card">
@@ -88,10 +95,15 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
       </a>
     </div>
     <div class="info-box" style="margin-top: var(--space-md)">
-      <p><strong>Need 1-on-1 help?</strong> Send an email with a short description of what you need help with, and we'll arrange a time and the details.</p>
+      <p><strong>Need 1-on-1 help?</strong> Send an email with a short description of what you need help with, and we'll agree on a time and price. If you just have a question, you can get free help in our <a href="https://t.me/enogtyvedk" target="_blank" rel="noopener noreferrer">Telegram group</a>.</p>
+      <p class="safety-note">We only contact you from kontakt@enogtyve.org, and we never ask for your 24 words.</p>
       <a href="mailto:kontakt@enogtyve.org" class="service-link">Send email →</a>
     </div>
   </section>
+
+  <div class="warning-box" role="note">
+    <p class="warning-text"><strong>Your own responsibility:</strong> Our guides are general information, not personal advice. You are responsible for your own bitcoin and backups – always try with a small amount first.</p>
+  </div>
 
   <a href="#" class="back-to-top">↑ Back to top</a>
 
@@ -138,6 +150,10 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     margin-bottom: var(--space-sm);
   }
 
+  .warning-box .warning-text {
+    margin-bottom: 0;
+  }
+
   .info-box {
     background: var(--background-card);
     border: 1px solid var(--border);
@@ -154,6 +170,12 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
   .info-box li {
     margin-bottom: var(--space-sm);
+  }
+
+  .info-box .safety-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
   }
 
   .service-card {
@@ -230,5 +252,17 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
   .service-link:hover {
     opacity: 0.7;
+  }
+
+  @media (max-width: 600px) {
+    .info-box,
+    .warning-box {
+      padding: 1rem;
+    }
+
+    .info-box ul,
+    .warning-box ul {
+      padding-left: 1.25rem;
+    }
   }
 </style>

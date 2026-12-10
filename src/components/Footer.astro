@@ -8,7 +8,7 @@ interface Props {
 
 const { lang = "da" } = Astro.props;
 const isEn = lang === "en";
-const privacyHref = isEn ? `/${lang}/privacypolicy` : `/${lang}/privatlivspolitik`;
+const privacyHref = isEn ? `/${lang}/privacypolicy/` : `/${lang}/privatlivspolitik/`;
 ---
 
 <footer>
@@ -17,7 +17,7 @@ const privacyHref = isEn ? `/${lang}/privacypolicy` : `/${lang}/privatlivspoliti
 			<div class="footer-section">
 				<div class="footer-section-logo">
 					<a
-						href={`/${lang}`}
+						href={`/${lang}/`}
 						aria-label={isEn ? "Go to home page" : "Gå til forsiden"}
 					>
 						<Image
@@ -128,6 +128,11 @@ const privacyHref = isEn ? `/${lang}/privacypolicy` : `/${lang}/privatlivspoliti
 				<h4>{isEn ? "Get started" : "Kom igang"}</h4>
 				<ul>
 					<li>
+						<a href={localizedHref(`/da/kom-igang/guide`, lang)}
+							>{isEn ? "Step-by-step guide" : "Trin-for-trin guide"}</a
+						>
+					</li>
+					<li>
 						<a href={localizedHref(`/da/kom-igang/kob-bitcoin`, lang)}
 							>{isEn ? "Acquiring bitcoin" : "Anskaffelse af bitcoin"}</a
 						>
@@ -208,8 +213,8 @@ const privacyHref = isEn ? `/${lang}/privacypolicy` : `/${lang}/privatlivspoliti
 					</>
 				) : (
 					<>
-						&copy; ENOGTYVE 🧡 | 2026. Alle rettigheder forbeholdes | No
-						financial advice | Do your own research | Beware of scammers ❗️
+						&copy; ENOGTYVE 🧡 | 2026. Alle rettigheder forbeholdes | Ingen
+						finansiel rådgivning | Lav din egen research | Pas på svindlere ❗️
 						| <a href={privacyHref}>Privatlivspolitik</a>
 					</>
 				)}

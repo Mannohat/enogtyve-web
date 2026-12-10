@@ -1,38 +1,38 @@
 ---
 import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
 
-const links = [
+const links: { name: string; url: string; desc: string; icon: string; external: boolean; upcoming?: boolean }[] = [
   {
     name: "Bitcoin Bogmærker",
-    url: "/da/faellesskab/bookmarks",
+    url: "/da/faellesskab/bookmarks/",
     desc: "En kurateret samling af de bedste Bitcoin-ressourcer, værktøjer og links.",
     icon: "📚",
     external: false,
   },
   {
     name: "Bitcoin-konferencer",
-    url: "/da/udforsk/konferencer",
+    url: "/da/udforsk/konferencer/",
     desc: "Konferencer, hvor folk med interesse fra hele verden mødes og deler deres tanker og ideer.",
     icon: "🎤",
     external: false,
   },
   {
     name: "Bitcoin-fællesskaber og meetups",
-    url: "/da/udforsk/in-the-world",
+    url: "/da/udforsk/in-the-world/",
     desc: "Fællesskaber og meetups rundt omkring i verden – du bliver muligvis overrasket over, hvor mange der findes.",
     icon: "🤝",
     external: false,
   },
   {
     name: "Bitcoin cirkulære økonomier",
-    url: "/da/udforsk/cirkulaere-okonomier",
+    url: "/da/udforsk/cirkulaere-okonomier/",
     desc: "Steder, hvor Bitcoin allerede bruges som den foretrukne opsparings- og betalingsmåde.",
     icon: "🔄",
     external: false,
   },
   {
     name: "Bitcoin services og produkter",
-    url: "/da/laer-mere/bitcoin-services-og-produkter",
+    url: "/da/laer-mere/bitcoin-services-og-produkter/",
     desc: "En lang række etablerede Bitcoin-virksomheder og services rundt omkring i verden.",
     icon: "🛠️",
     external: false,
@@ -95,7 +95,7 @@ const links = [
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section p {
@@ -152,13 +152,13 @@ const links = [
   .link-name {
     font-weight: 700;
     font-size: 1rem;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .link-desc {
     font-size: 0.85rem;
     line-height: 1.6;
-    color: rgba(204, 204, 204, 0.6);
+    color: var(--text-muted);
   }
 
   .link-arrow {

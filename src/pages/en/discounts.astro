@@ -14,6 +14,10 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
       on selected conferences, products, and services. Below you'll find a complete
       overview of all our partners, some of whom offer a discount.
     </p>
+    <p class="referral-note">
+      Some links are referral links: ENOGTYVE may earn a small commission at no
+      extra cost to you. It does not affect what we recommend.
+    </p>
   </section>
   <section class="category-section">
     <h2>Hardware Wallets / Signers</h2>
@@ -22,7 +26,7 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
         href="https://shiftcrypto.ch/bitbox02/?ref=Seum0AJVdk"
         class="partner-card"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
       >
         <img
           src="/images/logos/bitbox_w.png"
@@ -44,7 +48,7 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
         href="https://affil.trezor.io/aff_c?offer_id=352&aff_id=36562"
         class="partner-card"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
       >
         <img
           src="/images/logos/trezor.webp"
@@ -68,6 +72,7 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
       </a>
     </div>
   </section>
+  <!-- Partners below the first screen: logos load as they scroll into view -->
   <section class="category-section">
     <h2>Services & Platforms</h2>
     <div class="partners-grid">
@@ -75,12 +80,14 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
         href="https://app.bullbitcoin.com/registration/enogtyve"
         class="partner-card"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
       >
         <img
           src="/images/logos/bullbitcoin.webp"
           alt="Bull Bitcoin"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Bull Bitcoin</span>
       </a>
@@ -94,6 +101,8 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
           src="/images/logos/relai_logo.png"
           alt="Relai"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Relai</span>
       </a>
@@ -101,12 +110,14 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
         href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S"
         class="partner-card"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
       >
         <img
           src="/images/logos/bringin.svg"
           alt="Bringin"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Bringin</span>
       </a>
@@ -114,34 +125,23 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
         href="https://app.paywithflash.com/signup?ref=837fa65af323b9b01dcbfccdb7d9f4e64d7a598daac25bbdf0fdc06e9d89bdd0"
         class="partner-card"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
       >
         <Image src="/images/logos/flash.png" alt="Flash" width={1650} height={440} class="partner-logo" />
         <span class="partner-name">Flash</span>
       </a>
       <a
-        href="https://swiss-bitcoin-pay.ch/?refCode=ENOGTYVE"
-        class="partner-card"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="/images/logos/swissbitcoinpay_w.png"
-          alt="Swiss Bitcoin Pay"
-          class="partner-logo"
-        />
-        <span class="partner-name">Swiss Bitcoin Pay</span>
-      </a>
-      <a
         href="https://app.wave.space/auth/sign-up/?affiliate=enogtyve"
         class="partner-card"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
       >
         <img
           src="/images/logos/wavespace.jpeg"
           alt="Wave Space"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Wave Space</span>
       </a>
@@ -160,6 +160,8 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
           src="/images/logos/21energy.png"
           alt="21energy"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">21energy</span>
       </a>
@@ -167,12 +169,14 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
         href="https://heatbit.com/?ref=ENOGTYVE"
         class="partner-card"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
       >
         <img
           src="/images/logos/heatbit_w.svg"
           alt="Heatbit"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Heatbit</span>
       </a>
@@ -189,12 +193,14 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
         href="https://bitronics.store/?ref=1089"
         class="partner-card"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
       >
         <img
           src="/images/logos/bitronics.svg"
           alt="Bitronics"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Bitronics</span>
       </a>
@@ -208,6 +214,8 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
           src="/images/logos/plebstyle.webp"
           alt="Pleb Style"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Pleb Style</span>
       </a>
@@ -221,6 +229,8 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
           src="/images/logos/coinkite.png"
           alt="Coinkite"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Coinkite</span>
       </a>
@@ -239,6 +249,8 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
           src="/images/logos/btcprague.png"
           alt="BTCPrague"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">BTC Prague</span>
       </a>
@@ -266,6 +278,8 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
           src="/images/logos/tinyseed.png"
           alt="Tinyseed"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Tinyseed</span>
       </a>
@@ -284,19 +298,6 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
         <span class="partner-name">Shop21</span>
       </a>
       <a
-        href="https://www.storeofvalue.eu/discount/enogtyve"
-        class="partner-card"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="/images/logos/storeofvalue.png"
-          alt="Store of Value"
-          class="partner-logo"
-        />
-        <span class="partner-name">Store of Value</span>
-      </a>
-      <a
         href="https://shop.freemadeira.org/discount/enogtyve"
         class="partner-card"
         target="_blank"
@@ -306,6 +307,8 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
           src="/images/logos/freemadeira.webp"
           alt="Free Madeira"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Free Madeira shop</span>
       </a>
@@ -324,19 +327,23 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
           src="/images/logos/daylight.svg"
           alt="Daylight"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Daylight</span>
       </a>
       <a
-        href="http://www.mitochondriak.com/?a_box=gepydbhk"
+        href="https://www.mitochondriak.com/?a_box=gepydbhk"
         class="partner-card"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
       >
         <img
           src="/images/logos/mito.webp"
           alt="Mitochondriak"
           class="partner-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span class="partner-name">Mitochondriak</span>
       </a>
@@ -367,6 +374,12 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
 
   .intro strong {
     color: rgba(247, 147, 26, 0.9);
+  }
+
+  .referral-note {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
   }
 
   .category-section {
@@ -413,10 +426,11 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
   }
 
   .partner-name {
-    color: var(--text-light);
+    color: var(--text-muted);
     font-size: 0.9rem;
     font-weight: 500;
-    opacity: 0.8;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 
   .cta-section {
@@ -427,7 +441,7 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
     border: 1px solid rgba(247, 147, 26, 0.15);
     border-radius: 10px;
     text-align: center;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
     line-height: 1.7;
   }
 
@@ -442,7 +456,12 @@ import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
 
   @media (max-width: 567px) {
     .partners-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .partner-card {
+      padding: 1.5rem 0.75rem;
     }
   }
 </style>

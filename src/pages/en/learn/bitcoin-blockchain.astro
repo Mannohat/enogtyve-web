@@ -10,9 +10,9 @@ import { localizedHref } from "../../../i18n/routes";
   lang="en"
 >
   <section class="nav-buttons">
-    <a href="/en/get-started/privacy-best-practices" class="nav-btn">Privacy &amp; best practices</a>
-    <a href="/en/get-started/bitcoin-storage" class="nav-btn">Bitcoin storage</a>
-    <a href="/en/get-started/bitcoin-software" class="nav-btn">Bitcoin software</a>
+    <a href="/en/get-started/privacy-best-practices/" class="nav-btn">Privacy &amp; best practices</a>
+    <a href="/en/get-started/bitcoin-storage/" class="nav-btn">Bitcoin storage</a>
+    <a href="/en/get-started/bitcoin-software/" class="nav-btn">Bitcoin software</a>
   </section>
 
   <section class="content-section">
@@ -192,7 +192,7 @@ import { localizedHref } from "../../../i18n/routes";
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -209,6 +209,7 @@ import { localizedHref } from "../../../i18n/routes";
 
   .section-logo {
     height: 26px;
+    width: auto;
     object-fit: contain;
     vertical-align: middle;
     margin-right: 0.5rem;
@@ -298,9 +299,11 @@ import { localizedHref } from "../../../i18n/routes";
   }
 
   .tool-name {
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
     font-size: 0.95rem;
     font-weight: 500;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 567px) {
@@ -314,7 +317,12 @@ import { localizedHref } from "../../../i18n/routes";
     }
 
     .tools-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-card {
+      padding: 1rem;
     }
   }
 </style>

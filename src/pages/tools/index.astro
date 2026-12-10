@@ -4,7 +4,7 @@ import HiddenPageLayout from "../../layouts/HiddenPageLayout.astro";
 const tools = [
   {
     name: "WiFi QR tile board",
-    url: "/tools/wifi-qr-board",
+    url: "/tools/wifi-qr-board/",
     desc: "3D-print a board and a set of tiles, then lay your WiFi QR code like a puzzle. New password, same tiles. Includes the placement chart tool and print files.",
     tag: "3D print",
   },
@@ -28,7 +28,7 @@ const tools = [
 </HiddenPageLayout>
 
 <style>
-  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
   .tool-card { display: flex; flex-direction: column; gap: .4rem; background: var(--background-card); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; color: var(--text); transition: border-color .2s ease, transform .2s ease; }
   .tool-card:hover { border-color: var(--primary); transform: translateY(-2px); color: var(--text); }
   .tool-tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-light); }

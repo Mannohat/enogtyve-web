@@ -7,8 +7,6 @@ tags: ["bitcoin", "basics", "satoshi", "technology"]
 language: "en"
 ---
 
-# What is Bitcoin and Why Was It Created?
-
 ## Fiat currency
 The post-1971 fiat currency system requires trust at every level, because it's debt-based and lacks an important element: scarcity. This includes trust in the ability to repay debt in the future, trust that commercial and central banks won't devalue the currency, and trust that they'll let people have access and freedom to use their funds and make transactions.
 
@@ -95,7 +93,7 @@ When a user wants to send a transaction on the Bitcoin network, they must sign t
 
 Mining is the process of adding transactions to the Bitcoin blockchain. When a transaction is broadcast to the network, it's picked up by miners who verify that the transaction is valid (i.e. the user has the necessary funds, and the private key used to sign the transaction corresponds to the public key associated with the funds).
 
-Once a transaction is verified, it's added to a block of transactions along with a mathematical puzzle. Miners compete to solve the puzzle, and the first to solve it gets to add the block to the blockchain and claim a reward in bitcoin. The reward is currently 6.25 bitcoin, plus any transaction fees that were included in the block.
+Once a transaction is verified, it's added to a block of transactions along with a mathematical puzzle. Miners compete to solve the puzzle, and the first to solve it gets to add the block to the blockchain and claim a reward in bitcoin. The reward is currently 3.125 bitcoin (since the April 2024 halving), plus the transaction fees in the block. It halves again around 2028.
 
 In addition to adding transactions to the blockchain, mining activities contribute to the security of the Bitcoin network. This is because solving the puzzle requires significant computing power, and adding a block to the blockchain requires other miners to verify the solution. All of this makes it very difficult for a single person or group to manipulate Bitcoin's blockchain.
 
@@ -113,6 +111,6 @@ Miners have to compete to solve the puzzle through brute-force computation, whic
 ## The difficulty adjustment
 A crucial element of the Bitcoin protocol is the difficulty adjustment. This algorithm ensures that new blocks are found roughly every 10 minutes on average.
 
-When more miners join the network, the average time required to find a new block decreases. Conversely, when miners leave the network, it takes longer to add a new block. The difficulty adjustment algorithm adjusts the difficulty of the mathematical puzzle to match changes in the total computing power of all miners. This prevents the creation of more (or fewer) bitcoin units than the fixed 21 million.
+When more miners join the network, the average time required to find a new block decreases. Conversely, when miners leave the network, it takes longer to add a new block. The difficulty adjustment algorithm adjusts the difficulty of the mathematical puzzle to match changes in the total computing power of all miners. This keeps new blocks, and therefore new bitcoin, arriving at a steady pace. The 21 million cap itself comes from the halving schedule: the reward is cut in half roughly every four years (every 210,000 blocks) until no new bitcoin are issued.
 
 This stands in stark contrast to physical mining for precious metals like gold, where adding more gold miners leads to a higher supply of gold and therefore a price decline. In Bitcoin, however, adding new miners only contributes more security to the network.

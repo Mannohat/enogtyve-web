@@ -63,6 +63,7 @@ export const daToEn: Record<string, string> = {
   // Community (faellesskab → community)
   "/faellesskab/bookmarks": "/community/bookmarks",
   "/faellesskab/initiativer-danmark": "/community/initiatives-denmark",
+  "/faellesskab/familie": "/community/family",
   "/faellesskab/mediekit": "/community/media-kit",
   "/faellesskab/playliste": "/community/playlist",
   "/faellesskab/support": "/community/support",
@@ -127,6 +128,7 @@ export const EN_LIVE = new Set<string>([
   // Community
   "/community/bookmarks",
   "/community/initiatives-denmark",
+  "/community/family",
   "/community/media-kit",
   "/community/playlist",
   "/community/support",
@@ -145,16 +147,32 @@ export const EN_LIVE = new Set<string>([
 ]);
 
 /**
+ * Add the trailing slash to an internal page path ("/da/rabat" → "/da/rabat/",
+ * "/da/x#y" → "/da/x/#y"). Pages are served at the slash URL, so a link without
+ * it costs a 301. Leaves external URLs, "#…" anchors and file links (.pdf, .ics…) alone.
+ */
+export function withSlash(p: string): string {
+  if (!p.startsWith("/") || p.startsWith("//")) return p;
+  const i = p.search(/[?#]/);
+  const path = i < 0 ? p : p.slice(0, i);
+  const rest = i < 0 ? "" : p.slice(i);
+  return /\/$|\.[a-z0-9]+$/i.test(path) ? p : `${path}/${rest}`;
+}
+
+/**
  * Resolve a Danish-prefixed path (e.g. "/da/kom-igang/kob-bitcoin") to the
- * correct path for `lang`. Falls back to the Danish path when no English page
- * exists yet, so navigation never 404s mid-migration.
+ * correct path for `lang`, with a trailing slash. Falls back to the Danish path
+ * when no English page exists yet, so navigation never 404s mid-migration.
  */
 export function localizedHref(daHref: string, lang: "da" | "en"): string {
-  if (lang === "da") return daHref;
-  const tail = daHref.replace(/^\/da/, "") || "/";
+  if (lang === "da") return withSlash(daHref);
+  // Look up the path without "#…"/"?…" and without a trailing slash
+  const i = daHref.search(/[?#]/);
+  const rest = i < 0 ? "" : daHref.slice(i);
+  const tail = (i < 0 ? daHref : daHref.slice(0, i)).replace(/^\/da/, "").replace(/\/$/, "") || "/";
   const enTail = daToEn[tail];
   // Only route to English once the page is live; otherwise keep the Danish page
   // so navigation never 404s while the translation is in progress.
-  if (!enTail || !EN_LIVE.has(enTail)) return daHref;
-  return enTail === "/" ? "/en" : `/en${enTail}`;
+  if (!enTail || !EN_LIVE.has(enTail)) return withSlash(daHref);
+  return withSlash(`${enTail === "/" ? "/en" : `/en${enTail}`}${rest}`);
 }

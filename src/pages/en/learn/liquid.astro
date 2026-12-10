@@ -8,9 +8,9 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   lang="en"
 >
   <section class="nav-buttons">
-    <a href="/en/learn/lightning" class="nav-btn">The Lightning Network</a>
-    <a href="/en/learn/ecash" class="nav-btn">eCash</a>
-    <a href="/en/get-started/hardware-wallets" class="nav-btn">Hardware wallets</a>
+    <a href="/en/learn/lightning/" class="nav-btn">The Lightning Network</a>
+    <a href="/en/learn/ecash/" class="nav-btn">eCash</a>
+    <a href="/en/get-started/hardware-wallets/" class="nav-btn">Hardware wallets</a>
   </section>
 
   <section class="content-section links-section">
@@ -95,12 +95,12 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
       <p>
         <strong>
           A simple way to get L-BTC if you already have BTC is to download the
-          Blockstream Green Wallet and set up a Liquid wallet. Then you can use
+          Blockstream app (formerly Blockstream Green) and set up a Liquid wallet. Then you can use
           <a href="https://sideshift.ai/btc/liquid" target="_blank" rel="noopener noreferrer">
             sideshift.ai BTC/L-BTC</a>,
           where you enter a Liquid address and then send BTC to the BTC address
           shown to you on Sideshift. There's a small fee, and you'll soon receive
-          sats in your Blockstream Green Liquid wallet. See the links below.
+          sats in your Liquid wallet in the Blockstream app. See the links below.
         </strong>
       </p>
     </div>
@@ -113,8 +113,8 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <span class="link-card-title">Buy a Blockstream JADE hardware wallet</span>
         <span class="link-card-arrow">→</span>
       </a>
-      <a href="https://blockstream.com/liquid/" class="link-card" target="_blank" rel="noopener noreferrer">
-        <span class="link-card-title">Blockstream Liquid</span>
+      <a href="https://liquid.net/" class="link-card" target="_blank" rel="noopener noreferrer">
+        <span class="link-card-title">Liquid Network</span>
         <span class="link-card-arrow">→</span>
       </a>
       <a href="https://liquid.network/" class="link-card" target="_blank" rel="noopener noreferrer">
@@ -125,8 +125,8 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         <span class="link-card-title">Blockstream Liquid Block Explorer</span>
         <span class="link-card-arrow">→</span>
       </a>
-      <a href="https://blockstream.com/green/" class="link-card" target="_blank" rel="noopener noreferrer">
-        <span class="link-card-title">Blockstream Green Wallet</span>
+      <a href="https://blockstream.com/app" class="link-card" target="_blank" rel="noopener noreferrer">
+        <span class="link-card-title">Blockstream app (formerly Green)</span>
         <span class="link-card-arrow">→</span>
       </a>
       <a href="https://sideshift.ai/btc/liquid" class="link-card" target="_blank" rel="noopener noreferrer">
@@ -189,7 +189,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -269,7 +269,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   /* Links grid */
   .links-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
     gap: var(--space-md, 1rem);
   }
 
@@ -291,7 +291,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
   }
 
   .link-card-title {
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
     font-size: 0.9rem;
     font-weight: 500;
   }

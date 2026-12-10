@@ -57,7 +57,7 @@ const ways = [
     desc: "Run your own Bitcoin node. Node runners can join the ENOGTYVE community on Amboss.space.",
     link: {
       label: "Amboss.space",
-      url: "http://amboss.enogtyve.org",
+      url: "https://amboss.enogtyve.org",
       external: true,
     },
     icon: "/images/icons/noderunner.png",
@@ -68,7 +68,7 @@ const ways = [
     desc: "See the list of Danish Bitcoin initiatives. Maybe you can help an existing project — or start your own.",
     link: {
       label: "Bitcoin initiatives in Denmark",
-      url: "/en/community/initiatives-denmark",
+      url: "/en/community/initiatives-denmark/",
     },
     icon: "/images/icons/udforsk.png",
   },
@@ -147,7 +147,7 @@ const ways = [
         >
           The Telegram community →
         </a>
-        <a href="/en/community/initiatives-denmark" class="closing-link">
+        <a href="/en/community/initiatives-denmark/" class="closing-link">
           See Danish initiatives →
         </a>
       </div>
@@ -188,7 +188,7 @@ const ways = [
   /* Ways grid */
   .ways-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1.25rem;
     margin-bottom: 3rem;
   }

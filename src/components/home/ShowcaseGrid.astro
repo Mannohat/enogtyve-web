@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { Image } from 'astro:assets';
 import { conferences, meetup, type ShowcaseEvent } from "../../data/events";
 import EventCard from "./EventCard.astro";
+import { localizedHref } from "../../i18n/routes";
 
 interface Props {
 	lang?: "da" | "en";
@@ -38,6 +39,13 @@ const allEvents: ShowcaseEvent[] = [
 			endISO: c.endISO,
 		})),
 ];
+
+// Show the first few events (the monthly meetup plus the next conferences);
+// the rest open with a button. Without JavaScript the whole list shows.
+const VISIBLE_EVENTS = 4;
+const eventLabels = isEn
+	? { more: "Show more events ({n})", less: "Show fewer", all: "All conferences →" }
+	: { more: "Vis flere events ({n})", less: "Vis færre", all: "Alle konferencer →" };
 ---
 
 <section class="content-showcase" data-lang={lang}>
@@ -50,7 +58,7 @@ const allEvents: ShowcaseEvent[] = [
 				</h3>
 			</div>
 			<div class="box-content">
-				<div class="event-list">
+				<div class="event-list" id="upcoming-events-list" data-limit={VISIBLE_EVENTS}>
 					{allEvents.map((event) => (
 						<EventCard
 							url={event.url}
@@ -59,16 +67,63 @@ const allEvents: ShowcaseEvent[] = [
 							title={isEn ? event.title.en : event.title.da}
 							timeLocation={isEn ? event.timeLocation.en : event.timeLocation.da}
 							discount={event.discount ? (isEn ? event.discount.en : event.discount.da) : undefined}
+							endISO={event.endISO}
 						/>
 					))}
 				</div>
+				<div class="events-footer">
+					<button
+						type="button"
+						class="events-toggle"
+						id="upcoming-events-toggle"
+						aria-controls="upcoming-events-list"
+						aria-expanded="false"
+						data-more={eventLabels.more}
+						data-less={eventLabels.less}
+						hidden
+					>
+						{eventLabels.more}
+					</button>
+					<a href={localizedHref("/da/udforsk/konferencer", lang)} class="events-all">{eventLabels.all}</a>
+				</div>
+				<script is:inline>
+					// Runs before the page is painted, so the list does not jump.
+					(function () {
+						var list = document.getElementById("upcoming-events-list");
+						var btn = document.getElementById("upcoming-events-toggle");
+						if (!list || !btn) return;
+						// The site is only rebuilt when something is pushed, so drop
+						// events that have ended since the last build.
+						var now = new Date();
+						list.querySelectorAll(".event-item[data-end]").forEach(function (item) {
+							if (new Date(item.getAttribute("data-end") + "T23:59:59") < now) item.remove();
+						});
+						var extra = Array.prototype.slice.call(
+							list.querySelectorAll(".event-item"),
+							parseInt(list.getAttribute("data-limit"), 10) || 4
+						);
+						if (!extra.length) return;
+						function show(open) {
+							extra.forEach(function (item) { item.style.display = open ? "" : "none"; });
+							btn.setAttribute("aria-expanded", open ? "true" : "false");
+							btn.textContent = open
+								? btn.getAttribute("data-less")
+								: btn.getAttribute("data-more").replace("{n}", extra.length);
+						}
+						show(false);
+						btn.hidden = false;
+						btn.addEventListener("click", function () {
+							show(btn.getAttribute("aria-expanded") !== "true");
+						});
+					})();
+				</script>
 			</div>
 		</div>
 
 		<div class="showcase-box stacker-news">
 			<div class="box-header">
 				<h3>
-					<Image src="/images/icons/lightning.png" alt="" width={96} height={96} class="box-icon" />
+					<Image src="/images/icons/Lightning.png" alt="" width={96} height={96} class="box-icon" />
 					{isEn
 						? "Latest from Stacker News"
 						: "Seneste nyheder fra Stacker.news"}
@@ -104,7 +159,7 @@ const allEvents: ShowcaseEvent[] = [
 							year: "numeric",
 						});
 						return (
-							<a href={`/${lang}/blog/${slug}`} class="news-item">
+							<a href={`/${lang}/blog/${slug}/`} class="news-item">
 								<div class="news-date">{date}</div>
 								<div class="news-title">{post.data.title}</div>
 								<div class="news-excerpt">
@@ -154,7 +209,10 @@ const allEvents: ShowcaseEvent[] = [
 	  }
 	  try {
 		var res = await fetch("/.netlify/functions/stacker-news");
+		if (!res.ok) throw new Error("HTTP " + res.status);
 		var posts = await res.json();
+		// The function sends { error } instead of a list when Stacker News is down
+		if (!Array.isArray(posts)) throw new Error("unexpected payload");
 		if (!posts.length) {
 		  renderPlaceholder(msgEmpty);
 		  return;
@@ -177,7 +235,10 @@ const allEvents: ShowcaseEvent[] = [
 		  var excerptEl = document.createElement("div");
 		  excerptEl.className = "news-excerpt";
 		  var author = (post && post.author) ? String(post.author) : "";
-		  excerptEl.textContent = author ? ((isEn ? "by " : "af ") + author) : "";
+		  // The site the post links to, shown as plain text (the link itself goes to Stacker News)
+		  var domain = (post && post.domain) ? String(post.domain) : "";
+		  var byline = author ? ((isEn ? "by " : "af ") + author) : "";
+		  excerptEl.textContent = (byline && domain) ? (byline + " · " + domain) : (byline || domain);
 		  a.appendChild(dateEl);
 		  a.appendChild(titleEl);
 		  a.appendChild(excerptEl);
@@ -324,6 +385,42 @@ const allEvents: ShowcaseEvent[] = [
 		display: flex;
 		flex-direction: column;
 		gap: 0.85rem;
+	}
+
+	.events-footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		margin-top: 1rem;
+	}
+
+	.events-toggle {
+		padding: 0.55rem 1rem;
+		border-radius: 999px;
+		border: 1px solid rgba(247, 147, 26, 0.4);
+		background: rgba(247, 147, 26, 0.08);
+		color: var(--primary);
+		font: inherit;
+		font-size: 0.85rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background 0.2s ease;
+	}
+
+	.events-toggle:hover {
+		background: rgba(247, 147, 26, 0.18);
+	}
+
+	.events-toggle[hidden] {
+		display: none;
+	}
+
+	.events-all {
+		margin-left: auto;
+		font-size: 0.85rem;
+		font-weight: 600;
 	}
 
 	.placeholder {

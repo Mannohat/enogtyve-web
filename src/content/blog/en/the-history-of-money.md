@@ -7,8 +7,6 @@ tags: ["history", "money", "bitcoin", "economics"]
 language: "en"
 ---
 
-# The History of Money: From Barter to Bitcoin
-
 ## Barter
 Centuries ago, before humans had money, they would barter goods or haggle over how to trade one unique item for another good or a service.
 

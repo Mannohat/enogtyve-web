@@ -81,7 +81,7 @@ const files = [
   </div>
 </section>
 
-<script type="application/json" id="wqb-i18n" set:html={JSON.stringify({ used: t.used, toolong: t.toolong, chosen: t.chosen, over: t.over, fixed: t.fixed, tile: t.tile })} />
+<script is:inline type="application/json" id="wqb-i18n" set:html={JSON.stringify({ used: t.used, toolong: t.toolong, chosen: t.chosen, over: t.over, fixed: t.fixed, tile: t.tile })} />
 
 <script>
   import { plan, wifiString, FIXED, HEX, INVENTORY, type Security } from "../../lib/wifi-qr-chart";
@@ -200,7 +200,7 @@ const files = [
   .wqb .downloads { margin-top: var(--space-lg); }
   .wqb .dl-all { display: inline-block; font-weight: 600; padding: .7rem 1.4rem; border-radius: 4px; background: var(--primary); color: #000; margin-bottom: 1rem; }
   .wqb .dl-all:hover { background: var(--primary-dark); color: #000; }
-  .wqb .dl-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .5rem; }
+  .wqb .dl-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: .5rem; }
   .wqb .dl-list li { display: flex; justify-content: space-between; gap: 1rem; background: var(--background-card); border: 1px solid var(--border); border-radius: 4px; padding: .6rem .8rem; }
   .wqb .dl-list span { color: var(--text-light); font-size: .85rem; font-family: var(--font-mono); white-space: nowrap; }
 

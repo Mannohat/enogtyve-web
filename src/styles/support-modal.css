@@ -45,12 +45,20 @@
   75% { transform: scale(1.35); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .support-btn:hover .heart {
+    animation: none;
+  }
+}
+
 /* ─── Modal overlay ─── */
 .support-overlay {
   position: fixed;
   inset: 0;
   z-index: 10000;
   display: flex;
+  /* Short screens: the overlay scrolls so the close button stays reachable */
+  overflow-y: auto;
   align-items: center;
   justify-content: center;
   background: rgba(0, 0, 0, 0.65);
@@ -62,11 +70,15 @@
 .support-overlay.active {
   opacity: 1;
   visibility: visible;
+  /* Visible at once (only the fade-out waits), so focus can move into the
+     dialog the moment it opens */
+  transition: opacity 0.25s ease, visibility 0s;
 }
 
 /* ─── Modal card ─── */
 .support-modal {
   position: relative;
+  margin: auto;
   width: 90%;
   max-width: 380px;
   background: var(--background-card);
@@ -97,7 +109,9 @@
   color: var(--text-light);
   font-size: 1rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  /* Not "all": an inherited visibility transition would keep the button
+     unfocusable for a moment when the dialog opens */
+  transition: border-color 0.2s ease, color 0.2s ease;
   z-index: 2;
   font-family: var(--font-body);
   line-height: 1;
@@ -185,7 +199,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
   font-family: var(--font-body);
 }
 .btcpay-wrap .plus-minus:hover {
@@ -275,6 +289,7 @@
 }
 
 .btcpay-wrap .amount-label {
+  display: block;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-light);
@@ -287,7 +302,14 @@
 .support-modal .footnote {
   font-size: 0.7rem;
   color: var(--text-light);
-  opacity: 0.5;
   line-height: 1.5;
   font-family: var(--font-body);
+}
+
+/* Keyboard focus ring on the amount field and currency select (their :focus
+   rules remove the outline for mouse users) */
+.btcpay-wrap .btcpay-input-price:focus-visible,
+.btcpay-wrap select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }

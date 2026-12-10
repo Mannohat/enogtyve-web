@@ -18,7 +18,7 @@ const sources = [
   <section class="nav-buttons">
     <a href="/da/blog/" class="nav-btn">Enogtyve blog</a>
     <a href="/da/podcasts/" class="nav-btn">Podcasts</a>
-    <a href="/da/laer-mere/bitcoin-blockchain" class="nav-btn">Bitcoin Blokkæden</a>
+    <a href="/da/laer-mere/bitcoin-blockchain/" class="nav-btn">Bitcoin Blokkæden</a>
   </section>
 
   <section class="content-section">
@@ -68,7 +68,7 @@ const sources = [
   .content-section {
     margin-bottom: 2rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section p {
@@ -77,7 +77,7 @@ const sources = [
 
   .sources-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 0.85rem;
     margin-bottom: 2rem;
   }
@@ -102,14 +102,14 @@ const sources = [
   .source-name {
     font-weight: 600;
     font-size: 1rem;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
     padding-right: 1.5rem;
   }
 
   .source-desc {
     font-size: 0.83rem;
     line-height: 1.5;
-    color: rgba(204, 204, 204, 0.6);
+    color: var(--text-muted);
     padding-right: 1.5rem;
   }
 

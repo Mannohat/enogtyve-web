@@ -1,0 +1,290 @@
+---
+/**
+ * A Spotify/YouTube embed that only loads after a click. Until then a local
+ * placeholder of the same size is shown, so the provider gets no request (and
+ * sets no cookies) before the visitor asks for it. Without JavaScript the
+ * "open on {provider}" link still works.
+ */
+interface Props {
+  /** Shown name, e.g. "YouTube" or "Spotify" */
+  provider: string;
+  /** The iframe src */
+  src: string;
+  /** The iframe title, also shown on the placeholder */
+  title: string;
+  lang: "da" | "en";
+  /** Sets the button text */
+  kind?: "video" | "playlist";
+  /** The page on the provider's site; worked out from src for YouTube and Spotify */
+  href?: string;
+  /** Fixed height in px (Spotify). Without it the box keeps `aspect` */
+  height?: number;
+  /** CSS aspect-ratio, used when no height is given */
+  aspect?: string;
+  allow?: string;
+  allowFullscreen?: boolean;
+  /** Optional local image for the placeholder, e.g. the playlist cover */
+  image?: string;
+}
+
+const {
+  provider,
+  src,
+  title,
+  lang,
+  kind = "video",
+  href,
+  height,
+  aspect = "16 / 9",
+  allow,
+  allowFullscreen = false,
+  image,
+} = Astro.props;
+
+const t = {
+  da: {
+    note: `Afspilleren hentes fra ${provider}, når du klikker. ${provider}s privatlivsregler gælder.`,
+    play: kind === "playlist" ? "Vis playlisten" : "Afspil video",
+    open: `Åbn på ${provider}`,
+  },
+  en: {
+    note: `The player loads from ${provider} when you click. ${provider}'s privacy rules apply.`,
+    play: kind === "playlist" ? "Show the playlist" : "Play video",
+    open: `Open on ${provider}`,
+  },
+}[lang];
+
+const embedUrl = new URL(src);
+const isYouTube = /(^|\.)youtube(-nocookie)?\.com$/.test(embedUrl.hostname);
+const youTubeId = embedUrl.pathname.match(/^\/embed\/([\w-]+)/)?.[1];
+
+// The visitor has just clicked play, so YouTube may start at once ("autoplay" is already in allow)
+const iframeSrc = (() => {
+  if (!isYouTube) return src;
+  const url = new URL(src);
+  url.searchParams.set("autoplay", "1");
+  return url.href;
+})();
+
+const providerHref =
+  href ??
+  (isYouTube && youTubeId
+    ? `https://www.youtube.com/watch?v=${youTubeId}`
+    : embedUrl.hostname === "open.spotify.com"
+      ? `https://open.spotify.com${embedUrl.pathname.replace(/^\/embed/, "")}`
+      : src);
+
+const boxStyle = height ? `height: ${height}px` : `aspect-ratio: ${aspect}`;
+---
+<div
+  class="eoc"
+  style={boxStyle}
+  data-embed-on-click
+  data-src={iframeSrc}
+  data-title={title}
+  data-allow={allow}
+  data-fullscreen={allowFullscreen ? "true" : undefined}
+  data-height={height}
+  data-pagefind-ignore
+>
+  <div class="eoc-placeholder">
+    {image && <img class="eoc-image" src={image} alt="" width="160" height="160" loading="lazy" decoding="async" />}
+    <p class="eoc-title">{title}</p>
+    <p class="eoc-note">{t.note}</p>
+    <div class="eoc-actions">
+      <button type="button" class="eoc-play" data-embed-play>
+        <svg class="eoc-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M8 5v14l11-7z" fill="currentColor" />
+        </svg>
+        {t.play}<span class="eoc-sr">: {title}</span>
+      </button>
+      <a class="eoc-link" href={providerHref} target="_blank" rel="noopener noreferrer">
+        {t.open}<span class="eoc-sr">: {title}</span>&nbsp;<span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+  {/* The button needs JavaScript; the link still works without it */}
+  <noscript>
+    <style is:inline>.eoc-play { display: none !important; }</style>
+  </noscript>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-embed-on-click]").forEach((box) => {
+    const button = box.querySelector<HTMLButtonElement>("[data-embed-play]");
+    if (!button) return;
+
+    button.addEventListener(
+      "click",
+      () => {
+        const { src, title, allow, fullscreen, height } = box.dataset;
+        if (!src) return;
+
+        const iframe = document.createElement("iframe");
+        iframe.setAttribute("loading", "lazy");
+        iframe.title = title ?? "";
+        if (allow) iframe.setAttribute("allow", allow);
+        if (fullscreen === "true") iframe.setAttribute("allowfullscreen", "");
+        if (height) iframe.setAttribute("height", height);
+        iframe.src = src;
+
+        // Keep the placeholder's height (it can be taller than 16:9 on narrow
+        // screens), so nothing below moves when the player replaces it
+        box.style.minHeight = `${box.offsetHeight}px`;
+        box.replaceChildren(iframe);
+
+        // The button is gone: move focus into the player, or onto the box if
+        // the browser won't focus the iframe
+        iframe.focus();
+        if (document.activeElement !== iframe) {
+          box.tabIndex = -1;
+          box.focus();
+        }
+      },
+      { once: true },
+    );
+  });
+</script>
+
+<style>
+  .eoc {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(247, 147, 26, 0.14), transparent 65%),
+      var(--background-card, #2a2a2a);
+  }
+
+  .eoc:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+
+  /* The iframe is created by the script, so it has no scoped attribute */
+  .eoc :global(iframe) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .eoc-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 34rem;
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .eoc-image {
+    width: 160px;
+    border-radius: 8px;
+    border: 1px solid rgba(247, 147, 26, 0.2);
+    margin-bottom: 0.5rem;
+  }
+
+  .eoc-title {
+    margin: 0;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .eoc-note {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .eoc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .eoc-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.55rem 1.25rem;
+    border: 2px solid var(--primary);
+    border-radius: 6px;
+    background: var(--primary);
+    color: #000;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .eoc-play:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(247, 147, 26, 0.35);
+  }
+
+  /* A light ring stays visible against the orange button */
+  .eoc-play:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  .eoc-icon {
+    flex-shrink: 0;
+  }
+
+  .eoc-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .eoc-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .eoc-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eoc-play {
+      transition: none;
+    }
+
+    .eoc-play:hover {
+      transform: none;
+    }
+  }
+</style>

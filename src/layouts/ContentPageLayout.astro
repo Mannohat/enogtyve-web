@@ -32,4 +32,11 @@ const { title, description, ogImage, ogType, pubDate, author, lang = 'da' } = As
     margin: 0 auto;
     padding: 0 var(--space-md);
   }
+
+  /* Phones: same side margins as ResourcePageLayout */
+  @media (max-width: 600px) {
+    .content-container {
+      padding: 0 1.25rem;
+    }
+  }
 </style>

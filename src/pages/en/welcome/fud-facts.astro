@@ -6,8 +6,8 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Is Bitcoin a bubble?", "acceptedAnswer": { "@type": "Answer", "text": "Despite repeated price drops, Bitcoin's overall trend has been consistently upward. Critics who have declared bitcoin dead after every market cycle have been badly mistaken." } },
-    { "@type": "Question", "name": "Is Bitcoin too volatile?", "acceptedAnswer": { "@type": "Answer", "text": "Bitcoin's volatility reflects a free market with no trading halts, bailouts, or government interference. As adoption increases, volatility falls." } },
+    { "@type": "Question", "name": "Is Bitcoin a bubble?", "acceptedAnswer": { "@type": "Answer", "text": "Despite repeated price drops, Bitcoin's long-term trend has so far been upward, but that is no guarantee for the future. Critics who have declared bitcoin dead after every market cycle have been badly mistaken." } },
+    { "@type": "Question", "name": "Is Bitcoin too volatile?", "acceptedAnswer": { "@type": "Answer", "text": "Bitcoin's volatility reflects a free market with no trading halts, bailouts, or government interference. Many expect volatility to fall as adoption increases, but the price can still swing a lot." } },
     { "@type": "Question", "name": "Is Bitcoin backed by anything?", "acceptedAnswer": { "@type": "Answer", "text": "Bitcoin is backed by absolute scarcity and cryptographic verifiability — properties more robust than any physical asset." } },
     { "@type": "Question", "name": "Will Bitcoin become obsolete?", "acceptedAnswer": { "@type": "Answer", "text": "Bitcoin represents the discovery of absolute scarcity. As a network with 99.98% uptime and billions in security, it's unlikely that Bitcoin will lose its dominant position." } },
     { "@type": "Question", "name": "Does Bitcoin use too much energy?", "acceptedAnswer": { "@type": "Answer", "text": "Bitcoin mining uses surplus and stranded energy globally. It's a flexible energy buyer that helps balance energy distribution worldwide." } },
@@ -25,7 +25,7 @@ const faqSchema = {
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
 <ResourcePageLayout
   title="Bitcoin myths and facts"
@@ -35,7 +35,7 @@ const faqSchema = {
   <section class="nav-buttons">
     <a href={localizedHref('/da/blog/penges-historie', 'en')} class="nav-btn">A bit about money</a>
     <a href={localizedHref('/da/blog/hvad-er-bitcoin', 'en')} class="nav-btn">A bit about Bitcoin</a>
-    <a href="/en/get-started/terms-and-words" class="nav-btn">Terms and words</a>
+    <a href="/en/get-started/terms-and-words/" class="nav-btn">Terms and words</a>
   </section>
 
   <section class="content-section">
@@ -58,8 +58,9 @@ const faqSchema = {
         <p>
           Over the years, Bitcoin has often been called a bubble by various
           people. Although its price has had several significant drops that could
-          have justified that label, the overall trend for bitcoin has been
-          consistently upward.
+          have justified that label, the long-term trend for bitcoin has so far
+          been upward. That is no guarantee of how the price will develop in the
+          future, though.
         </p>
         <p>
           Critics who have declared bitcoin dead after every market cycle have
@@ -92,8 +93,8 @@ const faqSchema = {
           linear process.
         </p>
         <p>
-          As the adoption of bitcoin increases, it becomes less risky, and the
-          potential upside diminishes, leading to a decline in volatility.
+          Many expect volatility to fall as adoption of bitcoin increases and the
+          market grows. But the price can still swing a lot – downwards too.
         </p>
       </div>
     </details>
@@ -537,7 +538,7 @@ const faqSchema = {
   .content-section {
     margin-bottom: 2rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section a {
@@ -606,7 +607,7 @@ const faqSchema = {
     display: inline-block;
     padding: 0.2rem 0.6rem;
     background: rgba(220, 53, 69, 0.15);
-    color: #dc3545;
+    color: #ff6b6b;
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -618,13 +619,13 @@ const faqSchema = {
   .fud-title {
     font-weight: 600;
     font-size: 0.95rem;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .fakta-body {
     padding: 0 1.25rem 1.25rem 1.25rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
     border-top: 1px solid rgba(247, 147, 26, 0.1);
     margin-top: 0;
     padding-top: 1rem;
@@ -634,7 +635,7 @@ const faqSchema = {
     display: inline-block;
     padding: 0.2rem 0.6rem;
     background: rgba(40, 167, 69, 0.15);
-    color: #28a745;
+    color: #4ade80;
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;

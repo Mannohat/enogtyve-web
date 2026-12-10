@@ -11,7 +11,7 @@ import { localizedHref } from "../../../i18n/routes";
   <section class="nav-buttons">
     <a href={localizedHref('/da/idevaerksted/buidl', 'en')} class="nav-btn">Build it yourself</a>
     <a href={localizedHref('/da/velkommen/fud-facts', 'en')} class="nav-btn">FUD / FACTS</a>
-    <a href="/en/get-started/terms-and-words" class="nav-btn">Terms and words</a>
+    <a href="/en/get-started/terms-and-words/" class="nav-btn">Terms and words</a>
   </section>
 
   <section class="content-section">
@@ -55,12 +55,15 @@ import { localizedHref } from "../../../i18n/routes";
         There are also companies that offer ready-made solutions, such as:
       </strong>
     </p>
+    <p class="referral-note">
+      Some links are referral links: ENOGTYVE may earn a small commission at no extra cost to you. It does not affect what we recommend.
+    </p>
     <div class="links-grid">
       <a href="https://21energy.com/enogtyve" class="link-card" target="_blank" rel="noopener noreferrer">
         <span class="link-card-title">21Energy</span>
         <span class="link-card-arrow">→</span>
       </a>
-      <a href="https://heatbit.com/?ref=ENOGTYVE" class="link-card" target="_blank" rel="noopener noreferrer">
+      <a href="https://heatbit.com/?ref=ENOGTYVE" class="link-card" target="_blank" rel="sponsored noopener noreferrer">
         <span class="link-card-title">Heatbit</span>
         <span class="link-card-arrow">→</span>
       </a>
@@ -83,7 +86,7 @@ import { localizedHref } from "../../../i18n/routes";
         </p>
         <p>
           <strong>
-            <a href="https://www.cryptocloaks.com/aff/enogtyve/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.cryptocloaks.com/aff/enogtyve/" target="_blank" rel="sponsored noopener noreferrer">
               Cryptocloaks</a></strong>
           has made a nice guide. You can find it here:
           <a href="https://www.cryptocloaks.com/the-future-of-space-heaters-s9-bitcoin-asic" target="_blank" rel="noopener noreferrer">
@@ -103,7 +106,7 @@ import { localizedHref } from "../../../i18n/routes";
           When mining, you also need to consider whether to mine with a mining
           pool, where you get a small but more stable reward, or whether to take
           your chances and solo mine. You can read more about solo mining here:
-          <a href="/en/mining/solo-mining">Solo mining</a>
+          <a href="/en/mining/solo-mining/">Solo mining</a>
         </p>
       </div>
       <div class="feature-image-small">
@@ -124,7 +127,7 @@ import { localizedHref } from "../../../i18n/routes";
       others.
     </p>
     <p>
-      <a href="http://telegram.enogtyve.org" target="_blank" rel="noopener noreferrer">
+      <a href="https://telegram.enogtyve.org" target="_blank" rel="noopener noreferrer">
         <strong>ENOGTYVE Telegram group</strong>
       </a>
     </p>
@@ -179,7 +182,7 @@ import { localizedHref } from "../../../i18n/routes";
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section h2 {
@@ -192,6 +195,11 @@ import { localizedHref } from "../../../i18n/routes";
 
   .content-section p {
     margin-bottom: 1rem;
+  }
+
+  .referral-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
   }
 
   /* Feature blocks */
@@ -222,7 +230,7 @@ import { localizedHref } from "../../../i18n/routes";
   /* Links grid */
   .links-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
     gap: var(--space-md, 1rem);
     margin-top: 1rem;
   }
@@ -245,7 +253,7 @@ import { localizedHref } from "../../../i18n/routes";
   }
 
   .link-card-title {
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
     font-size: 0.9rem;
     font-weight: 500;
   }

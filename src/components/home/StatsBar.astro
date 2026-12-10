@@ -160,13 +160,13 @@ const L = isEn
 	}
 
 	.stat-label {
-		color: rgba(255, 255, 255, 0.3);
+		color: rgba(255, 255, 255, 0.6);
 		font-weight: 500;
 		flex-shrink: 0;
 	}
 
 	.stat-value {
-		color: rgba(255, 255, 255, 0.4);
+		color: rgba(255, 255, 255, 0.85);
 		font-weight: 700;
 		font-variant-numeric: tabular-nums;
 		transition: color 0.3s ease;
@@ -236,6 +236,27 @@ const L = isEn
 			transform: translateX(-50%);
 		}
 	}
+
+	/* Let people stop the ticker to read it */
+	.stats-bar:hover .stats-track,
+	.stats-bar:focus-within .stats-track {
+		animation-play-state: paused;
+	}
+
+	/* No ticker for people who asked for less motion: swipe or scroll instead */
+	@media (prefers-reduced-motion: reduce) {
+		.stats-track {
+			animation: none;
+		}
+
+		.stats-bar .container {
+			overflow-x: auto;
+		}
+
+		.stats-duplicate {
+			display: none;
+		}
+	}
 </style>
 
 <script>
@@ -262,99 +283,138 @@ const L = isEn
 		});
 	}
 
-	async function fetchStats() {
+	// Ids that have shown a real value at least once
+	const shown = new Set<string>();
+
+	function setValue(id: string, text: string) {
+		const el = document.getElementById(id);
+		if (!el) return;
+		el.textContent = text;
+		shown.add(id);
+	}
+
+	// After a failed request, keep the last good values: show "N/A" only where nothing has loaded yet
+	function markMissing(ids: string[]) {
+		ids.forEach((id) => {
+			const el = document.getElementById(id);
+			if (el && !shown.has(id)) el.textContent = "N/A";
+		});
+	}
+
+	// Give up on a request after 8 s (older Safari has no AbortSignal.timeout)
+	async function getJson(url: string) {
+		const res = await fetch(
+			url,
+			typeof AbortSignal.timeout === "function"
+				? { signal: AbortSignal.timeout(8000) }
+				: {},
+		);
+		if (!res.ok) throw new Error(url + " " + res.status);
+		return res.json();
+	}
+
+	function showBlockHeight(blockHeight: number) {
+		if (!Number.isInteger(blockHeight) || blockHeight <= 0) {
+			throw new Error("invalid block height");
+		}
+		const epoch = Math.floor(blockHeight / 210000) + 1;
+		const blocksRemaining = 210000 - (blockHeight % 210000);
+
+		const blockHeightElement = document.getElementById("block-height");
+		if (
+			blockHeightElement &&
+			previousBlockHeight !== null &&
+			blockHeight > previousBlockHeight
+		) {
+			blockHeightElement.classList.add("new-block");
+			setTimeout(() => {
+				blockHeightElement.classList.remove("new-block");
+			}, 3000);
+		}
+		previousBlockHeight = blockHeight;
+
+		const formattedBlockHeight = blockHeight.toLocaleString(locale);
+		setValue("block-height", formattedBlockHeight);
+		setValue("footer-block-height", formattedBlockHeight);
+		setValue("epoch", epoch.toString());
+		setValue("blocks-remaining", blocksRemaining.toLocaleString(locale));
+		setValue("block-reward", getBlockReward(blockHeight));
+	}
+
+	function showFees(feesData: any) {
+		const { hourFee, halfHourFee, fastestFee } = feesData || {};
+		if (![hourFee, halfHourFee, fastestFee].every((n) => Number.isFinite(n))) {
+			throw new Error("invalid fees payload");
+		}
+		setValue("fee-low", String(hourFee));
+		setValue("fee-medium", String(halfHourFee));
+		setValue("fee-high", String(fastestFee));
+	}
+
+	function showPrice(priceData: any) {
+		const btcPriceDKK = Number(priceData?.dkk);
+		if (!Number.isFinite(btcPriceDKK) || btcPriceDKK <= 0) {
+			throw new Error("invalid price payload");
+		}
+		const satsPerDKK = Math.floor(100000000 / btcPriceDKK);
+		setValue("sats-per-dkk", satsPerDKK.toLocaleString(locale));
+	}
+
+	function apply(
+		result: PromiseSettledResult<unknown>,
+		show: (value: any) => void,
+		ids: string[],
+		label: string,
+	) {
 		try {
-			const blockResponse = await fetch(
-				"https://mempool.space/api/blocks/tip/height",
-			);
-			if (!blockResponse.ok) throw new Error("block height fetch failed");
-			const blockHeight = await blockResponse.json();
-
-			const epoch = Math.floor(blockHeight / 210000) + 1;
-			const blocksRemaining = 210000 - (blockHeight % 210000);
-
-			const feesResponse = await fetch(
-				"https://mempool.space/api/v1/fees/recommended",
-			);
-			if (!feesResponse.ok) throw new Error("fees fetch failed");
-			const feesData = await feesResponse.json();
-
-			const blockHeightElement = document.getElementById("block-height")!;
-			if (
-				previousBlockHeight !== null &&
-				blockHeight > previousBlockHeight
-			) {
-				blockHeightElement.classList.add("new-block");
-				setTimeout(() => {
-					blockHeightElement.classList.remove("new-block");
-				}, 3000);
-			}
-			previousBlockHeight = blockHeight;
-
-			const formattedBlockHeight = blockHeight.toLocaleString(locale);
-			blockHeightElement.textContent = formattedBlockHeight;
-
-			const footerBlock = document.getElementById("footer-block-height");
-			if (footerBlock) footerBlock.textContent = formattedBlockHeight;
-
-			document.getElementById("epoch")!.textContent = epoch.toString();
-			document.getElementById("blocks-remaining")!.textContent =
-				blocksRemaining.toLocaleString(locale);
-			document.getElementById("block-reward")!.textContent =
-				getBlockReward(blockHeight);
-			document.getElementById("fee-low")!.textContent =
-				feesData.hourFee.toString();
-			document.getElementById("fee-medium")!.textContent =
-				feesData.halfHourFee.toString();
-			document.getElementById("fee-high")!.textContent =
-				feesData.fastestFee.toString();
-
-			// BTC price (DKK) via server-side proxy to avoid CORS and rate limits.
-			try {
-				const priceResponse = await fetch("/.netlify/functions/btc-price");
-				if (!priceResponse.ok) throw new Error("price fetch failed");
-				const priceData = await priceResponse.json();
-				const btcPriceDKK = Number(priceData?.dkk);
-				if (!Number.isFinite(btcPriceDKK) || btcPriceDKK <= 0) {
-					throw new Error("invalid price payload");
-				}
-				const satsPerDKK = Math.floor(100000000 / btcPriceDKK);
-				document.getElementById("sats-per-dkk")!.textContent =
-					satsPerDKK.toLocaleString(locale);
-			} catch (priceError) {
-				console.warn("Price fetch error:", priceError);
-				const el = document.getElementById("sats-per-dkk");
-				if (el) el.textContent = "N/A";
-			}
-
-			// Sync the duplicate set
-			syncMirrors();
+			if (result.status === "rejected") throw result.reason;
+			show(result.value);
 		} catch (error) {
-			console.error("Stats fetch error:", error);
-			[
-				"block-height",
-				"epoch",
-				"blocks-remaining",
-				"block-reward",
-				"fee-low",
-				"fee-medium",
-				"fee-high",
-				"sats-per-dkk",
-			].forEach((id) => {
-				const element = document.getElementById(id);
-				if (element) element.textContent = "N/A";
-			});
-			const footerBlock = document.getElementById("footer-block-height");
-			if (footerBlock) footerBlock.textContent = "N/A";
-			syncMirrors();
+			console.warn(label + " fetch error:", error);
+			markMissing(ids);
 		}
 	}
 
-	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", fetchStats);
-	} else {
+	// The three values are fetched independently, so one failing request doesn't blank the others.
+	// The BTC price (DKK) comes via our server-side proxy to avoid CORS and rate limits.
+	async function fetchStats() {
+		const [block, fees, price] = await Promise.allSettled([
+			getJson("https://mempool.space/api/blocks/tip/height"),
+			getJson("https://mempool.space/api/v1/fees/recommended"),
+			getJson("/.netlify/functions/btc-price"),
+		]);
+		apply(block, showBlockHeight, [
+			"block-height",
+			"footer-block-height",
+			"epoch",
+			"blocks-remaining",
+			"block-reward",
+		], "Block height");
+		apply(fees, showFees, ["fee-low", "fee-medium", "fee-high"], "Fees");
+		apply(price, showPrice, ["sats-per-dkk"], "Price");
+
+		// Sync the duplicate set
+		syncMirrors();
+	}
+
+	// Refresh every 2 minutes, but only while the tab is visible. Coming back to
+	// the tab fetches again only if the last fetch is about 2 minutes old.
+	const POLL_MS = 120000;
+	let lastFetch = 0;
+
+	function tick() {
+		if (document.visibilityState !== "visible") return;
+		if (Date.now() - lastFetch < POLL_MS - 10000) return;
+		lastFetch = Date.now();
 		fetchStats();
 	}
 
-	setInterval(fetchStats, 120000);
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", tick);
+	} else {
+		tick();
+	}
+
+	setInterval(tick, POLL_MS);
+	document.addEventListener("visibilitychange", tick);
 </script>

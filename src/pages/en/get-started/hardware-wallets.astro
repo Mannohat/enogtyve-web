@@ -10,9 +10,9 @@ import { localizedHref } from '../../../i18n/routes';
   lang="en"
 >
   <div class="quick-links">
-    <a href="/en/get-started/privacy-best-practices" class="quick-link-btn">Privacy &amp; best practices</a>
+    <a href="/en/get-started/privacy-best-practices/" class="quick-link-btn">Privacy &amp; best practices</a>
     <a href={localizedHref('/da/blog/hvad-er-bitcoin', 'en')} class="quick-link-btn">A bit about Bitcoin</a>
-    <a href="/en/get-started/bitcoin-software" class="quick-link-btn">Bitcoin software</a>
+    <a href="/en/get-started/bitcoin-software/" class="quick-link-btn">Bitcoin software</a>
   </div>
 
   <section class="intro">
@@ -21,19 +21,21 @@ import { localizedHref } from '../../../i18n/routes';
     <h3>Storing bitcoin</h3>
     <p>Hardware wallets — also known as signing devices — are one of the first things you should familiarize yourself with once you've acquired your first satoshis. Below are a few that we recommend. In the near future you'll be able to find help and guidance here on the website, but the first step is to get one, and there are already good tutorials on YouTube. It may sound fiddly, but it's not that hard to figure out. Always make a test transfer with a small amount before you send the rest. Above all, make sure to take your satoshis into your own custody.</p>
 
-    <p>You can see a list of recommended hardware wallets below. Once you've ordered a wallet, make sure you have a good understanding of how to back up your recovery words. You can read more about that here: <a href="/en/get-started/seed-phrase"><strong>Recovery words / seed phrase</strong></a></p>
+    <p>You can see a list of recommended hardware wallets below. Once you've ordered a wallet, make sure you have a good understanding of how to back up your recovery words. You can read more about that here: <a href="/en/get-started/seed-phrase/"><strong>Recovery words / seed phrase</strong></a></p>
+
+    <p>Some links are referral links: ENOGTYVE may earn a small commission at no extra cost to you. It does not affect what we recommend.</p>
   </section>
 
   <section class="wallets-section">
     <div class="wallet-card">
       <div class="wallet-logo">
-        <a href="https://shop.bitbox.swiss/?ref=Seum0AJVdk" target="_blank" rel="noopener noreferrer"><Image src="/images/logos/bitbox_w.png" alt="BitBox" width={448} height={110} /></a>
+        <a href="https://shop.bitbox.swiss/?ref=Seum0AJVdk" target="_blank" rel="sponsored noopener noreferrer"><Image src="/images/logos/bitbox_w.png" alt="BitBox" width={448} height={110} /></a>
       </div>
       <div class="wallet-content">
-        <h3><a href="https://shop.bitbox.swiss/?ref=Seum0AJVdk" target="_blank" rel="noopener noreferrer">BitBox02 Nova</a></h3>
-        <p>The BitBox02 Nova is a hardware wallet from <a href="https://shiftcrypto.ch/bitbox02/?ref=Seum0AJVdk" target="_blank" rel="noopener noreferrer">Shiftcrypto</a> in Switzerland. Their latest version also works with iPhone and iPads. It's a great hardware wallet that's easy to use, and everything you need is included. Remember to choose the Bitcoin-only version.</p>
-        <p class="shipping-note">+ Ships from Switzerland</p>
-        <a href="https://shop.bitbox.swiss/?ref=Seum0AJVdk" class="wallet-link" target="_blank" rel="noopener noreferrer">
+        <h3><a href="https://shop.bitbox.swiss/?ref=Seum0AJVdk" target="_blank" rel="sponsored noopener noreferrer">BitBox02 Nova</a></h3>
+        <p>The BitBox02 Nova is a hardware wallet from <a href="https://shiftcrypto.ch/bitbox02/?ref=Seum0AJVdk" target="_blank" rel="sponsored noopener noreferrer">Shiftcrypto</a> in Switzerland. Their latest version also works with iPhone and iPads. It's a great hardware wallet that's easy to use, and everything you need is included. Remember to choose the Bitcoin-only version.</p>
+        <p class="shipping-note">+ Ships from Germany</p>
+        <a href="https://shop.bitbox.swiss/?ref=Seum0AJVdk" class="wallet-link" target="_blank" rel="sponsored noopener noreferrer">
           Click here to order a BitBox →
         </a>
       </div>
@@ -69,13 +71,13 @@ import { localizedHref } from '../../../i18n/routes';
 
     <div class="wallet-card">
       <div class="wallet-logo">
-        <a href="https://affil.trezor.io/aff_c?offer_id=352&aff_id=36562" target="_blank" rel="noopener noreferrer"><Image src="/images/logos/trezor.webp" alt="Trezor" width={800} height={201} /></a>
+        <a href="https://affil.trezor.io/aff_c?offer_id=352&aff_id=36562" target="_blank" rel="sponsored noopener noreferrer"><Image src="/images/logos/trezor.webp" alt="Trezor" width={800} height={201} /></a>
       </div>
       <div class="wallet-content">
-        <h3><a href="https://affil.trezor.io/aff_c?offer_id=352&aff_id=36562" target="_blank" rel="noopener noreferrer">Trezor Safe 7</a></h3>
+        <h3><a href="https://affil.trezor.io/aff_c?offer_id=352&aff_id=36562" target="_blank" rel="sponsored noopener noreferrer">Trezor Safe 7</a></h3>
         <p>Trezor Safe 7 — Make sure to get the Bitcoin-only version.</p>
         <p class="shipping-note">+ Ships from the Czech Republic</p>
-        <a href="https://affil.trezor.io/aff_c?offer_id=352&aff_id=36562" class="wallet-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://affil.trezor.io/aff_c?offer_id=352&aff_id=36562" class="wallet-link" target="_blank" rel="sponsored noopener noreferrer">
           Click here to order a Trezor Safe 7 →
         </a>
       </div>
@@ -84,8 +86,12 @@ import { localizedHref } from '../../../i18n/routes';
 
   <section class="backup-reminder">
     <h2>Also remember to make sure you understand how to back up your recovery words.</h2>
-    <p>You can read more about that here: <a href="/en/get-started/seed-phrase">Recovery words / seed phrase</a></p>
+    <p>You can read more about that here: <a href="/en/get-started/seed-phrase/">Recovery words / seed phrase</a></p>
   </section>
+
+  <div class="responsibility-note" role="note">
+    <p><strong>Your own responsibility:</strong> Our guides are general information, not personal advice. You are responsible for your own bitcoin and backups – always try with a small amount first.</p>
+  </div>
 
   <a href="#" class="back-to-top">
     ↑ Back to top
@@ -249,6 +255,16 @@ import { localizedHref } from '../../../i18n/routes';
 
   .backup-reminder a {
     font-weight: bold;
+  }
+
+  .responsibility-note {
+    margin-top: var(--space-lg);
+    padding: var(--space-md);
+    background: rgba(247, 147, 26, 0.1);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    color: var(--text-light);
+    line-height: 1.7;
   }
 
   @media (max-width: 567px) {

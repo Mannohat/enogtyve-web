@@ -19,7 +19,7 @@ export const meetup: ShowcaseEvent = {
   },
   url: "https://meetup.enogtyve.org",
   dayLabel: "21",
-  monthLabel: { da: "HVER MD.", en: "MONTHLY" },
+  monthLabel: { da: "HVER MD.", en: "EACH MO." },
   timeLocation: {
     da: "Den 21. i hver måned · Falkoner Alle 24a, 2000 Frederiksberg",
     en: "21st every month · Falkoner Alle 24a, 2000 Frederiksberg",
@@ -232,7 +232,7 @@ export const conferences: Conference[] = [
     name: "Bitcoin Copenhagen",
     startISO: "2026-03-21",
     endISO: "2026-03-21",
-    url: "https://www.bitcoincopenhagen.dk",
+    url: "https://bitcoinkonferencen.dk/",
     dayLabel: "21",
     monthLabel: { da: "MARTS", en: "MAR" },
     timeLocation: {

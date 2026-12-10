@@ -21,7 +21,9 @@ Flere producenter laver løsninger til netop dette formål og tag f.eks. MicroBT
 
 I Danmark er dette særligt interessant. Vi har allerede en af verdens bedst udbyggede fjernvarmeinfrastrukturer — 69% af danskerne forsynes med fjernvarme.³ Det handler ikke om at bygge noget nyt, men om at integrere en ny varmekilde i noget eksisterende.
 
-*Vil man som privatperson eller virksomhed på en nem måde forsøge sig med innovative opvarmningsløsninger, er der virksomheder som [21energy](https://21energy.com/enogtyve) og [Heatbit](https://heatbit.com/?ref=ENOGTYVE) der tilbyder netop dette. På [enogtyve.org/rabat](https://enogtyve.org/da/rabat) finder du links og rabatter på deres produkter.*
+*Vil man som privatperson eller virksomhed på en nem måde forsøge sig med innovative opvarmningsløsninger, er der virksomheder som [21energy](https://21energy.com/enogtyve) og <a href="https://heatbit.com/?ref=ENOGTYVE" rel="sponsored">Heatbit</a> der tilbyder netop dette. På [enogtyve.org/rabat](https://enogtyve.org/da/rabat/) finder du links og rabatter på deres produkter.*
+
+<p class="referral-note">Nogle links er henvisningslinks: ENOGTYVE kan få en lille provision uden ekstra pris for dig. Det påvirker ikke, hvad vi anbefaler.</p>
 
 ## Mining som udviklingsinfrastruktur
 

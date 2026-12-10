@@ -6,12 +6,14 @@ interface Props {
 	title: string;
 	timeLocation: string;
 	discount?: string;
+	/** Last day (YYYY-MM-DD); lets the homepage hide events that have ended */
+	endISO?: string;
 }
 
-const { url, dayLabel, monthLabel, title, timeLocation, discount } = Astro.props;
+const { url, dayLabel, monthLabel, title, timeLocation, discount, endISO } = Astro.props;
 ---
 
-<a href={url} target="_blank" rel="noopener noreferrer" class="event-item">
+<a href={url} target="_blank" rel="noopener noreferrer" class="event-item" data-end={endISO}>
 	<div class="event-date-block">
 		<div class="event-day">{dayLabel}</div>
 		<div class="event-month">{monthLabel}</div>

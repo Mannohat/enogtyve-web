@@ -5,7 +5,7 @@ const topics = [
   {
     icon: "/images/icons/komigang.png",
     title: "Kom i gang med Bitcoin",
-    desc: "Hjælp til at købe dine første satoshis, oprette en wallet og forstå de grundlæggende begreber.",
+    desc: "Vi forklarer, hvordan bitcoin virker, hvordan du opretter en wallet, og hvad de grundlæggende begreber betyder. Du træffer selv alle valg.",
   },
   {
     icon: "/images/icons/security.png",
@@ -29,15 +29,15 @@ const topics = [
   },
   {
     icon: "/images/icons/ideas.png",
-    title: "Sparring og rådgivning",
+    title: "Sparring og samarbejde",
     desc: "Har du noget andet på hjerte? Vi tager gerne en uforpligtende snak. Vi har et stort internationalt netværk og samarbejder gerne med andre projekter – skriv til os.",
   },
 ];
 ---
 
 <ResourcePageLayout
-  title="Rådgivning & Workshops"
-  description="Bitcoin-rådgivning og workshops for privatpersoner, virksomheder og foreninger."
+  title="Undervisning & workshops"
+  description="Bitcoin-undervisning og workshops for privatpersoner, virksomheder og foreninger."
   lang="da"
 >
   <!-- Hero -->
@@ -81,7 +81,8 @@ const topics = [
     <div class="who-grid">
       <div class="who-card">
         <span class="who-label">Privatpersoner</span>
-        <p>En personlig gennemgang eller hjælp til det, du gerne vil vide mere om.</p>
+        <p>En gennemgang af det, du gerne vil forstå – fx hvordan en wallet eller en backup virker.</p>
+        <p>Personlig hjælp er betalt. Har du bare et spørgsmål, kan du altid få gratis hjælp i vores <a href="https://t.me/enogtyvedk" target="_blank" rel="noopener noreferrer">Telegram-gruppe</a>.</p>
       </div>
       <div class="who-card">
         <span class="who-label">Virksomheder</span>
@@ -92,6 +93,12 @@ const topics = [
         <p>Bitcoin-aften for vinklubben, logen, bestyrelsen eller kollegerne.</p>
       </div>
     </div>
+    <p class="who-note">
+      Vi underviser og forklarer – vi giver ikke investeringsrådgivning. Vi siger
+      ikke, hvad, hvornår eller hvor meget du skal købe, og vi anbefaler ikke en
+      bestemt udbyder til dig personligt. Vi rører aldrig dine bitcoin, din seed
+      phrase eller dine koder.
+    </p>
   </section>
 
   <!-- CTA -->
@@ -100,6 +107,7 @@ const topics = [
       <h2>Klar til at komme i gang?</h2>
       <p>Send os en besked med lidt om, hvad du har i tankerne, så finder vi ud af det sammen. Ingen forpligtelser.</p>
       <a href="mailto:kontakt@enogtyve.org" class="cta-btn">kontakt@enogtyve.org →</a>
+      <p class="cta-note">Vi beder dig aldrig om dine gendannelsesord (seed-ord) – hverken på mail, på Telegram eller når vi mødes.</p>
     </div>
   </section>
 
@@ -136,7 +144,7 @@ const topics = [
 
   .topics-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 1.25rem;
   }
 
@@ -264,6 +272,18 @@ const topics = [
     margin: 0;
   }
 
+  /* "We teach, we don't advise" note under the who cards */
+  .who-note {
+    margin: 1.25rem 0 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(247, 147, 26, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
   /* CTA */
   .cta-section {
     margin-bottom: 2rem;
@@ -292,6 +312,11 @@ const topics = [
     font-size: 1rem;
     color: rgba(204, 204, 204, 0.85);
     margin-bottom: 1.5rem;
+  }
+
+  .cta-inner .cta-note {
+    font-size: 0.85rem;
+    margin: 1.25rem 0 0;
   }
 
   .cta-btn {

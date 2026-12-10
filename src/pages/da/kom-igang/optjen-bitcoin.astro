@@ -11,25 +11,27 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
   <section class="intro">
     <p>Der kommer løbende nye services og måder hvorpå man kan optjene bitcoin på forskellig vis. Det kan f.eks. være som cashback ved køb online, ved udførelse af opgaver eller når du ser en annonce mv.</p>
     
-    <p>Herunder er en liste med forskellige muligheder for at optjene bitcoin. Ønsker du at købe bitcoin, så læs mere om hvor og hvordan du kan gøre det her: <a href="/da/kom-igang/kob-bitcoin">Anskaffelse af bitcoin</a></p>
+    <p>Herunder er en liste med forskellige muligheder for at optjene bitcoin. Ønsker du at købe bitcoin, så læs mere om hvor og hvordan du kan gøre det her: <a href="/da/kom-igang/kob-bitcoin/">Anskaffelse af bitcoin</a></p>
+
+    <p class="referral-note">Nogle links er henvisningslinks: ENOGTYVE kan få en lille provision uden ekstra pris for dig. Det påvirker ikke, hvad vi anbefaler.</p>
   </section>
 
   <section class="services-section">
     <div class="service-grid">
       <div class="service-card">
         <Image src="/images/logos/satsback.png" alt="Satsback" width={180} height={180} class="service-logo" />
-        <h3><a href="https://satsback.com/register/6zj3laKvOmPVyKE5" target="_blank" rel="noopener noreferrer">Satsback.com</a></h3>
+        <h3><a href="https://satsback.com/register/6zj3laKvOmPVyKE5" target="_blank" rel="sponsored noopener noreferrer">Satsback.com</a></h3>
         <p>Satsback har lavet en browserudvidelse som giver dig mulighed for at optjene cashback ved køb på mange tusinde hjemmesider.</p>
-        <a href="https://satsback.com/register/6zj3laKvOmPVyKE5" class="service-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://satsback.com/register/6zj3laKvOmPVyKE5" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
           Læs mere og opret dig her →
         </a>
       </div>
 
       <div class="service-card">
         <Image src="/images/logos/addslice.jpeg" alt="AddSlice" width={291} height={291} class="service-logo" />
-        <h3><a href="https://addslice.com/?crew=f5DzF" target="_blank" rel="noopener noreferrer">AddSlice.com</a></h3>
+        <h3><a href="https://addslice.com/?crew=f5DzF" target="_blank" rel="sponsored noopener noreferrer">AddSlice.com</a></h3>
         <p>Slice er en browserudvidelse som giver dig satoshis for at vise reklamer. Du optjener altså sats bare ved at browse internettet.</p>
-        <a href="https://addslice.com/?crew=f5DzF" class="service-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://addslice.com/?crew=f5DzF" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
           Læs mere og opret dig her →
         </a>
       </div>
@@ -37,7 +39,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
   </section>
 
   <section class="contact-note">
-    <p>Kender du andre services? Send endelig en mail til <a href="mailto:kontakt@enogtyve.org">kontakt@enogtyve.org</a> eller skriv i <a href="http://chat.enogtyve.org" target="_blank" rel="noopener noreferrer">Telegramgruppen</a>.</p>
+    <p>Kender du andre services? Send endelig en mail til <a href="mailto:kontakt@enogtyve.org">kontakt@enogtyve.org</a> eller skriv i <a href="https://chat.enogtyve.org" target="_blank" rel="noopener noreferrer">Telegramgruppen</a>.</p>
   </section>
 
   <a href="#" class="back-to-top">
@@ -55,13 +57,18 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     margin-bottom: var(--space-md);
   }
 
+  .referral-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
   .services-section {
     margin: var(--space-xl) 0;
   }
 
   .service-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--space-md);
   }
 

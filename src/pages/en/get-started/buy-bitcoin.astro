@@ -9,9 +9,9 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
   lang="en"
 >
   <section class="intro">
-    <p>There are several ways to acquire bitcoin. Some services let you <a href="/en/get-started/earn-bitcoin">earn bitcoin</a>, but the most common approach is to buy through an online exchange. Further down the page you'll find a selection of recommended ones.</p>
+    <p>There are several ways to acquire bitcoin. Some services let you <a href="/en/get-started/earn-bitcoin/">earn bitcoin</a>, but the most common approach is to buy through an online exchange. Further down the page you'll find a selection of recommended ones.</p>
 
-    <p>If you want to start acquiring bitcoin the right and safe way, we've put together a <a href="/en/get-started/guide"><strong>simple step-by-step guide</strong></a> that walks you through the most important steps — from buying to safe storage. Follow it and you'll have a solid setup you can always build on.</p>
+    <p>If you want to start acquiring bitcoin the right and safe way, we've put together a <a href="/en/get-started/guide/"><strong>simple step-by-step guide</strong></a> that walks you through the most important steps — from buying to safe storage. Follow it and you'll have a solid setup you can always build on.</p>
 
     <p>Always be aware that many exchanges also sell and advertise other cryptocurrencies. Some even try to present various "variants" of bitcoin, but there is only one real bitcoin (BTC). It is also increasingly possible to trade directly peer to peer (P2P).</p>
 
@@ -19,26 +19,31 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
       <strong>⚠️ Important:</strong> There is only one real bitcoin (BTC). Be aware that many exchanges also sell and advertise other cryptocurrencies that are not bitcoin.
     </div>
 
+    <div class="warning-box" role="note">
+      <strong>Risk and tax:</strong> The price of bitcoin can swing a lot. Only buy with money you can afford to lose. As a rule, gains when you sell are taxable in Denmark – see <a href="https://skat.dk" target="_blank" rel="noopener noreferrer">skat.dk</a>.
+    </div>
+
     <div class="info-box">
-      <p>Once you've bought bitcoin, it's important to send it to your own wallet, where you control your private keys. We recommend getting a hardware wallet. See our overview of recommended models here: <a href="/en/get-started/hardware-wallets"><strong>Hardware Wallets</strong></a>. You can also read more about safe storage here: <a href="/en/get-started/bitcoin-storage"><strong>Bitcoin storage</strong></a>.</p>
+      <p>Once you've bought bitcoin, it's important to send it to your own wallet, where you control your private keys. We recommend getting a hardware wallet. See our overview of recommended models here: <a href="/en/get-started/hardware-wallets/"><strong>Hardware Wallets</strong></a>. You can also read more about safe storage here: <a href="/en/get-started/bitcoin-storage/"><strong>Bitcoin storage</strong></a>.</p>
     </div>
   </section>
 
   <section class="guide-link">
-    <a href="/en/get-started/guide" class="guide-button" target="_blank" rel="noopener noreferrer">
+    <a href="/en/get-started/guide/" class="guide-button">
       📖 Simple step-by-step guide
     </a>
   </section>
 
   <div class="quick-links">
-    <a href="/en/get-started/hardware-wallets" class="quick-link-btn">Hardware wallets</a>
-    <a href="/en/get-started/privacy-best-practices" class="quick-link-btn">Privacy &amp; good habits</a>
-    <a href="/en/get-started/bitcoin-storage" class="quick-link-btn">Bitcoin storage</a>
+    <a href="/en/get-started/hardware-wallets/" class="quick-link-btn">Hardware wallets</a>
+    <a href="/en/get-started/privacy-best-practices/" class="quick-link-btn">Privacy &amp; good habits</a>
+    <a href="/en/get-started/bitcoin-storage/" class="quick-link-btn">Bitcoin storage</a>
   </div>
 
   <section class="services-section">
     <h2>Online exchanges</h2>
     <p class="section-intro">Some of these platforms work both on desktop and as an app, while others come in only one form. It's a good idea to visit their website and read up on them before you choose.</p>
+    <p class="section-intro">Some links are referral links: ENOGTYVE may earn a small commission at no extra cost to you. It does not affect what we recommend.</p>
 
     <div class="security-note">
       *Always check that you're on the correct URL before using a service. And always use two-factor authentication (2FA).
@@ -47,7 +52,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     <div class="service-grid">
       <div class="service-card">
         <Image src="/images/logos/bullbitcoin.webp" alt="BullBitcoin" width={500} height={117} class="service-logo" />
-        <h3><a href="https://app.bullbitcoin.com/registration/enogtyve" target="_blank" rel="noopener noreferrer">BullBitcoin</a></h3>
+        <h3><a href="https://app.bullbitcoin.com/registration/enogtyve" target="_blank" rel="sponsored noopener noreferrer">BullBitcoin</a></h3>
         <p>BullBitcoin is a platform where you can easily buy bitcoin. You transfer EUR via your bank and buy bitcoin, which is sent straight to your wallet.</p>
 
         <div class="promo-code">
@@ -56,7 +61,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
           <span class="promo-benefit">25% off fees</span>
         </div>
 
-        <a href="https://app.bullbitcoin.com/registration/enogtyve" class="service-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://app.bullbitcoin.com/registration/enogtyve" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
           Visit BullBitcoin →
         </a>
       </div>
@@ -79,7 +84,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
       <div class="service-card">
         <Image src="/images/logos/bringin.svg" alt="Bringin" width={343} height={89} class="service-logo" />
-        <h3><a href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S" target="_blank" rel="noopener noreferrer">Bringin</a></h3>
+        <h3><a href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S" target="_blank" rel="sponsored noopener noreferrer">Bringin</a></h3>
         <p>With Bringin you can buy bitcoin via bank transfer (EUR). Bringin also offers other features, including a debit card.</p>
 
         <div class="promo-code">
@@ -88,7 +93,7 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
           <span class="promo-benefit">Reduced fees for the first 3 months</span>
         </div>
 
-        <a href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S" class="service-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://spend.bringin.xyz/signup?affiliate=ID1T71MG5S" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
           Visit Bringin →
         </a>
       </div>
@@ -127,10 +132,10 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
       <div class="service-card">
         <Image src="/images/logos/hodlhodl.png" alt="HodlHodl" width={1500} height={473} class="service-logo" />
-        <h3><a href="https://hodlhodl.com/join/PJ2Y" target="_blank" rel="noopener noreferrer">HodlHodl</a></h3>
+        <h3><a href="https://hodlhodl.com/join/PJ2Y" target="_blank" rel="sponsored noopener noreferrer">HodlHodl</a></h3>
         <p>A P2P trading platform that helps facilitate trades between buyer and seller.</p>
 
-        <a href="https://hodlhodl.com/join/PJ2Y" class="service-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://hodlhodl.com/join/PJ2Y" class="service-link" target="_blank" rel="sponsored noopener noreferrer">
           Visit HodlHodl →
         </a>
       </div>
@@ -236,13 +241,13 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
     padding: var(--space-sm) var(--space-md);
     border-radius: 4px;
     font-size: 0.9rem;
-    color: #ff4444;
+    color: #ff6b6b;
     margin-bottom: var(--space-lg);
   }
 
   .service-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--space-md);
     margin-top: var(--space-md);
   }
@@ -336,6 +341,13 @@ import ResourcePageLayout from '../../../layouts/ResourcePageLayout.astro';
 
     .quick-links {
       flex-direction: column;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .info-box,
+    .warning-box {
+      padding: 1rem;
     }
   }
 </style>

@@ -86,7 +86,7 @@ const elSalvador = [
   .content-section {
     margin-bottom: 2.5rem;
     line-height: 1.8;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .content-section p {
@@ -110,7 +110,7 @@ const elSalvador = [
   /* Economies grid */
   .economies-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 0.75rem;
   }
 
@@ -140,12 +140,12 @@ const elSalvador = [
   .economy-name {
     font-weight: 700;
     font-size: 0.95rem;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
   }
 
   .economy-location {
     font-size: 0.8rem;
-    color: rgba(204, 204, 204, 0.5);
+    color: var(--text-muted);
   }
 
   .economy-arrow {
@@ -187,14 +187,14 @@ const elSalvador = [
   .film-title {
     font-size: 1.1rem;
     font-weight: 700;
-    color: var(--text-light, #ccc);
+    color: var(--text-muted);
     margin: 0;
   }
 
   .film-desc {
     font-size: 0.88rem;
     line-height: 1.7;
-    color: rgba(204, 204, 204, 0.7);
+    color: var(--text-muted);
     margin: 0;
     flex-grow: 1;
   }
