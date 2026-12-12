@@ -7,8 +7,11 @@ type Text = { da: string; en: string };
 
 export interface FamilyResource {
   name: string;
-  url: string;
+  /** One URL for both pages, or a separate one per language */
+  url: string | Text;
   logo: string;
+  /** The image is a book cover rather than a logo, so it is shown larger */
+  cover?: boolean;
   /** Card accent colour, taken from the project's own branding */
   accent: string;
   age: Text;
@@ -51,6 +54,36 @@ export const familyResources: FamilyResource[] = [
     },
   },
   {
+    name: "To the Moon",
+    url: "https://www.satoshigallery.com/products/to-the-moon-the-origin-of-bitcoin-1?ref=enogtyve",
+    logo: "/images/logos/to-the-moon-cover.jpg",
+    cover: true,
+    accent: "#8f8dff",
+    age: { da: "5–10 år", en: "Ages 5–10" },
+    kind: { da: "Illustreret bog", en: "Illustrated book" },
+    cost: { da: "Udsolgt, men fås på Amazon", en: "Sold out, but on Amazon" },
+    languages: { da: "engelsk, italiensk, spansk", en: "English, Italian, Spanish" },
+    description: {
+      da: "En illustreret fortælling om, hvordan bitcoin opstod, skrevet af Valentina Picozzi fra Satoshi Gallery. Opfinderen Satoshi bor på planeten Genesis, og hans alpaka Alfie rejser gennem rummet sammen med Mr. Bitcoin.",
+      en: "An illustrated story about how bitcoin began, by Valentina Picozzi of Satoshi Gallery. The inventor Satoshi lives on the planet Genesis, and his alpaca Alfie travels through space with Mr. Bitcoin.",
+    },
+  },
+  {
+    name: "Bitcoin Money",
+    url: "https://bitcoinmoneybook.com?ref=enogtyve",
+    logo: "/images/logos/bitcoin-money-cover.jpg",
+    cover: true,
+    accent: "#b6d84a",
+    age: { da: "Fra 5 år", en: "Ages 5+" },
+    kind: { da: "Billedbog", en: "Picture book" },
+    cost: { da: "Købes på Amazon", en: "Sold on Amazon" },
+    languages: { da: "engelsk, tysk, fransk, spansk og flere", en: "English, German, French, Spanish and more" },
+    description: {
+      da: "En billedbog om børnene i Bitville, der prøver forskellige slags penge for at kunne handle med hinanden. Så flytter en ny dreng til byen, og han har en idé: bitcoin.",
+      en: "A picture book about the kids of Bitville, who try different kinds of money so they can trade with each other. Then a new boy moves to town, and he has an idea: bitcoin.",
+    },
+  },
+  {
     name: "Ubel Owl Studios",
     url: "https://ubelowlstudios.com?ref=enogtyve",
     logo: "/images/logos/ubelowlstudios.svg",
@@ -62,6 +95,23 @@ export const familyResources: FamilyResource[] = [
     description: {
       da: "Illustrerede bøger til højtlæsning. I serien om Kiki & Rufus følger dine børn pengenes historie fra kakaobønner og salt over papirpenge og guld til digitale penge, som ingen kan lave flere af.",
       en: "Illustrated books made to be read aloud. In the Kiki & Rufus series, your kids follow the story of money from cacao beans and salt to paper money, gold and digital money that no one can make more of.",
+    },
+  },
+  {
+    name: "Bitcoin for Juniors",
+    url: {
+      da: "https://curriculum.myfirstbitcoin.org/programs/bitcoin-for-juniors/da/educator-guide/?ref=enogtyve",
+      en: "https://curriculum.myfirstbitcoin.org/programs/bitcoin-for-juniors/en/educator-guide/?ref=enogtyve",
+    },
+    logo: "/images/logos/myfirstbitcoin.svg",
+    accent: "#f7941f",
+    age: { da: "8–12 år", en: "Ages 8–12" },
+    kind: { da: "Undervisningsforløb", en: "Lesson plans" },
+    cost: { da: "Gratis", en: "Free" },
+    languages: { da: "dansk (AI-oversat), engelsk og 29 andre", en: "English, Danish (AI-translated) and 29 more" },
+    description: {
+      da: "Gratis undervisningsforløb fra non-profit-organisationen My First Bitcoin: 21 lege, værksteder og historier om byttehandel, værdi, privatliv og bitcoin, helt uden rigtige penge, apps eller wallets. Skrevet til lærere og klubber, men mange af aktiviteterne virker også derhjemme.",
+      en: "Free lesson plans from the nonprofit My First Bitcoin: 21 games, crafts and stories about barter, value, privacy and bitcoin, with no real money, apps or wallets. Written for teachers and clubs, but many of the activities work at home too.",
     },
   },
   {

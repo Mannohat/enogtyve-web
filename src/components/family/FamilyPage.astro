@@ -11,10 +11,10 @@ const { lang } = Astro.props;
 
 const t = {
   da: {
-    introTitle: "Lær om penge sammen",
+    introTitle: "Lær, leg og byg sammen",
     intro: [
-      "Børn forstår ofte mere, end vi tror. En sparegris, der viser sats, en godnathistorie om pengenes rejse gennem tiden eller en malebog om bitcoin kan være det, der vækker nysgerrigheden og sætter gang i en god snak om opsparing og værdi.",
-      "Her har vi samlet ressourcer til børn i forskellige aldre. Næsten alt her er på engelsk (kun Lightning Piggys skærmtekster findes også på dansk), så de yngste får mest ud af det sammen med en voksen.",
+      "Børn forstår ofte mere, end vi tror. En sparegris, der viser sats, en godnathistorie om, hvordan bitcoin blev til, eller et kodehjul til hemmelige beskeder kan være det, der vækker nysgerrigheden. Så kommer snakken ofte af sig selv: om penge og værdi, om at spare op, om privatliv og om, hvordan bitcoin virker.",
+      "Her har vi samlet ressourcer til børn i forskellige aldre. Det meste er på engelsk, så de yngste får mest ud af det sammen med en voksen. Undervisningsforløbet Bitcoin for Juniors findes også på dansk, og Lightning Piggys skærmtekster kan vises på dansk.",
     ],
     gridTitle: "Ressourcer til børn og familier",
     languages: () => "Sprog",
@@ -24,9 +24,9 @@ const t = {
     backToTop: "↑ Tilbage til toppen",
   },
   en: {
-    introTitle: "Learn about money together",
+    introTitle: "Learn, play and build together",
     intro: [
-      "Kids often understand more than we think. A piggy bank that shows sats, a bedtime story about the history of money or a coloring book about bitcoin can be what sparks their curiosity and starts a good talk about saving and value.",
+      "Kids often understand more than we think. A piggy bank that shows sats, a bedtime story about how bitcoin began or a cipher wheel for secret messages can be what sparks their curiosity. Then the conversation often comes by itself: about money and value, saving, privacy and how bitcoin works.",
       "Here we've collected resources for kids of different ages. All of them are in English, some also in other languages, and the youngest get the most out of them together with a grown-up.",
     ],
     gridTitle: "Resources for kids and families",
@@ -40,6 +40,7 @@ const t = {
 
 // Shown under each card, so parents can see where the link goes
 const domain = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+const href = (url: string | { da: string; en: string }) => (typeof url === "string" ? url : url[lang]);
 ---
 
 <section class="family-hero">
@@ -59,11 +60,11 @@ const domain = (url: string) => new URL(url).hostname.replace(/^www\./, "");
     {
       familyResources.map((r) => (
         <article class="family-card" style={`--accent: ${r.accent}`}>
-          <div class="logo-sticker">
+          <div class={r.cover ? "logo-sticker is-cover" : "logo-sticker"}>
             <img src={r.logo} alt="" loading="lazy" />
           </div>
           <h3 class="family-title">
-            <a href={r.url} target="_blank" rel="noopener noreferrer" class="family-name">
+            <a href={href(r.url)} target="_blank" rel="noopener noreferrer" class="family-name">
               {r.name}
             </a>
           </h3>
@@ -77,7 +78,7 @@ const domain = (url: string) => new URL(url).hostname.replace(/^www\./, "");
             <span class="family-lang">
               {t.languages(r.languages[lang])}: {r.languages[lang]}
             </span>
-            <span class="family-domain" aria-hidden="true">{domain(r.url)} →</span>
+            <span class="family-domain" aria-hidden="true">{domain(href(r.url))} →</span>
           </div>
         </article>
       ))
@@ -236,6 +237,15 @@ const domain = (url: string) => new URL(url).hostname.replace(/^www\./, "");
     max-height: 72px;
     max-width: 100%;
     object-fit: contain;
+  }
+  /* A book cover stands a little taller than the sticker, like a book placed
+     on it, so its title can be read */
+  .logo-sticker.is-cover img {
+    max-height: none;
+    height: 104px;
+    width: auto;
+    border-radius: 3px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
   }
 
   .family-title {
