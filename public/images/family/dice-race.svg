@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="print" viewBox="0 0 320 140" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>
+/* Plays once in 4.5 s: roll, roll, roll, three of a kind, check, bead, then it stops on the end
+   state. Without animation (or with reduced motion) the end state shows. Loaded as name.svg#print
+   (the root is the :target) it shows the end state in dark lines for white paper. */
+.d,.bd{transform-box:fill-box;transform-origin:50% 50%}
+.r1,.r2,.r3,.sp{opacity:0}
+.m{fill:#4fd1a5}
+.ck{stroke-dasharray:56;stroke-dashoffset:0}
+.r1{animation:k1 4.5s step-end 1 forwards}
+.r2{animation:k2 4.5s step-end 1 forwards}
+.r3{animation:k3 4.5s step-end 1 forwards}
+.r4{animation:k4 4.5s step-end 1 forwards}
+.u{animation:sa 4.5s ease-in-out 1 forwards}
+.v{animation:sb 4.5s ease-in-out 1 forwards}
+.bd{animation:bd 4.5s ease-out 1 forwards}
+.m{animation:km 4.5s ease 1 forwards}
+.hl{animation:fd 4.5s ease 1 forwards}
+.ck{animation:ck 4.5s ease-in-out 1 forwards}
+.sp{animation:sp 4.5s ease 1 forwards}
+@keyframes k1{0%{opacity:1}13%,100%{opacity:0}}
+@keyframes k2{0%{opacity:0}13%{opacity:1}26%,100%{opacity:0}}
+@keyframes k3{0%{opacity:0}26%{opacity:1}39%,100%{opacity:0}}
+@keyframes k4{0%{opacity:0}39%,100%{opacity:1}}
+@keyframes sa{0%{transform:translateY(-8px) rotate(-14deg)}4%,11%{transform:none}13%{transform:translateY(-8px) rotate(12deg)}17%,24%{transform:none}26%{transform:translateY(-8px) rotate(-12deg)}30%,37%{transform:none}39%{transform:translateY(-8px) rotate(14deg)}43%,100%{transform:none}}
+@keyframes sb{0%{transform:translateY(-6px) rotate(12deg)}4%,11%{transform:none}13%{transform:translateY(-6px) rotate(-14deg)}17%,24%{transform:none}26%{transform:translateY(-6px) rotate(14deg)}30%,37%{transform:none}39%{transform:translateY(-6px) rotate(-12deg)}43%,100%{transform:none}}
+@keyframes km{0%,45%{fill:#f4f1ea}51%,100%{fill:#4fd1a5}}
+@keyframes fd{0%,45%{opacity:0}51%,100%{opacity:1}}
+@keyframes ck{0%,54%{stroke-dashoffset:56;opacity:0}55%{stroke-dashoffset:56;opacity:1}65%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes bd{0%,67%{transform:translateY(18px) scale(0);opacity:0}74%{transform:translateY(-4px) scale(1.2);opacity:1}79%,100%{transform:none;opacity:1}}
+@keyframes sp{0%,73%{opacity:0}77%,88%{opacity:1}97%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.sp{opacity:0}}
+#print:target *{animation:none}
+#print:target [stroke="#f4f1ea"]{stroke:#1d1d1d}
+#print:target [fill="#f4f1ea"]{fill:#1d1d1d}
+#print:target [stroke="#4fd1a5"]{stroke:#16926a}
+#print:target [fill="#4fd1a5"]{fill:#16926a}
+#print:target .m{fill:#16926a}
+</style>
+<defs><g id="f1"><circle cx="22" cy="22" r="4.2"/></g><g id="f2"><circle cx="13" cy="13" r="4.2"/><circle cx="31" cy="31" r="4.2"/></g><g id="f3"><circle cx="13" cy="13" r="4.2"/><circle cx="22" cy="22" r="4.2"/><circle cx="31" cy="31" r="4.2"/></g><g id="f4"><circle cx="13" cy="13" r="4.2"/><circle cx="31" cy="13" r="4.2"/><circle cx="13" cy="31" r="4.2"/><circle cx="31" cy="31" r="4.2"/></g><g id="f5"><circle cx="13" cy="13" r="4.2"/><circle cx="31" cy="13" r="4.2"/><circle cx="22" cy="22" r="4.2"/><circle cx="13" cy="31" r="4.2"/><circle cx="31" cy="31" r="4.2"/></g><g id="f6"><circle cx="13" cy="12" r="4.2"/><circle cx="31" cy="12" r="4.2"/><circle cx="13" cy="22" r="4.2"/><circle cx="31" cy="22" r="4.2"/><circle cx="13" cy="32" r="4.2"/><circle cx="31" cy="32" r="4.2"/></g></defs>
+<path d="M18 132c90-2 190 2 284 0" stroke="#f4f1ea" stroke-width="2" opacity=".3"/>
+<g transform="translate(28 82) rotate(-2 22 22)"><g class="d u"><rect width="44" height="44" rx="9" stroke="#f4f1ea" stroke-width="3"/><rect class="hl" width="44" height="44" rx="9" stroke="#4fd1a5" stroke-width="3.5" fill="#4fd1a5" fill-opacity=".22"/><g fill="#f4f1ea"><use href="#f2" class="r1"/><use href="#f6" class="r2"/><use href="#f4" class="r3"/><g class="m"><use href="#f4" class="r4"/></g></g></g></g>
+<g transform="translate(83 81) rotate(1.5 22 22)"><g class="d v"><rect width="44" height="44" rx="9" stroke="#f4f1ea" stroke-width="3"/><g fill="#f4f1ea"><use href="#f5" class="r1"/><use href="#f3" class="r2"/><use href="#f1" class="r3"/><use href="#f2" class="r4"/></g></g></g>
+<g transform="translate(138 83) rotate(-1 22 22)"><g class="d u"><rect width="44" height="44" rx="9" stroke="#f4f1ea" stroke-width="3"/><rect class="hl" width="44" height="44" rx="9" stroke="#4fd1a5" stroke-width="3.5" fill="#4fd1a5" fill-opacity=".22"/><g fill="#f4f1ea"><use href="#f1" class="r1"/><use href="#f3" class="r2"/><use href="#f5" class="r3"/><g class="m"><use href="#f4" class="r4"/></g></g></g></g>
+<g transform="translate(193 82) rotate(2 22 22)"><g class="d v"><rect width="44" height="44" rx="9" stroke="#f4f1ea" stroke-width="3"/><rect class="hl" width="44" height="44" rx="9" stroke="#4fd1a5" stroke-width="3.5" fill="#4fd1a5" fill-opacity=".22"/><g fill="#f4f1ea"><use href="#f6" class="r1"/><use href="#f1" class="r2"/><use href="#f4" class="r3"/><g class="m"><use href="#f4" class="r4"/></g></g></g></g>
+<g transform="translate(248 81) rotate(-1.5 22 22)"><g class="d u"><rect width="44" height="44" rx="9" stroke="#f4f1ea" stroke-width="3"/><g fill="#f4f1ea"><use href="#f3" class="r1"/><use href="#f5" class="r2"/><use href="#f2" class="r3"/><use href="#f6" class="r4"/></g></g></g>
+<path class="ck" d="M116 36l12 12 24-26" stroke="#4fd1a5" stroke-width="6"/>
+<g class="bd"><circle cx="188" cy="35" r="8.5" stroke="#4fd1a5" stroke-width="9"/><circle cx="188" cy="35" r="13" stroke="#f4f1ea" stroke-width="2.5"/><circle cx="188" cy="35" r="4" stroke="#f4f1ea" stroke-width="2"/><path d="M179 30q2-5 7-7" stroke="#f4f1ea" stroke-width="2"/></g>
+<path class="sp" d="M170 19l-5-5M206 19l5-5M188 13V6M168 37h-7M208 37h7" stroke="#4fd1a5" stroke-width="2.5"/>
+</svg>

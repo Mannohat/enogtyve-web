@@ -1,0 +1,13 @@
+---
+// Printable code wheel for "Hemmelige beskeder" on the family page. Sits in a
+// folder next to familie.astro, so its address is /da/faellesskab/familie/kodehjul/.
+import ResourcePageLayout from "../../../../layouts/ResourcePageLayout.astro";
+import CodeWheel from "../../../../components/family/CodeWheel.astro";
+---
+
+<ResourcePageLayout
+  title="Hemmelige beskeder: kodehjul"
+  description="Udskriv et kodehjul med hele det danske alfabet, klip de to skiver ud, og send hemmelige beskeder, som kun den, der kender nøglen, kan læse."
+>
+  <CodeWheel lang="da" />
+</ResourcePageLayout>

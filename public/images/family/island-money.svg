@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="print" viewBox="0 0 320 140" fill="none" stroke="#f4f1ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    /* Loaded as island-money.svg#print (the root is the :target): dark lines for white paper */
+    #print:target{stroke:#1d1d1d}
+    #print:target [fill="#f4f1ea"]{fill:#1d1d1d}
+    #print:target [stroke="#f7941f"]{stroke:#d97706}
+    #print:target [fill="#f7941f"]{fill:#d97706}
+  </style>
+  <!-- Island with a palm tree -->
+  <path d="M18 112c20-20 122-24 152 0z" fill="#f4f1ea" fill-opacity=".1"/>
+  <path d="M88 105c2-21 7-43 16-60l7 2c-8 17-12 38-12 58z" fill="#f4f1ea" fill-opacity=".12"/>
+  <path d="M90 95q3 2 6 1M92 82q3 2 6 1M95 69q3 2 6 1M99 57q3 2 5 1" stroke-width="2" opacity=".7"/>
+  <g fill="#f4f1ea" fill-opacity=".12">
+    <path d="M108 44c-14-12-36-10-46 8 16-10 32-10 46-8z"/>
+    <path d="M108 44c16-12 38-8 46 10-14-10-32-12-46-10z"/>
+    <path d="M108 44c-8-18-24-24-36-20 16 4 28 10 36 20z"/>
+    <path d="M108 44c8-20 26-26 38-18-14 2-28 8-38 18z"/>
+  </g>
+  <circle cx="103" cy="51" r="4" fill="#f7941f" stroke="#f7941f"/>
+  <circle cx="112" cy="52" r="4" fill="#f7941f" stroke="#f7941f"/>
+  <!-- Water -->
+  <path d="M8 120q8-5 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" stroke-width="2.5" opacity=".6"/>
+  <path d="M36 130q8-5 16 0t16 0 16 0 16 0 16 0 16 0 16 0" stroke-width="2.5" opacity=".4"/>
+
+  <!-- A big coin with a shell on it -->
+  <g stroke="#f7941f">
+    <path d="M244 16c28-1 51 22 50 50s-22 51-50 50-50-23-50-50 21-49 50-50z" fill="#f7941f" fill-opacity=".18" stroke-width="4"/>
+    <path d="M244 26c22 0 40 18 40 40s-18 40-40 40-40-18-40-40 18-40 40-40z" stroke-width="2" stroke-dasharray="2 7"/>
+  </g>
+  <path d="M244 86L219 59q-2.5-7.6 5.1-10 1-8 8.9-6.9 4.3-6.7 11-2.4 6.7-4.3 11 2.4 7.9-1 8.9 6.9 7.6 2.4 5.1 10z" fill="#f7941f" fill-opacity=".45"/>
+  <path d="M244 86l-20-37M244 86l-11-44M244 86V40M244 86l11-44M244 86l20-37" stroke-width="2"/>
+  <path d="M238 86l-8 8h28l-8-8z" fill="#f7941f" fill-opacity=".45"/>
+  <!-- Sparkles -->
+  <path d="M296 14v10M291 19h10M198 22v8M194 26h8" stroke-width="2.5" stroke="#f7941f"/>
+</svg>

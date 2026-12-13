@@ -4,7 +4,9 @@
  * src/data/terms.json is a committed copy of terms.json from the Enogtyve/Ordliste
  * repo, with English descriptions (DescriptionEn) and fixed links added. Nothing is
  * fetched at build time. Refresh the copy by hand when Ordliste changes, and keep
- * the English fields and link fixes when you do.
+ * the English fields and link fixes when you do. The Danish "Tegnebog" text was
+ * corrected here in December 2026 and the same fix was sent to Ordliste; keep it
+ * if Ordliste still has the old wording.
  */
 import rawTerms from "../data/terms.json";
 

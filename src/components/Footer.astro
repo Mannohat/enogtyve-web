@@ -9,6 +9,8 @@ interface Props {
 const { lang = "da" } = Astro.props;
 const isEn = lang === "en";
 const privacyHref = isEn ? `/${lang}/privacypolicy/` : `/${lang}/privatlivspolitik/`;
+// Set when the site is built, so the copyright year follows the latest deploy
+const year = new Date().getFullYear();
 ---
 
 <footer>
@@ -207,13 +209,13 @@ const privacyHref = isEn ? `/${lang}/privacypolicy/` : `/${lang}/privatlivspolit
 			<p>
 				{isEn ? (
 					<>
-						&copy; ENOGTYVE 🧡 | 2026. All rights reserved | No financial
+						&copy; ENOGTYVE 🧡 | {year}. All rights reserved | No financial
 						advice | Do your own research | Beware of scammers ❗️ |{" "}
 						<a href={privacyHref}>Privacy policy</a>
 					</>
 				) : (
 					<>
-						&copy; ENOGTYVE 🧡 | 2026. Alle rettigheder forbeholdes | Ingen
+						&copy; ENOGTYVE 🧡 | {year}. Alle rettigheder forbeholdes | Ingen
 						finansiel rådgivning | Lav din egen research | Pas på svindlere ❗️
 						| <a href={privacyHref}>Privatlivspolitik</a>
 					</>

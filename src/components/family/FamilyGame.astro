@@ -1,0 +1,794 @@
+---
+// One home activity from src/data/family-activities.ts in full: what you need,
+// the steps, what to talk about, the idea behind it and a tip.
+//   variant "page": the activity's own page, /da/faellesskab/familie/<slug>/
+//     and /en/community/family/<slug>/. It prints on one sheet, A4 or US Letter.
+//   variant "print": the same sheet without the screen parts, for "Udskriv
+//     alle legene" and Ctrl+P on the family page. FamilyPage.astro hides it
+//     on screen (so screen readers never meet it there) and keeps it out of
+//     the site search; on paper and in a saved PDF it reads as normal text.
+import { activityPath, familyActivities, type FamilyActivity } from "../../data/family-activities";
+import FamilyCredit from "./FamilyCredit.astro";
+import { printUrl } from "./print-url";
+
+interface Props {
+  activity: FamilyActivity;
+  lang: "da" | "en";
+  variant?: "page" | "print";
+}
+
+const { activity: a, lang, variant = "page" } = Astro.props;
+const isPage = variant === "page";
+
+const t = {
+  da: {
+    back: "Alle lege",
+    backHref: "/da/faellesskab/familie/#derhjemme",
+    materials: "Det skal I bruge",
+    howTo: "Sådan gør I",
+    talk: "Snak om",
+    idea: "Idéen bag",
+    tip: "Tip",
+    print: "Udskriv legen",
+    nav: "Flere lege",
+    prev: "Forrige leg",
+    next: "Næste leg",
+    // Only on paper, at the top of the sheet
+    printTitle: "Bitcoin for familien",
+  },
+  en: {
+    back: "All activities",
+    backHref: "/en/community/family/#at-home",
+    materials: "What you need",
+    howTo: "How to play",
+    talk: "Talk about",
+    idea: "The big idea",
+    tip: "Tip",
+    print: "Print this activity",
+    nav: "More activities",
+    prev: "Previous activity",
+    next: "Next activity",
+    printTitle: "Bitcoin for families",
+  },
+}[lang];
+
+// The neighbours in the list, youngest first, with no wrap-around
+const index = familyActivities.findIndex((x) => x.slug.da === a.slug.da);
+const prev = familyActivities[index - 1];
+const next = familyActivities[index + 1];
+
+// Headings on the page. In the print-only copy on the family page they are
+// plain paragraphs, so they never add to that page's outline.
+const Label = isPage ? "h2" : "p";
+---
+
+<article class:list={["game", `game--${variant}`]} style={`--accent: ${a.accent}`}>
+  {/* Only on paper: the site header is hidden in print, so this says where
+      the sheet comes from */}
+  <p class="print-only game-print-header" data-pagefind-ignore>
+    <strong>{t.printTitle}</strong> — {printUrl(activityPath(a, lang))}
+  </p>
+
+  {
+    isPage && (
+      <a href={t.backHref} class="game-back" data-pagefind-ignore>
+        <span aria-hidden="true">←</span> {t.back}
+      </a>
+    )
+  }
+
+  <div class="game-art-box">
+    {/* Plays once when the page loads (the animated ones start again when
+        they come into view, see the script below) */}
+    {
+      isPage && (
+        <img
+          class="game-art"
+          src={a.image.src}
+          alt={a.image.alt[lang]}
+          width="320"
+          height="140"
+          decoding="async"
+          data-replay={a.image.animated ? "" : undefined}
+        />
+      )
+    }
+    {/* The same sketch in dark lines without animation (the #print fragment
+        switches the SVG to its print look). Only shown in print, loaded
+        eagerly so it's ready when someone prints. The ?print gives it its own
+        copy of the SVG: with the screen sketch's address, printing would
+        restart the animation on screen. */}
+    <img
+      class="game-art-print"
+      src={`${a.image.src}?print#print`}
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      decoding="async"
+      width="320"
+      height="140"
+    />
+  </div>
+
+  {/* The page's h1 and lead show the title and the hook on screen, but the
+      page header is hidden in print, so the sheet has its own copy. Hidden on
+      screen, so screen readers only meet it on paper or in a saved PDF, where
+      it is the sheet's title. The site search skips it. */}
+  <p class="print-only game-sheet-title" data-pagefind-ignore>{a.title[lang]}</p>
+  <ul class="pills">
+    <li class="pill pill-age">{a.age[lang]}</li>
+    <li class="pill">{a.time[lang]}</li>
+    <li class="pill">{a.theme[lang]}</li>
+  </ul>
+  <p class="print-only game-sheet-hook" data-pagefind-ignore>{a.hook[lang]}</p>
+
+  {/* Side column (what you need, printing) and main column (the steps and
+      the rest) on wide screens; one column in this order on phones and paper */}
+  <div class="game-columns">
+    <div class="game-side">
+      <div class="game-part run-in">
+        <Label class="game-label">{t.materials}</Label>
+        <p class="game-text">{a.materials[lang]}</p>
+      </div>
+      {/* Something ready to print, e.g. the code wheel. No space between the
+          text, the arrow and </a>, so on paper the address follows the text
+          directly. */}
+      {
+        a.printable && (
+          <p class="game-printable">
+            <a
+              href={a.printable.href[lang]}
+              data-print-url={printUrl(a.printable.href[lang])}
+            >{a.printable.text[lang]}<span aria-hidden="true">&nbsp;→</span></a>
+          </p>
+        )
+      }
+      {/* Hidden until the script below shows it, so it never appears without
+          JavaScript. Ctrl+P prints the same sheet. */}
+      {
+        isPage && (
+          <button type="button" class="game-print-btn" hidden data-pagefind-ignore>
+            {t.print}
+          </button>
+        )
+      }
+    </div>
+
+    <div class="game-main">
+      <div class="game-part">
+        <Label class="game-label game-label-steps">{t.howTo}</Label>
+        {/* role="list": Safari drops the list semantics when the numbers are
+            drawn by CSS */}
+        <ol class="game-steps" role="list">
+          {a.steps[lang].map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </div>
+      <div class="game-part run-in">
+        <Label class="game-label">{t.talk}</Label>
+        <p class="game-text">{a.talk[lang]}</p>
+      </div>
+      <div class="game-part run-in">
+        <Label class="game-label">{t.idea}</Label>
+        <p class="game-text">{a.idea[lang]}</p>
+      </div>
+      <div class="game-part run-in">
+        <Label class="game-label">{t.tip}</Label>
+        <p class="game-text">{a.tip[lang]}</p>
+      </div>
+    </div>
+  </div>
+
+  {/* Where the activity comes from, with its number in Bitcoin for Juniors,
+      and the licence */}
+  <div class="game-source">
+    <FamilyCredit lang={lang} lesson={a.lesson} />
+  </div>
+
+  {/* The neighbouring activities, each link in its own card colour */}
+  {
+    isPage && (
+      <nav class="game-nav" aria-label={t.nav} data-pagefind-ignore>
+        {prev && (
+          <a href={activityPath(prev, lang)} class="game-nav-link game-nav-prev" rel="prev" style={`--accent: ${prev.accent}`}>
+            <span class="game-nav-dir">
+              <span aria-hidden="true">←</span> {t.prev}
+            </span>
+            <span class="game-nav-title">{prev.title[lang]}</span>
+          </a>
+        )}
+        {next && (
+          <a href={activityPath(next, lang)} class="game-nav-link game-nav-next" rel="next" style={`--accent: ${next.accent}`}>
+            <span class="game-nav-dir">
+              {t.next} <span aria-hidden="true">→</span>
+            </span>
+            <span class="game-nav-title">{next.title[lang]}</span>
+          </a>
+        )}
+      </nav>
+    )
+  }
+
+  {/* The way back at the bottom too: on a phone the link at the top is far
+      away by now */}
+  {
+    isPage && (
+      <a href={t.backHref} class="game-back game-back--bottom" data-pagefind-ignore>
+        <span aria-hidden="true">←</span> {t.back}
+      </a>
+    )
+  }
+</article>
+
+<script>
+  // Only on an activity's own page. The family page also renders this
+  // component (its print-only copies) and has its own print script.
+  import { keepInView, replayWhenSeen, restoreView, topOfScreen } from "./family-client";
+
+  if (document.querySelector(".game--page")) {
+    // "Udskriv legen" / "Print this activity": the same sheet as Ctrl+P.
+    // Hidden in the HTML, so the button only shows when this script runs.
+    document.querySelectorAll<HTMLButtonElement>(".game-print-btn").forEach((button) => {
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        keepInView(button);
+        window.print();
+      });
+    });
+
+    window.addEventListener("beforeprint", () => keepInView(topOfScreen()));
+    window.addEventListener("afterprint", restoreView);
+
+    replayWhenSeen(document.querySelectorAll<HTMLImageElement>(".game-art[data-replay]"));
+  }
+</script>
+
+<style>
+  /* Rounded system font where the OS has one, like the family page */
+  .game-label,
+  .game-sheet-title,
+  .game-nav-title {
+    font-family: ui-rounded, "SF Pro Rounded", var(--font-heading);
+  }
+
+  /* Print-only parts */
+  .print-only,
+  .game-art-print {
+    display: none;
+  }
+
+  /* Keep the colour on hover: the global darker orange is too low-contrast
+     on this background */
+  .game-back,
+  .game-back:hover {
+    color: var(--primary);
+  }
+
+  /* A block as wide as its text, so the negative margin below can move it */
+  .game-back {
+    display: block;
+    width: fit-content;
+    margin-bottom: 1rem;
+    padding-block: 0.5rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .game-back:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Closer to the page header on wider screens, where the header leaves a
+     4rem gap (2rem on phones) */
+  @media (min-width: 601px) {
+    .game-back {
+      margin-top: -1.75rem;
+    }
+  }
+
+  /* The same link under the previous/next links (after the rule above, so it
+     wins on wider screens too) */
+  .game-back--bottom {
+    margin: 1.5rem 0 0;
+  }
+
+  /* The sketch, large, on the dashed "paper" of the cards on the family page */
+  .game-art-box {
+    display: flex;
+    justify-content: center;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border-radius: 20px;
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .game-art {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+
+  .pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    color: #ddd;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .pill-age {
+    color: #1d1d1d;
+    background: var(--accent);
+  }
+
+  /* One column on phones, what you need first. Side and main column from
+     tablets in landscape up. */
+  .game-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 800px) {
+    .game-columns {
+      grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+  }
+
+  .game-side {
+    padding: 1.1rem 1.25rem 1.25rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 4px solid var(--accent);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .game-label {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--accent);
+  }
+
+  .game-text {
+    max-width: 60ch;
+    margin: 0;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .game-side .game-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .game-main .game-part + .game-part {
+    margin-top: 1.75rem;
+  }
+
+  /* "Udskriv et færdigt kodehjul" */
+  .game-printable {
+    margin: 0.85rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .game-printable a,
+  .game-printable a:hover {
+    display: inline-block;
+    padding-block: 0.25rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .game-printable a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .game-printable a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* "Udskriv legen": no display value here, so the hidden attribute keeps
+     working until the script removes it */
+  .game-print-btn {
+    margin-top: 1.1rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .game-print-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .game-print-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Numbered steps, the numbers in the card colour */
+  .game-steps {
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .game-steps li {
+    position: relative;
+    max-width: 60ch;
+    margin-bottom: 0.9rem;
+    padding-left: 2.6rem;
+    line-height: 1.75;
+    color: var(--text);
+    counter-increment: step;
+  }
+
+  .game-steps li:last-child {
+    margin-bottom: 0;
+  }
+
+  .game-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #1d1d1d;
+  }
+
+  .game-source {
+    margin: 2.5rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  }
+
+  /* Previous and next activity: side by side from tablets up, the next one
+     always on the right */
+  .game-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .game-nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .game-nav-next {
+      grid-column: 2;
+      text-align: right;
+    }
+  }
+
+  .game-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.9rem 1.15rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .game-nav-link:hover {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .game-nav-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .game-nav-dir {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .game-nav-title {
+    font-weight: 800;
+    line-height: 1.35;
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .game-print-btn,
+    .game-nav-link {
+      transition: none;
+    }
+  }
+
+  /* High contrast modes: the sketch is light lines made for a dark
+     background, so it keeps its own colours on a dark panel */
+  @media (forced-colors: active) {
+    .game-art {
+      forced-color-adjust: none;
+      background: #2d2d2d;
+      border-radius: 12px;
+    }
+  }
+
+  /* --- Print ---
+     One activity per sheet (A4 or US Letter), black on white: the print
+     header, the sketch in dark lines, the text in one column, the source and
+     the credit with the addresses written out. No page size: each printer
+     uses its own paper. */
+  @media print {
+    @page {
+      margin: 14mm 15mm 15mm;
+    }
+
+    :global(html),
+    :global(body) {
+      background: #fff !important;
+      color: #111 !important;
+    }
+
+    /* Site header, menus, the support button and dialog, the footer, and the
+       parts of the page that only make sense on screen */
+    :global(body > header),
+    :global(body > footer),
+    :global(.skip-link),
+    :global(.support-overlay),
+    :global(#ai-translation-toast),
+    :global(.page-header),
+    .game-back,
+    .game-art,
+    .game-print-btn,
+    .game-nav {
+      display: none !important;
+    }
+
+    :global(main),
+    :global(.resource-page) {
+      min-height: 0 !important;
+      padding: 0 !important;
+    }
+
+    :global(.resource-container) {
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* On the family page: each activity on a sheet of its own */
+    .game--print {
+      break-before: page;
+    }
+
+    .game--print:first-child {
+      break-before: auto;
+    }
+
+    .print-only {
+      display: block;
+    }
+
+    .game-print-header {
+      margin: 0 0 5mm;
+      padding-bottom: 2mm;
+      border-bottom: 1.5pt solid #f7931a;
+      font-size: 10pt;
+      line-height: 1.4;
+      color: #444;
+    }
+
+    .game-print-header strong {
+      font-size: 12pt;
+      color: #111;
+    }
+
+    .game-art-box {
+      display: block;
+      margin: 0 0 3mm;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .game-art-print {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: 34mm;
+    }
+
+    .game-sheet-title {
+      margin: 0 0 1.5mm;
+      font-size: 18pt;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #111;
+    }
+
+    /* Pills as plain text: "Ages 7–12 · 10–15 min · Proof of Work" */
+    .pills {
+      display: block;
+      margin: 0 0 2mm;
+    }
+
+    .pill {
+      display: inline;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      font-size: 10.5pt;
+      line-height: 1.4;
+      color: #333;
+    }
+
+    .pill + .pill::before {
+      content: " · ";
+    }
+
+    .pill-age {
+      font-weight: 800;
+      color: #111;
+    }
+
+    .game-sheet-hook,
+    .game-text,
+    .game-printable,
+    .game-steps li {
+      max-width: none;
+      font-size: 11pt;
+      line-height: 1.42;
+      color: #222;
+    }
+
+    .game-sheet-hook {
+      margin: 0 0 2mm;
+    }
+
+    .game-columns {
+      display: block;
+      margin: 0;
+    }
+
+    .game-side {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .game-side .game-text {
+      font-size: 11pt;
+      line-height: 1.42;
+    }
+
+    .game-label {
+      font-size: 13pt;
+      line-height: 1.3;
+      color: #111;
+      break-after: avoid;
+    }
+
+    /* Run-in labels, as one paragraph: "Det skal I bruge: Papir og
+       farveblyanter." The line height goes on the box around them: the
+       lines of inline text are never shorter than their box's own. */
+    .run-in {
+      font-size: 11pt;
+      line-height: 1.42;
+    }
+
+    .run-in > * {
+      display: inline;
+    }
+
+    .run-in > .game-label {
+      font-size: 11pt;
+      font-weight: 800;
+    }
+
+    .run-in > .game-label::after {
+      content: ": ";
+    }
+
+    .game-part,
+    .game-main .game-part + .game-part {
+      margin: 0 0 1.5mm;
+    }
+
+    .game-label-steps {
+      margin: 2.5mm 0 1mm;
+    }
+
+    /* "Udskriv et færdigt kodehjul: enogtyve.org/da/faellesskab/familie/kodehjul/" */
+    .game-printable {
+      margin: 0 0 1.5mm;
+    }
+
+    .game-printable a {
+      display: inline;
+      padding: 0;
+      color: #111;
+      text-decoration: none;
+    }
+
+    .game-printable a span[aria-hidden] {
+      display: none;
+    }
+
+    .game-printable a::after {
+      content: ": " attr(data-print-url);
+      font-weight: 400;
+    }
+
+    /* The numbers in outlined circles: backgrounds often don't print */
+    .game-steps {
+      margin: 0 0 2mm;
+    }
+
+    .game-steps li {
+      margin-bottom: 1.2mm;
+      padding-left: 8mm;
+      break-inside: avoid;
+    }
+
+    .game-steps li::before {
+      top: 0.3mm;
+      width: 5.4mm;
+      height: 5.4mm;
+      border: 1pt solid #111;
+      background: none;
+      font-size: 9.5pt;
+      color: #111;
+    }
+
+    .game-source {
+      margin: 3mm 0 0;
+      padding-top: 1.5mm;
+      border-top: 1pt dashed #999;
+    }
+  }
+</style>

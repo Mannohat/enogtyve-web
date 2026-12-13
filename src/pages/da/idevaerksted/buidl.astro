@@ -12,6 +12,9 @@ const tools = [
     name: "Lightning Piggy",
     url: "https://www.lightningpiggy.com",
     desc: "Et projekt, hvor man kan bygge en Lightning-sparegris. Måske skal lommepenge skiftes ud med lommesats?",
+    extra: [
+      { label: "Mere til børn og familier", url: "/da/faellesskab/familie/" },
+    ],
   },
   {
     name: "Getumbrel.com",
@@ -173,8 +176,8 @@ const projects = [
                 {tool.extra.map((link) => (
                   <a
                     href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={link.url.startsWith("/") ? undefined : "_blank"}
+                    rel={link.url.startsWith("/") ? undefined : "noopener noreferrer"}
                     class="tool-extra-link"
                   >
                     {link.label} →

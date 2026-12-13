@@ -160,6 +160,13 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
                 <span class="resource-name">ENOGTYVE</span>
                 <span class="resource-desc">Det bedste sted at komme i gang — find ressourcer, og mød andre bitcoinere</span>
             </a>
+            <a href="/da/faellesskab/familie/" class="resource-card">
+                <div class="resource-logo-wrap">
+                <img src="/images/icons/kids.png" alt="Bitcoin for familien" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
+                </div>
+                <span class="resource-name">Bitcoin for familien</span>
+                <span class="resource-desc">Lege, bøger og videoer til børn og familier</span>
+            </a>
             <a href="https://www.bitcoinskolen.net?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
                 <img src="/images/logos/bitcoinskolen.png" alt="Bitcoinskolen" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
@@ -205,7 +212,7 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
                 <img src="/images/favicons/www.lightningpiggy.com.png" alt="Lightning Piggy" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Lightning Piggy</span>
-                <span class="resource-desc">Projekt med formål at lære børn at spare op i bitcoin</span>
+                <span class="resource-desc">En open source-sparegris til familien</span>
             </a>
 
             <a href="https://learnmeabitcoin.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
@@ -1305,9 +1312,10 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
             </a>
             <a href="https://www.satoshigallery.com?ref=enogtyve" class="resource-card" target="_blank" rel="noopener noreferrer">
                 <div class="resource-logo-wrap">
+                <img src="/images/logos/satoshigallery_w.svg" alt="Satoshi Gallery" class="resource-logo" loading="lazy" decoding="async" onerror="this.remove()"/>
                 </div>
                 <span class="resource-name">Satoshi Gallery</span>
-                <span class="resource-desc">Design gallery mest kendt for deres Satoshi statuer.</span>
+                <span class="resource-desc">Designgalleri, især kendt for sine Satoshi-statuer</span>
             </a>
         </div>
     </section>
@@ -2077,6 +2085,13 @@ import ResourcePageLayout from "../../../layouts/ResourcePageLayout.astro";
         }
 
         openBtn.addEventListener("click", openModal);
+
+        // Links from other pages (the family page) open the form straight away.
+        // The hash is removed, so a reload after closing the form doesn't reopen it.
+        if (location.hash === "#foreslaa" || location.hash === "#suggest") {
+            openModal();
+            history.replaceState(null, "", location.pathname + location.search);
+        }
         closeBtn.addEventListener("click", closeModal);
         lukBtn.addEventListener("click", closeModal);
         enMereBtn.addEventListener("click", function() {

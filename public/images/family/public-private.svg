@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="print" viewBox="0 0 320 140" fill="none" stroke="#f4f1ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    use{fill:#f4f1ea;stroke:#2b2830;stroke-width:2}
+    /* Loaded as public-private.svg#print (the root is the :target): dark lines for white paper */
+    #print:target use{fill:#fff;stroke:#1d1d1d}
+    #print:target [stroke="#b893ff"]{stroke:#7448d6}
+    #print:target [fill="#b893ff"]{fill:#7448d6}
+  </style>
+  <defs>
+    <!-- A paper slip, outlined in a dark tone so stacked slips stay apart (paint set on each <use>) -->
+    <rect id="s" x="-30" y="-13" width="60" height="26" rx="3"/>
+  </defs>
+
+  <!-- Symbols -->
+  <g stroke="#b893ff">
+    <!-- Open eye -->
+    <path d="M30 34c12-16 44-16 56 0-12 16-44 16-56 0z" fill="#b893ff" fill-opacity=".15"/>
+    <circle cx="58" cy="34" r="8" fill="#b893ff"/>
+    <circle cx="58" cy="34" r="3" fill="#2b2830" stroke="none"/>
+    <path d="M42 18l-3-6M58 14V8M74 18l3-6"/>
+    <!-- Padlock -->
+    <path d="M149 33v-9c0-14 22-14 22 0v9"/>
+    <rect x="141" y="32" width="38" height="27" rx="5" fill="#b893ff" fill-opacity=".25"/>
+    <path d="M160 42v7"/>
+    <circle cx="160" cy="41" r="2.5" fill="#b893ff"/>
+    <!-- Question mark -->
+    <path d="M250 22c0-14 24-14 24 0 0 10-12 9-12 21"/>
+    <circle cx="262" cy="53" r="2.5" fill="#b893ff"/>
+  </g>
+
+  <!-- Pile under the eye: shared, so a tall stack -->
+  <use href="#s" transform="translate(58 119) rotate(3)"/>
+  <use href="#s" transform="translate(56 110) rotate(-4)"/>
+  <use href="#s" transform="translate(60 101) rotate(2)"/>
+  <g transform="translate(57 92) rotate(-3)">
+    <use href="#s"/>
+    <path d="M-20-4c6-3 12 3 18 0s12-3 20 0M-20 5c8-3 16 3 24 0" stroke="#8b6ad6" stroke-width="2"/>
+  </g>
+
+  <!-- Pile under the padlock: kept, tied with a band -->
+  <use href="#s" transform="translate(160 118) rotate(-2)"/>
+  <use href="#s" transform="translate(161 109) rotate(2)"/>
+  <g transform="translate(160 100) rotate(-1)">
+    <use href="#s"/>
+    <path d="M-20-4c6-3 12 3 18 0M-20 5c8-3 16 3 24 0" stroke="#8b6ad6" stroke-width="2"/>
+  </g>
+  <path d="M174 87c1 12 0 30 1 44" stroke="#b893ff" stroke-width="5"/>
+
+  <!-- Pile under the question mark: not sure yet, a loose little heap -->
+  <use href="#s" transform="translate(258 118) rotate(-6)"/>
+  <g transform="translate(266 106) rotate(9)">
+    <use href="#s"/>
+    <path d="M-20-4c6-3 12 3 18 0M-20 5c8-3 16 3 24 0" stroke="#8b6ad6" stroke-width="2"/>
+  </g>
+</svg>

@@ -19,6 +19,9 @@ interface Props {
     /** false leaves the Umami analytics script off the page (e.g. the WiFi
      *  tool, which promises that nothing typed is sent anywhere) */
     analytics?: boolean;
+    /** The page's name in the breadcrumb, when the title has more in it for
+     *  the browser tab. Defaults to the title. */
+    crumbTitle?: string;
 }
 
 const {
@@ -31,6 +34,7 @@ const {
     lang = "da",
     searchable = true,
     analytics = true,
+    crumbTitle = title,
 } = Astro.props;
 
 // Default social-share card (1200x630), language-aware. Pages/posts may
@@ -130,6 +134,12 @@ const SECTION_CRUMBS: Record<string, { da: string; en: string; href: string }> =
     "podcasts": { da: "Podcasts", en: "Podcasts", href: "/da/podcasts" },
 };
 
+// Pages one level further down get their parent page as a crumb too, e.g.
+// Forside › Fællesskab › Bitcoin for familien › Terningeræs.
+const SUBSECTION_CRUMBS: Record<string, { da: string; en: string; href: string }> = {
+    "faellesskab/familie": { da: "Bitcoin for familien", en: "Bitcoin for families", href: "/da/faellesskab/familie" },
+};
+
 const daSegs = daTail.split("/").filter(Boolean);
 let breadcrumb = null;
 if (localeMatch && tail !== "/") {
@@ -143,7 +153,14 @@ if (localeMatch && tail !== "/") {
             url: `https://enogtyve.org${localizedHref(sec.href, lang)}`,
         });
     }
-    crumbs.push({ name: title, url: canonicalURL });
+    const sub = SUBSECTION_CRUMBS[daSegs.slice(0, 2).join("/")];
+    if (sub && daSegs.length > 2) {
+        crumbs.push({
+            name: sub[lang],
+            url: `https://enogtyve.org${localizedHref(sub.href, lang)}`,
+        });
+    }
+    crumbs.push({ name: crumbTitle, url: canonicalURL });
     breadcrumb = {
         "@type": "BreadcrumbList",
         "itemListElement": crumbs.map((c, i) => ({

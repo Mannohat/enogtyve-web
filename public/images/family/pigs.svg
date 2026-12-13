@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="print" viewBox="0 0 320 140" fill="none" stroke="#f4f1ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    /* Loaded as pigs.svg#print (the root is the :target): dark lines for white paper */
+    #print:target{stroke:#1d1d1d}
+    #print:target [fill="#f4f1ea"]{fill:#1d1d1d}
+    #print:target [stroke="#ff78ba"]{stroke:#d6337f}
+    #print:target [fill="#ff78ba"]{fill:#d6337f}
+  </style>
+  <!-- Wind: a small cloud puff and three gusts blowing to the right -->
+  <g stroke="#ff78ba">
+    <path d="M13 46c-7 0-8-9-2-11 0-8 10-10 14-5 3-7 15-6 16 2 7-1 10 8 4 13z" fill="#ff78ba" fill-opacity=".18"/>
+    <path d="M10 64c18-4 36-4 50 0 10 3 10 14 1 14-6 0-7-8-1-9"/>
+    <path d="M6 85c18-3 38-2 62 2"/>
+    <path d="M14 103c14-3 28-2 40 2 8 3 7 12 0 11-5-1-5-7 0-7"/>
+  </g>
+  <!-- Ground -->
+  <path d="M76 123c44-2 94 2 138-1s76-1 98 1" stroke-width="2.5"/>
+  <path d="M148 123l-2-6m2 6l3-6M226 123l-2-5m2 5l3-6" stroke-width="2"/>
+
+  <!-- House 1: straw -->
+  <path d="M79 80c11-16 22-34 32-47 10 13 21 31 32 47-6-3-11 1-11 1s-5-4-10 0c-6-4-11 0-11 0s-5-4-11 0c-5-4-10 0-10 0s-5-4-11-1z" fill="#f4f1ea" fill-opacity=".08"/>
+  <path d="M104 48l-4 14M111 42v18M118 48l4 14M96 66l-3 8M111 65v9M126 66l3 8" stroke-width="2" opacity=".75"/>
+  <path d="M86 81c-1 14 0 29-1 42M137 81c1 14 0 29 1 42"/>
+  <path d="M93 87v17M130 87v17M93 110v11M130 110v11" stroke-width="2" opacity=".75"/>
+  <path d="M102 123v-17c0-9 18-9 18 0v17z" fill="#ff78ba"/>
+  <path d="M141 41l7-3M146 51l8-1M136 30l6-4" stroke-width="2" opacity=".8"/>
+
+  <!-- House 2: sticks -->
+  <path d="M155 81l34-39 34 39z" fill="#f4f1ea" fill-opacity=".08" stroke="none"/>
+  <path d="M151 82l43-46M227 82l-43-46"/>
+  <path d="M163 69l52 1M175 56l28 1" stroke-width="2.5"/>
+  <path d="M160 83l-1 40M167 82l1 41M174 83v40M181 82l-1 41M188 83l1 40M195 82v41M202 83l-1 40M209 82l1 41M216 83v40" stroke-width="2.5"/>
+  <path d="M156 93l65-1M156 113l65 1" stroke-width="2"/>
+  <rect x="181" y="101" width="16" height="22" rx="2" fill="#ff78ba"/>
+
+  <!-- House 3: bricks -->
+  <path d="M285 58V44h9v24"/>
+  <path d="M231 80l37-40 37 40z" fill="#f4f1ea" fill-opacity=".08"/>
+  <circle cx="268" cy="64" r="6" fill="#ff78ba"/>
+  <path d="M238 79l60-1 1 45h-62z"/>
+  <path d="M238 89h60M238 100h60M238 111h60M250 79v10M266 78v11M282 79v10M244 89v11M258 89v11M274 89v11M290 89v11M250 100v11M286 100v11M244 111v12M292 111v12" stroke-width="2" opacity=".7"/>
+  <rect x="260" y="99" width="16" height="24" rx="2" fill="#ff78ba"/>
+  <path d="M290 37c5-4 9 0 14-4 3-2 7-1 8 1" stroke-width="2.5" opacity=".7"/>
+</svg>

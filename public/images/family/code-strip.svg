@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="print" viewBox="0 0 320 140" fill="none" stroke="#f4f1ea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<style>
+/* Plays once in 5 s and stops in the shifted, lit state: the bottom strip slides three squares
+   left, then A-D, B-E, C-F light up one by one. Without animation (or with reduced motion) the
+   shifted, lit state shows. Loaded as name.svg#print (the root is the :target) it shows that
+   state in dark lines for white paper. The bottom strip runs A-M, so after the slide H sits over
+   K, I over L and J over M (HEJ -> KHM, HI -> KL). */
+text{font:700 16px ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#f4f1ea;stroke:none;text-anchor:middle}
+.s{transform:translateX(-90px);animation:sl 5s ease-in-out 1 forwards}
+.h1{animation:h1 5s ease 1 forwards}
+.h2{animation:h2 5s ease 1 forwards}
+.h3{animation:h3 5s ease 1 forwards}
+@keyframes sl{0%,10%{transform:translateX(0)}38%,100%{transform:translateX(-90px)}}
+@keyframes h1{0%,44%{opacity:0}50%,100%{opacity:1}}
+@keyframes h2{0%,61%{opacity:0}67%,100%{opacity:1}}
+@keyframes h3{0%,78%{opacity:0}84%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#print:target *{animation:none}
+#print:target{stroke:#1d1d1d}
+#print:target text{fill:#1d1d1d}
+#print:target [stroke="#5ab8ff"]{stroke:#1f72c4}
+#print:target [fill="#5ab8ff"]{fill:#1f72c4}
+</style>
+<defs><clipPath id="c"><rect x="10" y="80" width="300" height="44"/></clipPath></defs>
+<g transform="rotate(-1.5 25 39)"><rect x="12" y="26" width="26" height="26" rx="5"/><rect class="h1" x="12" y="26" width="26" height="26" rx="5" fill="#5ab8ff" fill-opacity=".35" stroke="#5ab8ff" stroke-width="3"/><text x="25" y="44.8">A</text></g><g transform="rotate(1 55 39)"><rect x="42" y="26" width="26" height="26" rx="5"/><rect class="h2" x="42" y="26" width="26" height="26" rx="5" fill="#5ab8ff" fill-opacity=".35" stroke="#5ab8ff" stroke-width="3"/><text x="55" y="44.8">B</text></g><g transform="rotate(-0.5 85 39)"><rect x="72" y="26" width="26" height="26" rx="5"/><rect class="h3" x="72" y="26" width="26" height="26" rx="5" fill="#5ab8ff" fill-opacity=".35" stroke="#5ab8ff" stroke-width="3"/><text x="85" y="44.8">C</text></g><g transform="rotate(1.5 115 39)"><rect x="102" y="26" width="26" height="26" rx="5"/><text x="115" y="44.8">D</text></g><g transform="rotate(-1 145 39)"><rect x="132" y="26" width="26" height="26" rx="5"/><text x="145" y="44.8">E</text></g><g transform="rotate(0.5 175 39)"><rect x="162" y="26" width="26" height="26" rx="5"/><text x="175" y="44.8">F</text></g><g transform="rotate(-1.5 205 39)"><rect x="192" y="26" width="26" height="26" rx="5"/><text x="205" y="44.8">G</text></g><g transform="rotate(1 235 39)"><rect x="222" y="26" width="26" height="26" rx="5"/><text x="235" y="44.8">H</text></g><g transform="rotate(-0.5 265 39)"><rect x="252" y="26" width="26" height="26" rx="5"/><text x="265" y="44.8">I</text></g><g transform="rotate(1.5 295 39)"><rect x="282" y="26" width="26" height="26" rx="5"/><text x="295" y="44.8">J</text></g>
+<g stroke="#5ab8ff" stroke-width="3"><path class="h1" d="M25 59v20m-6-6l6 7 6-7"/><path class="h2" d="M55 59v20m-6-6l6 7 6-7"/><path class="h3" d="M85 59v20m-6-6l6 7 6-7"/></g>
+<g clip-path="url(#c)"><g class="s"><g transform="rotate(-1.5 25 101)"><rect x="12" y="88" width="26" height="26" rx="5"/><text x="25" y="106.8">A</text></g><g transform="rotate(1 55 101)"><rect x="42" y="88" width="26" height="26" rx="5"/><text x="55" y="106.8">B</text></g><g transform="rotate(-0.5 85 101)"><rect x="72" y="88" width="26" height="26" rx="5"/><text x="85" y="106.8">C</text></g><g transform="rotate(1.5 115 101)"><rect x="102" y="88" width="26" height="26" rx="5"/><rect class="h1" x="102" y="88" width="26" height="26" rx="5" fill="#5ab8ff" fill-opacity=".35" stroke="#5ab8ff" stroke-width="3"/><text x="115" y="106.8">D</text></g><g transform="rotate(-1 145 101)"><rect x="132" y="88" width="26" height="26" rx="5"/><rect class="h2" x="132" y="88" width="26" height="26" rx="5" fill="#5ab8ff" fill-opacity=".35" stroke="#5ab8ff" stroke-width="3"/><text x="145" y="106.8">E</text></g><g transform="rotate(0.5 175 101)"><rect x="162" y="88" width="26" height="26" rx="5"/><rect class="h3" x="162" y="88" width="26" height="26" rx="5" fill="#5ab8ff" fill-opacity=".35" stroke="#5ab8ff" stroke-width="3"/><text x="175" y="106.8">F</text></g><g transform="rotate(-1.5 205 101)"><rect x="192" y="88" width="26" height="26" rx="5"/><text x="205" y="106.8">G</text></g><g transform="rotate(1 235 101)"><rect x="222" y="88" width="26" height="26" rx="5"/><text x="235" y="106.8">H</text></g><g transform="rotate(-0.5 265 101)"><rect x="252" y="88" width="26" height="26" rx="5"/><text x="265" y="106.8">I</text></g><g transform="rotate(1.5 295 101)"><rect x="282" y="88" width="26" height="26" rx="5"/><text x="295" y="106.8">J</text></g><g transform="rotate(-1 325 101)"><rect x="312" y="88" width="26" height="26" rx="5"/><text x="325" y="106.8">K</text></g><g transform="rotate(0.5 355 101)"><rect x="342" y="88" width="26" height="26" rx="5"/><text x="355" y="106.8">L</text></g><g transform="rotate(-1 385 101)"><rect x="372" y="88" width="26" height="26" rx="5"/><text x="385" y="106.8">M</text></g></g></g>
+</svg>

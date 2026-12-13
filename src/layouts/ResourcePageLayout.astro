@@ -3,15 +3,18 @@ import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   title: string;
+  /** For the browser tab and link previews, when the h1 alone says too little
+   *  out of context. Defaults to the title. */
+  headTitle?: string;
   description?: string;
   ogImage?: string;
   lang?: 'da' | 'en';
 }
 
-const { title, description, ogImage, lang = 'da' } = Astro.props;
+const { title, headTitle = title, description, ogImage, lang = 'da' } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} ogImage={ogImage} lang={lang}>
+<BaseLayout title={headTitle} crumbTitle={title} description={description} ogImage={ogImage} lang={lang}>
   <div class="resource-page">
     <div class="resource-container">
       <header class="page-header">

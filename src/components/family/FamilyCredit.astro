@@ -1,0 +1,109 @@
+---
+// CC BY-SA 4.0 credit for the adapted home activities. Without a lesson it
+// speaks of all the activities (under the cards on the family page); with one
+// it speaks of that activity and names its number in Bitcoin for Juniors (each
+// activity's page and printed sheet). Either way it names the activities only,
+// so the answers for parents (our own text) are not covered by it. On paper
+// the addresses are written out underneath.
+import { printUrl } from "./print-url";
+
+interface Props {
+  lang: "da" | "en";
+  /** The activity's number in Bitcoin for Juniors, e.g. "2.4" */
+  lesson?: string;
+}
+
+const { lang, lesson } = Astro.props;
+
+// The same URLs as the Bitcoin for Juniors card in family-resources.ts
+const juniorsGuide = `https://curriculum.myfirstbitcoin.org/programs/bitcoin-for-juniors/${lang}/educator-guide/?ref=enogtyve`;
+const licenceDeed = `https://creativecommons.org/licenses/by-sa/4.0/deed.${lang}`;
+---
+
+{
+  lang === "da" ? (
+    <p class="family-credit">
+      {lesson ? `Legen bygger på aktivitet ${lesson} i` : "Legene bygger på"}{" "}
+      <a href={juniorsGuide} target="_blank" rel="noopener noreferrer">Bitcoin for Juniors</a> (©&nbsp;<a
+        href="https://myfirstbitcoin.org"
+        target="_blank"
+        rel="noopener noreferrer">My First Bitcoin</a>), der er udgivet under licensen{" "}
+      <a href={licenceDeed} target="_blank" rel="noopener noreferrer" class="nowrap">CC BY-SA 4.0</a>.{" "}
+      {lesson ? "Vi har forkortet den, skrevet den om" : "Vi har forkortet dem, skrevet dem om"} til brug derhjemme og
+      tilføjet egne idéer. Vores udgave af {lesson ? "legen" : "legene"} må også deles og bruges videre under{" "}
+      <span class="nowrap">CC BY-SA 4.0</span>.
+      <span class="print-urls" data-pagefind-ignore>
+        <span>Bitcoin for Juniors: {printUrl(juniorsGuide)}</span>
+        <span>CC BY-SA 4.0: {printUrl(licenceDeed)}</span>
+      </span>
+    </p>
+  ) : (
+    <p class="family-credit">
+      {lesson ? `Adapted from activity ${lesson} in` : "These activities are adapted from"}{" "}
+      <a href={juniorsGuide} target="_blank" rel="noopener noreferrer">Bitcoin for Juniors</a> (©&nbsp;<a
+        href="https://myfirstbitcoin.org"
+        target="_blank"
+        rel="noopener noreferrer">My First Bitcoin</a>), published under the{" "}
+      <a href={licenceDeed} target="_blank" rel="noopener noreferrer"><span class="nowrap">CC BY-SA 4.0</span> license</a>.{" "}
+      {lesson ? "We've shortened it, rewritten it" : "We've shortened them, rewritten them"} for use at home and added
+      ideas of our own. Our version of {lesson ? "this activity" : "the activities"} may also be shared and reused
+      under <span class="nowrap">CC BY-SA 4.0</span>.
+      <span class="print-urls" data-pagefind-ignore>
+        <span>Bitcoin for Juniors: {printUrl(juniorsGuide)}</span>
+        <span>CC BY-SA 4.0: {printUrl(licenceDeed)}</span>
+      </span>
+    </p>
+  )
+}
+
+<style>
+  /* No outer margin: the page around it sets the spacing */
+  .family-credit {
+    max-width: 60ch;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .family-credit a,
+  .family-credit a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Keeps the licence name on one line, on screen and in print */
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  /* Only on paper */
+  .print-urls {
+    display: none;
+  }
+
+  @media print {
+    .family-credit {
+      max-width: none;
+      font-size: 8.5pt;
+      line-height: 1.45;
+      color: #333;
+      break-inside: avoid;
+    }
+
+    .family-credit a {
+      color: #111;
+      text-decoration: none;
+    }
+
+    .print-urls,
+    .print-urls span {
+      display: block;
+    }
+
+    .print-urls {
+      margin-top: 1mm;
+    }
+  }
+</style>

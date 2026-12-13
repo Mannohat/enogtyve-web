@@ -1,7 +1,15 @@
 ---
 // Body of the "Bitcoin for families" page, shared by the Danish and English
-// routes so both always list the same resources (src/data/family-resources.ts).
+// routes so both always list the same home activities
+// (src/data/family-activities.ts), answers for parents
+// (src/data/family-questions.ts) and resources (src/data/family-resources.ts).
+// Each activity card links to the activity's own page (FamilyGame.astro).
 import { familyResources } from "../../data/family-resources";
+import { activityPath, familyActivities } from "../../data/family-activities";
+import { familyQuestions } from "../../data/family-questions";
+import FamilyCredit from "./FamilyCredit.astro";
+import FamilyGame from "./FamilyGame.astro";
+import { printUrl } from "./print-url";
 
 interface Props {
   lang: "da" | "en";
@@ -14,27 +22,129 @@ const t = {
     introTitle: "Lær, leg og byg sammen",
     intro: [
       "Børn forstår ofte mere, end vi tror. En sparegris, der viser sats, en godnathistorie om, hvordan bitcoin blev til, eller et kodehjul til hemmelige beskeder kan være det, der vækker nysgerrigheden. Så kommer snakken ofte af sig selv: om penge og værdi, om at spare op, om privatliv og om, hvordan bitcoin virker.",
-      "Her har vi samlet ressourcer til børn i forskellige aldre. Det meste er på engelsk, så de yngste får mest ud af det sammen med en voksen. Undervisningsforløbet Bitcoin for Juniors findes også på dansk, og Lightning Piggys skærmtekster kan vises på dansk.",
+      "Først finder du lege, I kan lave sammen derhjemme. Derefter kommer korte svar på de spørgsmål, børn tit stiller, og til sidst bøger, videoer, en sparegris og andre ressourcer til børn i forskellige aldre.",
     ],
+    // Jump links at the end of the hero. No numbers in them, so adding or
+    // removing an answer or a resource never means editing them.
+    jumpQuestions: "Har dit barn spurgt om bitcoin? Her er nogle korte svar",
+    jumpResources: "Leder du efter bøger, videoer eller en sparegris?",
+    // Language-specific anchors, the same pattern as #foreslaa / #suggest
+    activitiesId: "derhjemme",
+    activitiesTitle: "Prøv det derhjemme",
+    activitiesIntro: [
+      "Legene her bygger på det gratis undervisningsforløb Bitcoin for Juniors fra My First Bitcoin. Forløbet er skrevet til skoleklasser og klubber, men flere af legene i det virker lige så godt ved køkkenbordet. Derfor har vi skrevet nogle af dem om til korte hjemmeudgaver på 10–30 minutter. I skal kun bruge papir, blyanter og ting, I allerede har, og der er hverken rigtige penge, apps eller skærme med.",
+      "Du behøver ikke vide noget om bitcoin på forhånd, og der er ingen facitliste. Lad dit barn tænke selv, være uenig og skifte mening undervejs, og bed det gerne forklare legen for dig bagefter. Kan du ikke svare på et spørgsmål, er ”Det ved jeg ikke, lad os finde ud af det sammen” et rigtig godt svar.",
+    ],
+    materials: "Det skal I bruge:",
+    // At the bottom of each card; the whole card links to the activity
+    seeActivity: "Se legen",
+    printAll: "Udskriv alle legene",
+    questionsId: "spoergsmaal",
+    questionsTitle: "Når dit barn spørger om bitcoin",
+    questionsIntro: "Du behøver ikke at have styr på det hele. Her er korte, ærlige svar, som du kan give videre med dine egne ord. Spørg gerne tilbage: ”Hvad tror du selv?”",
+    // For the grown-ups, under the answers: the site's own pages about bitcoin
+    // and money, the Telegram group for questions, and the word list as a
+    // small extra
+    learnTitle: "Vil du selv blive klogere på bitcoin?",
+    learnIntro: "Her er nogle gode steder at begynde:",
+    learnLinks: [
+      {
+        text: "Hvad er bitcoin, og hvorfor blev det skabt?",
+        href: "/da/blog/hvad-er-bitcoin/",
+        about: "Hvorfor bitcoin blev til, og hvordan det grundlæggende virker.",
+      },
+      {
+        text: "Penges historie",
+        href: "/da/blog/penges-historie/",
+        about: "Fra byttehandel over guld til nutidens penge og bitcoin. God baggrund for legen ”Opfind penge til øen”.",
+      },
+      {
+        text: "Bitcoin-myter og fakta",
+        href: "/da/velkommen/fud-facts/",
+        about: "Svar med kilder på det, man tit hører: at bitcoin er en boble, bruger for meget strøm eller mest bruges af kriminelle.",
+      },
+      {
+        text: "Spørg os i Telegram-gruppen",
+        href: "https://chat.enogtyve.org",
+        about: "Intet spørgsmål er for simpelt, og hjælpen er gratis.",
+        external: true,
+      },
+    ],
+    glossaryLead: "Møder du et ord, du ikke kender, kan du slå det op under",
+    glossary: "Begreber & ord",
+    glossaryHref: "/da/kom-igang/begreber-ord/",
+    resourcesId: "ressourcer",
     gridTitle: "Ressourcer til børn og familier",
+    resourcesIntro: "Det meste her er på engelsk, så de yngste får mest ud af det sammen med en voksen. Bitcoin for Juniors, som legene ovenfor bygger på, findes også på dansk, ligesom Lightning Piggys skærmtekster.",
     languages: () => "Sprog",
     noteTitle: "Godt at vide",
     note: "Ressourcerne er lavet af andre end ENOGTYVE, og nogle af dem koster penge. Kig dem gerne selv igennem, før du viser dem til dine børn.",
-    cta: "Kender du en god ressource til børn og familier? Skriv til os i chatten →",
-    backToTop: "↑ Tilbage til toppen",
+    cta: "Kender du en god ressource til børn og familier? Foreslå den på bogmærkesiden",
+    ctaHref: "/da/faellesskab/bookmarks/#foreslaa",
+    backToTop: "Tilbage til toppen",
+    // Only on paper, at the top of the answers (each activity has its own)
+    printTitle: "Bitcoin for familien",
+    printAddress: "enogtyve.org/da/faellesskab/familie/",
   },
   en: {
     introTitle: "Learn, play and build together",
     intro: [
-      "Kids often understand more than we think. A piggy bank that shows sats, a bedtime story about how bitcoin began or a cipher wheel for secret messages can be what sparks their curiosity. Then the conversation often comes by itself: about money and value, saving, privacy and how bitcoin works.",
-      "Here we've collected resources for kids of different ages. All of them are in English, some also in other languages, and the youngest get the most out of them together with a grown-up.",
+      "Kids often understand more than we think. A piggy bank that shows sats, a bedtime story about how bitcoin began or a code wheel for secret messages can be what sparks their curiosity. Then the conversation often comes by itself: about money and value, saving, privacy and how bitcoin works.",
+      "First you'll find activities you can do together at home. Then come short answers to questions kids often ask, and finally books, videos, a piggy bank and other resources for kids of different ages.",
     ],
+    jumpQuestions: "Has your child asked about bitcoin? Here are some short answers",
+    jumpResources: "Looking for books, videos or a piggy bank?",
+    activitiesId: "at-home",
+    activitiesTitle: "Try it at home",
+    activitiesIntro: [
+      "These activities build on Bitcoin for Juniors, a free set of lesson plans from My First Bitcoin. It's written for classrooms and clubs, but several of its activities work just as well at the kitchen table, so we've rewritten some of them as short home versions that take 10–30 minutes. All you need is paper, pencils and things you already have, and there's no real money, no apps and no screens.",
+      "You don't need to know anything about bitcoin beforehand, and there's no answer key. Let your child think for themselves, disagree and change their mind along the way, and ask them to explain the activity to you afterward. If you can't answer a question, “I don't know, let's find out together” is a really good answer.",
+    ],
+    materials: "What you need:",
+    seeActivity: "See the activity",
+    printAll: "Print all activities",
+    questionsId: "questions",
+    questionsTitle: "When your child asks about bitcoin",
+    questionsIntro: "You don't need to know it all. Here are short, honest answers you can put in your own words. And feel free to ask back: “What do you think?”",
+    learnTitle: "Want to learn more about bitcoin yourself?",
+    learnIntro: "Here are some good places to start:",
+    learnLinks: [
+      {
+        text: "What is bitcoin, and why was it created?",
+        href: "/en/blog/what-is-bitcoin/",
+        about: "Why bitcoin came about and the basics of how it works.",
+      },
+      {
+        text: "The history of money",
+        href: "/en/blog/the-history-of-money/",
+        about: "From barter and gold to today's money and bitcoin. Good background for the “Invent money for the island” activity.",
+      },
+      {
+        text: "Bitcoin myths and facts",
+        href: "/en/welcome/fud-facts/",
+        about: "Answers with sources to things people often say: that bitcoin is a bubble, uses too much energy or is mostly used by criminals.",
+      },
+      {
+        text: "Ask us in the Telegram group",
+        href: "https://chat.enogtyve.org",
+        about: "No question is too basic, and the help is free.",
+        external: true,
+      },
+    ],
+    glossaryLead: "Come across a word you don't know? Look it up in",
+    glossary: "Terms & words",
+    glossaryHref: "/en/get-started/terms-and-words/",
+    resourcesId: "resources",
     gridTitle: "Resources for kids and families",
+    resourcesIntro: "All of these resources are in English, some also in other languages, and the youngest get the most out of them together with a grown-up. Bitcoin for Juniors, which the activities above build on, is also available in Danish, and so are Lightning Piggy's display texts.",
     languages: (list: string) => (list.includes(",") ? "Languages" : "Language"),
     noteTitle: "Good to know",
     note: "These resources are made by others, not ENOGTYVE, and some of them cost money. Have a look through them yourself before you share them with your kids.",
-    cta: "Know a good resource for kids and families? Tell us in the chat →",
-    backToTop: "↑ Back to top",
+    cta: "Know a good resource for kids and families? Suggest it on the bookmarks page",
+    ctaHref: "/en/community/bookmarks/#suggest",
+    backToTop: "Back to top",
+    printTitle: "Bitcoin for families",
+    printAddress: "enogtyve.org/en/community/family/",
   },
 }[lang];
 
@@ -47,6 +157,14 @@ const href = (url: string | { da: string; en: string }) => (typeof url === "stri
   <div class="hero-text">
     <h2>{t.introTitle}</h2>
     {t.intro.map((p) => <p>{p}</p>)}
+    <ul class="jump-links">
+      <li>
+        <a href={`#${t.questionsId}`} class="jump-link">{t.jumpQuestions} <span aria-hidden="true">↓</span></a>
+      </li>
+      <li>
+        <a href={`#${t.resourcesId}`} class="jump-link">{t.jumpResources} <span aria-hidden="true">↓</span></a>
+      </li>
+    </ul>
   </div>
   <picture class="hero-kids">
     <source srcset="/images/icons/kids.avif" type="image/avif" />
@@ -54,8 +172,138 @@ const href = (url: string | { da: string; en: string }) => (typeof url === "stri
   </picture>
 </section>
 
-<section class="family-section">
-  <h2 class="squiggle-title">{t.gridTitle}</h2>
+<section class="family-activities" id={t.activitiesId} aria-labelledby="activities-title">
+  <h2 class="squiggle-title" id="activities-title">{t.activitiesTitle}</h2>
+  <div class="section-intro">
+    {t.activitiesIntro.map((p) => <p>{p}</p>)}
+  </div>
+  {/* Prints the six activities in full, each on a sheet of its own, without
+      the answers below (see .games-print). Hidden until the script below
+      shows it, so it never appears without JavaScript. Kept out of the site
+      search: a control, not content. */}
+  <button type="button" class="print-all-btn" hidden data-pagefind-ignore>{t.printAll}</button>
+  {/* Cards the same height in each row. Each card is one link: the title,
+      stretched over the whole card, like the resource cards below. */}
+  <div class="activity-grid">
+    {
+      familyActivities.map((a) => (
+        <article class="activity-card" style={`--accent: ${a.accent}`}>
+          <h3 class="activity-title">
+            <a href={activityPath(a, lang)} class="activity-link">
+              {a.title[lang]}
+            </a>
+          </h3>
+          {/* After the title in the source, so screen readers meet the title
+              first; order: -1 keeps the sketch on top of the card */}
+          <img
+            class="activity-art"
+            src={a.image.src}
+            alt={a.image.alt[lang]}
+            width="320"
+            height="140"
+            loading="lazy"
+            decoding="async"
+            data-replay={a.image.animated ? "" : undefined}
+          />
+          <ul class="pills">
+            <li class="pill pill-age">{a.age[lang]}</li>
+            <li class="pill">{a.time[lang]}</li>
+            <li class="pill">{a.theme[lang]}</li>
+          </ul>
+          <p class="activity-hook">{a.hook[lang]}</p>
+          <p class="activity-materials">
+            <strong>{t.materials}</strong> {a.materials[lang]}
+          </p>
+          {/* What the card leads to. Screen readers already hear the link (the
+              title), so they skip it, and so does the site search. */}
+          <span class="activity-cue" aria-hidden="true" data-pagefind-ignore>
+            {t.seeActivity} <span class="activity-cue-arrow">→</span>
+          </span>
+        </article>
+      ))
+    }
+  </div>
+  <FamilyCredit lang={lang} />
+</section>
+
+{/* Only on paper: the six activities in full, the same sheets as their own
+    pages print. "Udskriv alle legene" prints these alone; Ctrl+P prints them
+    and then the answers. Hidden on screen, so screen readers never meet it
+    there; on paper and in a saved PDF it reads as normal text. Kept out of the
+    site search and Google's snippets: each activity's own page is the one to
+    find. */}
+<div class="games-print" data-pagefind-ignore data-nosnippet>
+  {familyActivities.map((a) => <FamilyGame activity={a} lang={lang} variant="print" />)}
+</div>
+
+<section class="family-questions" id={t.questionsId} aria-labelledby="questions-title">
+  {/* Only on paper, at the top of the answers' sheet: the site header is
+      hidden in print, so this says where the sheet comes from */}
+  <p class="print-header" data-pagefind-ignore>
+    <strong>{t.printTitle}</strong> — {t.printAddress}
+  </p>
+  <h2 class="squiggle-title" id="questions-title">{t.questionsTitle}</h2>
+  <div class="section-intro">
+    <p>{t.questionsIntro}</p>
+  </div>
+  <div class="question-list">
+    {
+      familyQuestions.map((item) => (
+        <details class="question">
+          <summary>
+            <span>{item.q[lang]}</span>
+          </summary>
+          <div class="question-body">
+            <p>{item.a[lang]}</p>
+            {item.link && (
+              <p class="question-link">
+                {/* No space between the text, the arrow and </a>, so on paper
+                    the address follows the text directly */}
+                <a
+                  href={item.link.href[lang]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-print-url={printUrl(item.link.href[lang])}
+                >{item.link.text[lang]}<span aria-hidden="true"> →</span></a>
+              </p>
+            )}
+          </div>
+        </details>
+      ))
+    }
+  </div>
+  {/* For the grown-ups: where the rest of the site explains bitcoin and
+      money. Not on paper, where the links would be no use. */}
+  <div class="learn-more">
+    <h3 class="learn-title">{t.learnTitle}</h3>
+    <p class="learn-intro">{t.learnIntro}</p>
+    <ul class="learn-list" role="list">
+      {
+        t.learnLinks.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              target={l.external ? "_blank" : undefined}
+              rel={l.external ? "noopener noreferrer" : undefined}
+            >
+              {l.text}&nbsp;<span aria-hidden="true">→</span>
+            </a>
+            <span class="learn-about">{l.about}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="learn-glossary">
+      {t.glossaryLead} <a href={t.glossaryHref}>{t.glossary}</a>.
+    </p>
+  </div>
+</section>
+
+<section class="family-resources" id={t.resourcesId} aria-labelledby="resources-title">
+  <h2 class="squiggle-title" id="resources-title">{t.gridTitle}</h2>
+  <div class="section-intro">
+    <p>{t.resourcesIntro}</p>
+  </div>
   <div class="family-grid">
     {
       familyResources.map((r) => (
@@ -92,10 +340,71 @@ const href = (url: string | { da: string; en: string }) => (typeof url === "stri
 </div>
 
 <section class="family-cta">
-  <a href="https://chat.enogtyve.org" target="_blank" rel="noopener noreferrer" class="cta-link">{t.cta}</a>
+  <a href={t.ctaHref} class="cta-link">
+    {t.cta} <span aria-hidden="true">→</span>
+  </a>
 </section>
 
-<a href="#" class="back-to-top">{t.backToTop}</a>
+<a href="#" class="back-to-top"><span aria-hidden="true">↑</span> {t.backToTop}</a>
+
+<script>
+  // "Udskriv alle legene" / "Print all activities": prints the six activities
+  // in full (.games-print), without the answers. A print from the browser's
+  // menu or with Ctrl+P is the activities and then the answers.
+  // Closed answers print open by the details::details-content rule in the
+  // print styles below (Chrome 131, Safari 18.4, Firefox 143 and newer). Older
+  // browsers don't support it, so there the script opens them while printing.
+  import { keepInView, replayWhenSeen, restoreView, topOfScreen } from "./family-client";
+
+  const body = document.body;
+  const cssOpensToggles = CSS.supports("selector(::details-content)");
+  // A print started by the button, from the click until afterprint
+  let buttonPrint = false;
+  let buttonPrintAt = 0;
+  let openedForPrint: HTMLDetailsElement[] = [];
+
+  document.querySelectorAll<HTMLButtonElement>(".print-all-btn").forEach((button) => {
+    // Hidden in the HTML, so the button only shows when this script runs
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      keepInView(button);
+      body.classList.add("print-games");
+      buttonPrint = true;
+      buttonPrintAt = Date.now();
+      window.print();
+    });
+  });
+
+  window.addEventListener("beforeprint", () => {
+    // A print from the browser's menu or with Ctrl+P is the whole page, even
+    // right after the button printed the activities. The button's own print
+    // starts within milliseconds of the click.
+    if (Date.now() - buttonPrintAt > 2000) body.classList.remove("print-games");
+    keepInView(topOfScreen());
+    // Opening the answers on screen as well would move the page behind the
+    // print dialog, so only do it where the CSS can't
+    if (cssOpensToggles) return;
+    document.querySelectorAll<HTMLDetailsElement>(".family-questions details:not([open])").forEach((details) => {
+      details.open = true;
+      openedForPrint.push(details);
+    });
+  });
+
+  window.addEventListener("afterprint", () => {
+    openedForPrint.forEach((details) => (details.open = false));
+    openedForPrint = [];
+    restoreView();
+    if (!buttonPrint) return;
+    buttonPrint = false;
+    // Desktop browsers wait for the print dialog to close, so after more than a
+    // second the printout is done and the marker can go. Chrome on Android
+    // returns at once and lays out the printout afterward, so there the marker
+    // stays until the next print. It only changes what prints, never the screen.
+    if (Date.now() - buttonPrintAt > 1000) body.classList.remove("print-games");
+  });
+
+  replayWhenSeen(document.querySelectorAll<HTMLImageElement>(".activity-art[data-replay]"));
+</script>
 
 <style>
   /* Rounded system font where the OS has one (SF Rounded on Apple devices),
@@ -103,8 +412,16 @@ const href = (url: string | { da: string; en: string }) => (typeof url === "stri
   .family-hero h2,
   .squiggle-title,
   .family-name,
-  .family-note strong {
+  .family-note strong,
+  .activity-title,
+  .question summary {
     font-family: ui-rounded, "SF Pro Rounded", var(--font-heading);
+  }
+
+  /* Print-only parts */
+  .print-header,
+  .games-print {
+    display: none;
   }
 
   /* --- Intro --- */
@@ -143,14 +460,44 @@ const href = (url: string | { da: string; en: string }) => (typeof url === "stri
     max-width: 60ch;
   }
 
-  .family-hero p:last-child {
+  /* last-of-type: the jump links come after the paragraphs */
+  .family-hero p:last-of-type {
     margin-bottom: 0;
   }
 
+  /* No gap between the links: their own padding spaces them and makes them
+     easier to tap */
+  .jump-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Keep the colour on hover, for the same reason as .cta-link */
+  .jump-link,
+  .jump-link:hover {
+    display: inline-block;
+    padding-block: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .jump-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Floats up and back once, then rests */
   .hero-kids {
     display: block;
     width: 200px;
-    animation: float 4s ease-in-out infinite;
+    animation: float 4s ease-in-out 1;
   }
 
   .hero-kids img {
@@ -160,7 +507,7 @@ const href = (url: string | { da: string; en: string }) => (typeof url === "stri
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    0%, 100% { transform: none; }
     50% { transform: translateY(-10px) rotate(2deg); }
   }
 
@@ -331,7 +678,9 @@ const href = (url: string | { da: string; en: string }) => (typeof url === "stri
   }
 
   /* --- Note and call to action --- */
+  /* As wide as the list of answers, so its lines don't get too long */
   .family-note {
+    max-width: 48rem;
     margin: 2.5rem 0 2rem;
     padding: 1rem 1.25rem;
     border-radius: 16px;
@@ -349,6 +698,349 @@ const href = (url: string | { da: string; en: string }) => (typeof url === "stri
     margin: 0;
     font-size: 0.9rem;
     line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* --- Sections after the intro: activities, answers, resources --- */
+  .family-activities,
+  .family-questions,
+  .family-resources {
+    margin-top: 3rem;
+    /* Room above the heading when a jump link lands here */
+    scroll-margin-top: 1rem;
+  }
+
+  .section-intro {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-intro p {
+    max-width: 60ch;
+    margin: 0 0 0.75rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .section-intro p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* One column on phones, two on tablets, three on wide screens. The cards
+     in a row are the same height, with the "Se legen" bars at the bottom. */
+  .activity-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .activity-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .activity-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Unlike the resource cards: a dashed "paper" edge and no logo sticker.
+     Like them, the whole card is the link and lifts a little on hover. */
+  .activity-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem 1.15rem;
+    border-radius: 20px;
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    background: rgba(255, 255, 255, 0.05);
+    transition:
+      transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+      border-color 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .activity-card:hover,
+  .activity-card:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Comes after the title in the source, shown above it */
+  .activity-art {
+    order: -1;
+    display: block;
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+  }
+
+  .activity-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .activity-link {
+    color: #fff;
+  }
+
+  .activity-link:hover {
+    color: var(--accent);
+  }
+
+  /* The whole card is the link */
+  .activity-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+  }
+
+  .activity-link:focus-visible {
+    outline: none;
+  }
+
+  .activity-link:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .activity-hook {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(224, 224, 224, 0.85);
+  }
+
+  .activity-materials {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .activity-materials strong {
+    color: var(--accent);
+  }
+
+  /* "Se legen →" at the bottom of the card: shows where the card leads */
+  .activity-cue {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    transition: background 0.2s ease;
+  }
+
+  .activity-cue-arrow {
+    color: var(--accent);
+  }
+
+  .activity-card:hover .activity-cue,
+  .activity-card:focus-within .activity-cue {
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  /* The answers' toggles: native <details>, like fud-facts and begreber-ord */
+  .question summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .question summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The arrow is decoration: the empty alternative text after the slash
+     keeps screen readers from reading it out. The first line is for browsers
+     that don't support that syntax. */
+  .question summary::after {
+    content: "▸";
+    content: "▸" / "";
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: transform 0.3s ease;
+  }
+
+  .question[open] summary::after {
+    transform: rotate(90deg);
+  }
+
+  /* "Udskriv alle legene": a quiet outline in the page's orange, like
+     "Udskriv legen" on the activity pages. No display value here, so the
+     hidden attribute keeps working until the script removes it. */
+  .print-all-btn {
+    margin: 0 0 1.5rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--primary);
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .print-all-btn:hover {
+    background: rgba(247, 147, 26, 0.1);
+  }
+
+  .print-all-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Four short questions, closed by default */
+  .question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: 48rem;
+  }
+
+  .question {
+    border-radius: 14px;
+    border: 1px solid rgba(247, 147, 26, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+    transition: border-color 0.3s ease;
+  }
+
+  .question[open] {
+    border-color: rgba(247, 147, 26, 0.4);
+  }
+
+  .question summary {
+    padding: 0.85rem 1.15rem;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    transition: background 0.2s ease;
+  }
+
+  .question[open] summary {
+    border-radius: 14px 14px 0 0;
+  }
+
+  .question summary::after {
+    color: var(--primary);
+  }
+
+  .question summary:hover {
+    background: rgba(247, 147, 26, 0.06);
+  }
+
+  .question summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .question-body {
+    padding: 0.85rem 1.15rem 1.1rem;
+    border-top: 1px solid rgba(247, 147, 26, 0.1);
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  .question-body p {
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  .question-body .question-link {
+    margin-top: 0.6rem;
+  }
+
+  .question-link a,
+  .question-link a:hover,
+  .learn-glossary a,
+  .learn-glossary a:hover {
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* "Vil du selv blive klogere på bitcoin?": the site's own pages for the
+     grown-ups, in a quiet box under the answers */
+  .learn-more {
+    max-width: 48rem;
+    margin: 1.75rem 0 0;
+    padding: 1.1rem 1.25rem 1.2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .learn-title {
+    margin: 0 0 0.3rem;
+    font-family: ui-rounded, "SF Pro Rounded", var(--font-heading);
+    font-size: 1.1rem;
+    line-height: 1.35;
+    color: #fff;
+  }
+
+  .learn-intro,
+  .learn-glossary {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .learn-list {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0.85rem 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .learn-list li {
+    max-width: 60ch;
+  }
+
+  .learn-list a,
+  .learn-list a:hover {
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .learn-list a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .learn-about {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.6;
     color: var(--text-muted);
   }
 
@@ -402,14 +1094,199 @@ const href = (url: string | { da: string; en: string }) => (typeof url === "stri
 
     .family-card,
     .logo-sticker,
-    .cta-link {
+    .cta-link,
+    .activity-card,
+    .activity-cue,
+    .print-all-btn,
+    .question,
+    .question summary,
+    .question summary::after {
       transition: none;
     }
 
     .family-card:hover,
     .family-card:focus-within,
+    .activity-card:hover,
+    .activity-card:focus-within,
     .cta-link:hover {
       transform: none;
+    }
+  }
+
+  /* High contrast modes: the sketches are light lines made for a dark
+     background, so they keep their own colours on a dark panel */
+  @media (forced-colors: active) {
+    .activity-art {
+      forced-color-adjust: none;
+      background: #2d2d2d;
+      border-radius: 12px;
+    }
+  }
+
+  /* --- Print ---
+     The six activities print in full from .games-print, each on a sheet of
+     its own, the same sheets as their own pages (FamilyGame.astro styles
+     them). Then come the answers on a sheet of their own, with the print
+     header. "Udskriv alle legene" sets body.print-games, and then the
+     answers are left out. Black text on white throughout: with the light
+     screen colours, browsers would print pale grey or nothing. */
+  @media print {
+    /* No page size: each printer uses its own paper */
+    @page {
+      margin: 14mm 15mm 15mm;
+    }
+
+    :global(html),
+    :global(body) {
+      background: #fff !important;
+      color: #111 !important;
+    }
+
+    /* Site header, menus, the support button and dialog, the footer, and the
+       parts of this page that only make sense on screen. The activity cards
+       are left out too: .games-print has the activities in full. */
+    :global(body > header),
+    :global(body > footer),
+    :global(.skip-link),
+    :global(.support-overlay),
+    :global(#ai-translation-toast),
+    :global(.page-header),
+    .family-hero,
+    .family-activities,
+    .family-resources,
+    .family-note,
+    .family-cta,
+    .back-to-top,
+    .learn-more {
+      display: none !important;
+    }
+
+    :global(main),
+    :global(.resource-page) {
+      min-height: 0 !important;
+      padding: 0 !important;
+    }
+
+    :global(.resource-container) {
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .games-print {
+      display: block;
+    }
+
+    .print-header {
+      display: block;
+      margin: 0 0 6mm;
+      padding-bottom: 2mm;
+      border-bottom: 1.5pt solid #f7931a;
+      font-size: 10pt;
+      line-height: 1.4;
+      color: #444;
+    }
+
+    .print-header strong {
+      font-size: 12pt;
+      color: #111;
+    }
+
+    .squiggle-title {
+      margin: 0 0 3mm;
+      padding: 0;
+      background: none;
+      font-size: 17pt;
+      color: #111;
+      break-after: avoid;
+    }
+
+    .section-intro {
+      margin-bottom: 5mm;
+    }
+
+    .section-intro p {
+      max-width: none;
+      margin-bottom: 2mm;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      color: #222;
+    }
+
+    /* Answers for parents: on a sheet of their own, one for the fridge */
+    .family-questions {
+      margin: 0;
+      break-before: page;
+    }
+
+    .question-list {
+      display: block;
+      max-width: none;
+    }
+
+    .question,
+    .question[open] {
+      margin: 0 0 3mm;
+      border: 1pt solid #bbb;
+      border-radius: 6px;
+      background: none;
+      break-inside: avoid;
+    }
+
+    .question summary {
+      display: block;
+      padding: 3mm 4mm 0;
+      background: none;
+      font-size: 12pt;
+      color: #111;
+    }
+
+    .question summary::after {
+      display: none;
+    }
+
+    .question-body {
+      padding: 1.5mm 4mm 3mm;
+      border: 0;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      color: #222;
+    }
+
+    .question-body p {
+      max-width: none;
+    }
+
+    /* "Læs whitepaperet på dansk (PDF): enogtyve.org/pdf/bitcoin_dk.pdf" */
+    .question-link a {
+      color: #111;
+      text-decoration: none;
+    }
+
+    .question-link a span[aria-hidden] {
+      display: none;
+    }
+
+    .question-link a::after {
+      content: ": " attr(data-print-url);
+      font-weight: 400;
+    }
+
+    /* "Udskriv alle legene": the activities without the answers (and
+       without the empty page their page break would leave) */
+    :global(body.print-games) .family-questions {
+      display: none !important;
+    }
+  }
+
+  /* The answers print open. Browsers that support ::details-content (Chrome
+     131, Safari 18.4, Firefox 143 and newer) need nothing else; the script
+     above opens them in older browsers. On its own, because older browsers drop
+     the whole rule. */
+  @media print {
+    details::details-content {
+      content-visibility: visible;
+      display: block;
     }
   }
 </style>

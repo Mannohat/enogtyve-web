@@ -8,6 +8,8 @@
  * Keys/values are paths WITHOUT the /da or /en locale prefix.
  * Add an entry here the moment an English page is created.
  */
+import { activityTail, familyActivities } from "../data/family-activities";
+
 export const daToEn: Record<string, string> = {
   // Top level
   "/": "/",
@@ -64,6 +66,9 @@ export const daToEn: Record<string, string> = {
   "/faellesskab/bookmarks": "/community/bookmarks",
   "/faellesskab/initiativer-danmark": "/community/initiatives-denmark",
   "/faellesskab/familie": "/community/family",
+  "/faellesskab/familie/kodehjul": "/community/family/code-wheel",
+  // One page per home activity, paired from the slugs in family-activities.ts
+  ...Object.fromEntries(familyActivities.map((a) => [activityTail(a, "da"), activityTail(a, "en")])),
   "/faellesskab/mediekit": "/community/media-kit",
   "/faellesskab/playliste": "/community/playlist",
   "/faellesskab/support": "/community/support",
@@ -129,6 +134,8 @@ export const EN_LIVE = new Set<string>([
   "/community/bookmarks",
   "/community/initiatives-denmark",
   "/community/family",
+  "/community/family/code-wheel",
+  ...familyActivities.map((a) => activityTail(a, "en")),
   "/community/media-kit",
   "/community/playlist",
   "/community/support",

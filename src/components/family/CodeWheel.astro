@@ -1,0 +1,525 @@
+---
+// Printable code wheel for the "Hemmelige beskeder" / "Secret messages"
+// activity (src/data/family-activities.ts), linked from that activity's page
+// and linking back to it. Shared by
+// /da/faellesskab/familie/kodehjul/ (29 letters, A–Z Æ Ø Å) and
+// /en/community/family/code-wheel/ (26 letters, A–Z).
+//
+// The two discs are drawn from the alphabet, nothing is placed by hand: N
+// equal segments, letter i centred at i × 360/N degrees clockwise from the top,
+// dividers halfway between two letters. Both discs use the same angles, so
+// when the small disc lies on the big one, every small segment lines up with a
+// big one. Turned so the small D sits at the big A, the big disc reads as the
+// message and the small disc as the code three places on: HEJ → KHM, HI → KL.
+import { activityPath, familyActivities } from "../../data/family-activities";
+import { printUrl } from "./print-url";
+
+interface Props {
+  lang: "da" | "en";
+}
+
+const { lang } = Astro.props;
+
+// The activity this wheel belongs to: the one with something to print. Its
+// page is where the back link and the address on the sheet lead, so a new
+// slug can't leave them pointing at an old address.
+const owner = familyActivities.find((a) => a.printable);
+if (!owner) throw new Error("CodeWheel: no activity in family-activities.ts links to the code wheel");
+const ownerHref = activityPath(owner, lang);
+
+const t = {
+  da: {
+    intro: [
+      "Kodehjulet hører til legen ”Hemmelige beskeder”. Det virker som de to papirstrimler i legen, bare i en cirkel: Når I drejer den lille skive, rykker alle bogstaver lige mange pladser. Hjulet har alle 29 bogstaver i det danske alfabet, også Æ, Ø og Å.",
+      "I skal bruge en saks og en splitter. Udskriv gerne arket på lidt tykt papir, eller lim det på pap, før I klipper. Så holder hjulet længere.",
+    ],
+    print: "Udskriv kodehjulet",
+    back: "Tilbage til legen",
+    title: "Hemmelige beskeder: kodehjul",
+    steps: [
+      ["", "Klip begge skiver ud langs de stiplede linjer. Læg den lille oven på den store, og stik en splitter gennem prikkerne i midten."],
+      ["", "Drej den lille skive, så dens D står ud for A på den store. Nøglen er det antal pladser, I drejer, her er det 3."],
+      ["Skriv en besked:", "Find hvert bogstav på den store skive, og skriv bogstavet ud for det på den lille. HEJ bliver til KHM."],
+      ["Læs en besked:", "Find hvert bogstav på den lille skive, og læs bogstavet ud for det på den store. Modtageren skal kende nøglen."],
+    ],
+    big: "Stor skive",
+    small: "Lille skive (læg ovenpå)",
+    art: "To skiver til at klippe ud. Den store skive har alfabetet fra A til Å i en ring langs kanten, og den lille skive har det samme alfabet langs sin kant.",
+  },
+  en: {
+    intro: [
+      "The code wheel goes with the “Secret messages” activity. It works like the two paper strips in the activity, just in a circle: when you turn the small disc, every letter moves the same number of places. The wheel has the 26 letters of the English alphabet.",
+      "You'll need scissors and a paper fastener. If you can, print the sheet on thick paper or glue it onto cardboard before you cut. That way the wheel lasts longer.",
+    ],
+    print: "Print the code wheel",
+    back: "Back to the activity",
+    title: "Secret messages: code wheel",
+    steps: [
+      ["", "Cut out both discs along the dashed lines. Put the small disc on top of the big one and push a paper fastener through the center dots."],
+      ["", "Turn the small disc so its D sits at A on the big disc. The key is the number of places you turn it, in this case 3."],
+      ["Write a message:", "find each letter on the big disc and write down the letter next to it on the small disc. HI becomes KL."],
+      ["Read a message:", "find each letter on the small disc and read the letter next to it on the big disc. The receiver needs to know the key."],
+    ],
+    big: "Big disc",
+    small: "Small disc (goes on top)",
+    art: "Two discs to cut out. The big disc has the alphabet from A to Z in a ring around its edge, and the small disc has the same alphabet around its edge.",
+  },
+}[lang];
+
+// Bitcoin for Juniors and the licence, the same links as the credit on the
+// family page. On the sheet the addresses are written out, so they work on paper.
+const juniorsGuide = `https://curriculum.myfirstbitcoin.org/programs/bitcoin-for-juniors/${lang}/educator-guide/?ref=enogtyve`;
+const licenceDeed = `https://creativecommons.org/licenses/by-sa/4.0/deed.${lang}`;
+
+const letters = [...(lang === "da" ? "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ")];
+
+// --- Geometry, in millimetres ---
+// One SVG unit is 1 mm. In print the drawing is 186 mm wide: A4 (210 mm) minus
+// 12 mm margins on each side; US Letter is wider. The big disc sits top left,
+// the small one bottom right, so the two fit under the text on one page.
+const WIDTH = 186;
+const EDGE = 0.6; // keeps the dashed cut lines inside the drawing
+const BIG = { r: 60, ring: 13, font: 6.4 }; // radius, width of the letter ring, letter size
+// The small disc's edge lies 1 mm inside the big disc's letter ring, so on top
+// of it the small letters sit just inside the big ones and cover none of them
+const SMALL = { r: BIG.r - BIG.ring - 1, ring: 12, font: 5.8 };
+const CUT_SPACE = 8; // the shortest gap between the two cut lines, room for the scissors
+
+const bigCentre = { x: EDGE + BIG.r, y: EDGE + BIG.r };
+const smallX = WIDTH - EDGE - SMALL.r;
+const across = smallX - bigCentre.x;
+const smallCentre = {
+  x: smallX,
+  y: bigCentre.y + Math.sqrt((BIG.r + SMALL.r + CUT_SPACE) ** 2 - across ** 2),
+};
+const HEIGHT = Math.ceil((smallCentre.y + SMALL.r + EDGE) * 10) / 10;
+
+const round = (n: number) => Math.round(n * 100) / 100;
+const step = 360 / letters.length;
+
+// The point `deg` degrees clockwise from 12 o'clock, r mm from the centre
+function at(cx: number, cy: number, r: number, deg: number) {
+  const a = (deg * Math.PI) / 180;
+  return { x: round(cx + r * Math.sin(a)), y: round(cy - r * Math.cos(a)) };
+}
+
+function disc(centre: { x: number; y: number }, size: { r: number; ring: number; font: number }, label: string) {
+  const { x: cx, y: cy } = centre;
+  const inner = size.r - size.ring;
+  const middle = size.r - size.ring / 2;
+  return {
+    cx: round(cx),
+    cy: round(cy),
+    r: size.r,
+    inner,
+    font: size.font,
+    label,
+    dividers: letters.map((_, i) => ({
+      from: at(cx, cy, inner, (i + 0.5) * step),
+      to: at(cx, cy, size.r, (i + 0.5) * step),
+    })),
+    // Each letter is drawn upright at the top of the ring and turned about the
+    // centre, so it reads from the middle of the wheel in every position. The
+    // baseline sits about half a capital's height below the middle of the ring.
+    letters: letters.map((ch, i) => ({
+      ch,
+      angle: round(i * step),
+      x: round(cx),
+      y: round(cy - middle + size.font * 0.36),
+    })),
+  };
+}
+
+const discs = [disc(bigCentre, BIG, t.big), disc(smallCentre, SMALL, t.small)];
+---
+
+<div class="code-wheel">
+  <div class="wheel-intro">
+    {t.intro.map((p) => <p>{p}</p>)}
+  </div>
+
+  {/* Kept out of the site search: controls, not content */}
+  <div class="wheel-actions" data-pagefind-ignore>
+    {/* Hidden until the script below shows it, so it never appears without
+        JavaScript. Ctrl+P prints the same sheet. */}
+    <button type="button" class="wheel-print-btn" hidden>{t.print}</button>
+    <a href={ownerHref} class="back-link"><span aria-hidden="true">←</span> {t.back}</a>
+  </div>
+
+  {/* The sheet: a white page on screen, the only thing that prints. Its title
+      repeats the page's h1, which is hidden in print, so screen readers and the
+      site search skip it here. */}
+  <div class="wheel-sheet">
+    <p class="sheet-title" aria-hidden="true" data-pagefind-ignore>{t.title}</p>
+    <ol class="sheet-steps">
+      {
+        t.steps.map(([lead, text]) => (
+          <li>
+            {lead && <strong>{lead}</strong>} {text}
+          </li>
+        ))
+      }
+    </ol>
+
+    <svg
+      class="wheel-art"
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      style={`aspect-ratio: ${WIDTH} / ${HEIGHT}`}
+      role="img"
+      aria-label={t.art}
+      data-pagefind-ignore
+    >
+      {
+        discs.map((d) => (
+          <g>
+            <circle class="ring-line" cx={d.cx} cy={d.cy} r={d.inner} />
+            {d.dividers.map((l) => (
+              <line class="divider" x1={l.from.x} y1={l.from.y} x2={l.to.x} y2={l.to.y} />
+            ))}
+            {d.letters.map((l) => (
+              <text
+                class="letter"
+                x={l.x}
+                y={l.y}
+                font-size={d.font}
+                text-anchor="middle"
+                transform={`rotate(${l.angle} ${d.cx} ${d.cy})`}
+              >
+                {l.ch}
+              </text>
+            ))}
+            <circle class="cut-line" cx={d.cx} cy={d.cy} r={d.r} />
+            <circle class="centre-dot" cx={d.cx} cy={d.cy} r="1.1" />
+            <text class="disc-label" x={d.cx} y={round(d.cy + 8)} font-size="3.8" text-anchor="middle">
+              {d.label}
+            </text>
+          </g>
+        ))
+      }
+    </svg>
+
+    {/* CC BY-SA 4.0 credit, with the addresses written out for paper */}
+    {
+      lang === "da" ? (
+        <p class="sheet-credit">
+          Bygger på aktivitet 4.4 i Bitcoin for Juniors (© My First Bitcoin,{" "}
+          <a href={juniorsGuide} target="_blank" rel="noopener noreferrer">curriculum.myfirstbitcoin.org</a>), udgivet
+          under <span class="nowrap">CC BY-SA 4.0</span>{" "}
+          (<a href={licenceDeed} target="_blank" rel="noopener noreferrer">creativecommons.org/licenses/by-sa/4.0/</a>).
+          Skabelon og tilpasning: ENOGTYVE (<a href={ownerHref}>{printUrl(ownerHref)}</a>), også under{" "}
+          <span class="nowrap">CC BY-SA 4.0</span>.
+        </p>
+      ) : (
+        <p class="sheet-credit">
+          Based on activity 4.4 in Bitcoin for Juniors (© My First Bitcoin,{" "}
+          <a href={juniorsGuide} target="_blank" rel="noopener noreferrer">curriculum.myfirstbitcoin.org</a>), published
+          under <span class="nowrap">CC BY-SA 4.0</span>{" "}
+          (<a href={licenceDeed} target="_blank" rel="noopener noreferrer">creativecommons.org/licenses/by-sa/4.0/</a>).
+          Template and adaptation by ENOGTYVE (<a href={ownerHref}>{printUrl(ownerHref)}</a>), also under{" "}
+          <span class="nowrap">CC BY-SA 4.0</span>.
+        </p>
+      )
+    }
+  </div>
+</div>
+
+<script>
+  // "Udskriv kodehjulet" / "Print the code wheel". Hidden in the HTML, so the
+  // button only shows when this script runs.
+  document.querySelectorAll<HTMLButtonElement>(".wheel-print-btn").forEach((button) => {
+    button.hidden = false;
+    button.addEventListener("click", () => window.print());
+  });
+</script>
+
+<style>
+  .code-wheel {
+    /* The blue of "Hemmelige beskeder" on the family page */
+    --accent: #5ab8ff;
+  }
+
+  .wheel-intro p {
+    max-width: 60ch;
+    margin: 0 0 0.75rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .wheel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  /* No display value here, so the hidden attribute keeps working until the
+     script removes it */
+  .wheel-print-btn {
+    padding: 0.7rem 1.25rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .wheel-print-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .wheel-print-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Keep the colour on hover: the global darker orange is too low-contrast
+     on this background */
+  .back-link,
+  .back-link:hover {
+    color: var(--primary);
+  }
+
+  .back-link {
+    display: inline-block;
+    padding-block: 0.5rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* --- The sheet: a white page on screen --- */
+  .wheel-sheet {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    border-radius: 6px;
+    background: #fff;
+    color: #111;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  /* A paragraph with the look of a heading (see the markup) */
+  .sheet-title {
+    margin: 0 0 0.6rem;
+    font-family: ui-rounded, "SF Pro Rounded", var(--font-heading);
+    font-size: clamp(1.25rem, 4vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111;
+  }
+
+  .sheet-steps {
+    margin: 0 0 1.25rem;
+    padding-left: 1.3rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #222;
+  }
+
+  /* No single word alone on the last line, where the browser supports it */
+  .sheet-steps li,
+  .sheet-credit {
+    text-wrap: pretty;
+  }
+
+  .sheet-steps li {
+    margin-bottom: 0.2rem;
+    padding-left: 0.2rem;
+  }
+
+  .sheet-steps li::marker {
+    font-weight: 700;
+  }
+
+  .sheet-steps strong {
+    color: #111;
+  }
+
+  .wheel-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: #111;
+  }
+
+  .ring-line,
+  .divider,
+  .cut-line {
+    fill: none;
+    stroke: currentColor;
+  }
+
+  .ring-line {
+    stroke-width: 0.35;
+  }
+
+  .divider {
+    stroke-width: 0.3;
+  }
+
+  /* Cut here */
+  .cut-line {
+    stroke-width: 0.45;
+    stroke-dasharray: 2.4 1.6;
+  }
+
+  .centre-dot {
+    fill: currentColor;
+  }
+
+  .letter {
+    font-family: ui-rounded, "SF Pro Rounded", var(--font-heading);
+    font-weight: 700;
+    fill: currentColor;
+  }
+
+  .disc-label {
+    font-family: var(--font-body);
+    fill: #444;
+  }
+
+  .sheet-credit {
+    margin: 1.25rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #555;
+  }
+
+  /* The licence name stays on one line, not split at its hyphen */
+  .sheet-credit .nowrap {
+    white-space: nowrap;
+  }
+
+  .sheet-credit a,
+  .sheet-credit a:hover {
+    color: #111;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wheel-print-btn {
+      transition: none;
+    }
+  }
+
+  /* High contrast modes: the sheet keeps its black lines on white */
+  @media (forced-colors: active) {
+    .wheel-art {
+      forced-color-adjust: none;
+      background: #fff;
+    }
+  }
+
+  /* --- Print ---
+     Only the sheet prints, on one page, black on white. No page size: each
+     printer uses its own paper. The sheet is 186 mm wide and at most 226 mm
+     tall, so it fits A4 and US Letter with 12 mm margins, with room to spare
+     for the header and footer lines and wider margins Safari may add. If the text takes
+     more room than planned (another font, say), the drawing shrinks a little
+     instead of spilling onto a second page. */
+  @media print {
+    @page {
+      margin: 12mm;
+    }
+
+    :global(html),
+    :global(body) {
+      background: #fff !important;
+      color: #000 !important;
+    }
+
+    /* Site header, menus, the support button and dialog, the footer, and the
+       parts of this page that only make sense on screen */
+    :global(body > header),
+    :global(body > footer),
+    :global(.skip-link),
+    :global(.support-overlay),
+    :global(#ai-translation-toast),
+    :global(.page-header),
+    .wheel-intro,
+    .wheel-actions {
+      display: none !important;
+    }
+
+    :global(main),
+    :global(.resource-page) {
+      min-height: 0 !important;
+      padding: 0 !important;
+    }
+
+    :global(.resource-container) {
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .wheel-sheet {
+      display: flex;
+      flex-direction: column;
+      width: 186mm;
+      max-width: none;
+      max-height: 226mm;
+      margin: 0 auto;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      color: #000;
+      box-shadow: none;
+      break-inside: avoid;
+    }
+
+    .sheet-title {
+      margin: 0 0 2mm;
+      font-size: 16pt;
+      line-height: 1.2;
+      color: #000;
+    }
+
+    .sheet-steps {
+      margin: 0 0 3mm;
+      padding-left: 5mm;
+      font-size: 9.5pt;
+      line-height: 1.4;
+      color: #000;
+    }
+
+    .sheet-steps li {
+      margin-bottom: 0.6mm;
+      padding-left: 0.5mm;
+    }
+
+    .sheet-steps strong {
+      color: #000;
+    }
+
+    .wheel-art {
+      flex: 0 1 auto;
+      width: 186mm;
+      min-height: 0;
+      color: #000;
+    }
+
+    .disc-label {
+      fill: #333;
+    }
+
+    .sheet-credit {
+      margin: 3mm 0 0;
+      font-size: 7.5pt;
+      line-height: 1.4;
+      color: #333;
+    }
+
+    .sheet-credit a {
+      color: #333;
+      text-decoration: none;
+    }
+  }
+</style>

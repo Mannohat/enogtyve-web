@@ -49,8 +49,8 @@ export const familyResources: FamilyResource[] = [
     cost: { da: "Byg selv eller køb", en: "Build or buy" },
     languages: { da: "engelsk (skærmteksterne også på dansk)", en: "English (display texts also in Danish)" },
     description: {
-      da: "En open source-sparegris til familien. Byg den selv eller køb en færdig, forbind den til din egen Lightning-wallet, og se børnenes sats vokse på skærmen.",
-      en: "An open source piggy bank for families. Build it yourself or buy one ready-made, connect it to your own Lightning wallet and watch your kids' sats grow on the display.",
+      da: "En open source-sparegris til familien. Byg den selv eller køb en færdig, forbind den til din egen Lightning-wallet, og se saldoen i sats på skærmen.",
+      en: "An open source piggy bank for families. Build it yourself or buy one ready-made, connect it to your own Lightning wallet and see the balance in sats on the display.",
     },
   },
   {

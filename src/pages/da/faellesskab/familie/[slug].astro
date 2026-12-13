@@ -1,0 +1,28 @@
+---
+// One page per home activity on the family page, e.g.
+// /da/faellesskab/familie/terningeraes/. The slugs, the text and the order come
+// from src/data/family-activities.ts, and src/i18n/routes.ts pairs each page
+// with its English twin. kodehjul.astro in this folder is the code wheel page;
+// no activity may take its address.
+import type { GetStaticPaths } from "astro";
+import ResourcePageLayout from "../../../../layouts/ResourcePageLayout.astro";
+import FamilyGame from "../../../../components/family/FamilyGame.astro";
+import { familyActivities, type FamilyActivity } from "../../../../data/family-activities";
+
+export const getStaticPaths = (() =>
+  familyActivities.map((activity) => ({ params: { slug: activity.slug.da }, props: { activity } }))) satisfies GetStaticPaths;
+
+interface Props {
+  activity: FamilyActivity;
+}
+
+const { activity } = Astro.props;
+---
+
+<ResourcePageLayout
+  title={activity.title.da}
+  headTitle={`${activity.title.da} – Bitcoin for familien`}
+  description={activity.hook.da}
+>
+  <FamilyGame activity={activity} lang="da" />
+</ResourcePageLayout>
