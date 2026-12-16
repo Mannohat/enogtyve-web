@@ -8,6 +8,7 @@
     "verify": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "check:glossary": "node scripts/check-glossary-sync.mjs",
     "check:links": "npm run build && npx linkinator dist --recurse --retry-errors --timeout 15000 --concurrency 50 --skip \"^(mailto:|tel:|#)\"",
     "netlify": "netlify dev"
   },

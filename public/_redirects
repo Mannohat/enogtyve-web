@@ -17,6 +17,7 @@ https://enogtyve.netlify.app/*  https://enogtyve.org/:splat  301!
 /bitcoin              /da/blog/hvad-er-bitcoin/               301
 /penge                /da/blog/penges-historie/              301
 /lightning-wallets    /da/laer-mere/lightning-wallets/        301
+/bitcoin-lightning    /da/laer-mere/lightning/                301
 /quotes               /da/laer-mere/quotes-dansk/             301
 # Udforsk
 /udforsk              /da/udforsk/udforsk/                    301

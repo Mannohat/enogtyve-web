@@ -2,11 +2,15 @@
  * Glossary data for /da/kom-igang/begreber-ord and /en/get-started/terms-and-words.
  *
  * src/data/terms.json is a committed copy of terms.json from the Enogtyve/Ordliste
- * repo, with English descriptions (DescriptionEn) and fixed links added. Nothing is
- * fetched at build time. Refresh the copy by hand when Ordliste changes, and keep
- * the English fields and link fixes when you do. The Danish "Tegnebog" text was
- * corrected here in December 2026 and the same fix was sent to Ordliste; keep it
- * if Ordliste still has the old wording.
+ * repo (ord.enogtyve.org), with English texts (DescriptionEn, TitleEn, HrefEn)
+ * added. Nothing is fetched at build time, so nothing changes on enogtyve.org
+ * until the copy is updated and pushed. Last updated 2026-12-16 from Ordliste
+ * 3428fb8 (168 terms).
+ *
+ * Ordliste is the source of truth: the terms, English names, Danish texts and
+ * links must match it exactly, with no local changes. Fixes go to Ordliste.
+ * Run `npm run check:glossary` before a push to see whether Ordliste has
+ * changed since.
  */
 import rawTerms from "../data/terms.json";
 
