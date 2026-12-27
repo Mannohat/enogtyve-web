@@ -1,0 +1,200 @@
+---
+/**
+ * A 3D model the visitor can turn. With several versions it starts with one
+ * picture of them all, and a button for each. Shows a picture until the model is
+ * loaded, and keeps showing it where 3D is not available. Everything is served
+ * from this site.
+ */
+interface Props {
+  /** One entry per version: a .glb under /public, and a 4:3 picture of it */
+  models: { name: string; path: string; image: string; imageAlt: string }[];
+  /** A 4:3 picture of all the versions, shown first if there are several */
+  overview: { image: string; imageAlt: string };
+  /** Buttons that show the model from a fixed side, in degrees */
+  views: { label: string; turn: number; tilt: number }[];
+}
+
+const { models, overview, views } = Astro.props;
+const several = models.length > 1;
+const first = several ? overview : models[0];
+---
+
+<div class="mv" data-model-viewer data-src={models[0].path} data-overview={several ? "" : undefined} data-pagefind-ignore>
+  {
+    several && (
+      <div class="mv-buttons mv-versions" role="group" aria-label="Vælg udgave">
+        <button
+          type="button"
+          data-version=""
+          data-image={overview.image}
+          data-alt={overview.imageAlt}
+          aria-pressed="true"
+        >
+          {models.length === 2 ? "Begge" : "Alle"}
+        </button>
+        {models.map((m) => (
+          <button
+            type="button"
+            data-version={m.path}
+            data-image={m.image}
+            data-alt={m.imageAlt}
+            aria-pressed="false"
+          >
+            {m.name}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <div class="mv-stage" data-stage role="img" aria-label={first.imageAlt}>
+    <img src={first.image} alt="" width="1200" height="900" />
+  </div>
+  <div class="mv-buttons mv-views" role="group" aria-label="Vælg visning">
+    {views.map((v) => <button type="button" data-view data-turn={v.turn} data-tilt={v.tilt}>{v.label}</button>)}
+    <button type="button" data-spin aria-pressed="false">Drej rundt</button>
+  </div>
+  {several && <p class="mv-choose">Vælg {new Intl.ListFormat("da", { type: "disjunction" }).format(models.map((m) => m.name))} for at se den i 3D.</p>}
+  <p class="mv-hint">Træk i modellen for at dreje den.</p>
+  <p class="mv-error" data-error hidden>3D-visningen kunne ikke indlæses, så her er et billede i stedet.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-model-viewer]").forEach((root) => {
+    // Works without 3D too: then only the picture changes
+    const stage = root.querySelector<HTMLElement>("[data-stage]")!;
+    const versions = [...root.querySelectorAll<HTMLButtonElement>("[data-version]")];
+    versions.forEach((button) =>
+      button.addEventListener("click", () => {
+        versions.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        const src = button.dataset.version;
+        root.toggleAttribute("data-overview", !src);
+        stage.setAttribute("aria-label", button.dataset.alt!);
+        stage.querySelector("img")!.src = button.dataset.image!;
+        if (!src) return;
+        root.dataset.src = src;
+        root.dispatchEvent(new Event("versionchange"));
+        load();
+      }),
+    );
+
+    let started = false;
+    const load = () => {
+      if (started) return;
+      started = true;
+      import("./model-viewer")
+        .then((m) => m.mountViewer(root))
+        .catch((err) => {
+          console.error(err);
+          root.querySelector<HTMLElement>("[data-error]")!.hidden = false;
+        });
+    };
+    // With several versions, the 3D view waits until one is chosen
+    if (versions.length) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        load();
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(root);
+  });
+</script>
+
+<style>
+  .mv-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    max-height: 75vh;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #d9dcdf;
+  }
+
+  .mv-stage img,
+  .mv-stage :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mv-stage img {
+    object-fit: contain;
+  }
+
+  .mv-stage :global(canvas) {
+    cursor: grab;
+  }
+
+  .mv-stage :global(canvas:active) {
+    cursor: grabbing;
+  }
+
+  .mv-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .mv-versions {
+    margin: 0 0 0.75rem;
+  }
+
+  /* The view buttons only work once the model is there */
+  .mv:not([data-ready]) .mv-views,
+  .mv:not([data-ready]) .mv-hint {
+    visibility: hidden;
+  }
+
+  /* The picture of all the versions has nothing to turn */
+  .mv[data-overview] .mv-stage :global(canvas) {
+    visibility: hidden;
+  }
+
+  .mv[data-overview] .mv-views,
+  .mv[data-overview] .mv-hint,
+  .mv:not([data-overview]) .mv-choose {
+    display: none;
+  }
+
+  .mv-buttons button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--background-card);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .mv-buttons button:hover {
+    border-color: var(--primary);
+  }
+
+  .mv-buttons button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .mv-buttons button[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #000;
+  }
+
+  .mv-hint,
+  .mv-choose,
+  .mv-error {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+</style>
