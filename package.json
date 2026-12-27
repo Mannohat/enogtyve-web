@@ -15,10 +15,12 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^5.18.2",
-    "astro-pagefind": "^1.8.5"
+    "astro-pagefind": "^1.8.5",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
+    "@types/three": "^0.188.0",
     "linkinator": "^7.6.1",
     "netlify-cli": "^23.9.5",
     "typescript": "^5.9.3"

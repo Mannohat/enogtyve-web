@@ -45,6 +45,14 @@ The `netlify` script runs `netlify dev`, which wires up the serverless functions
 npm run build       # outputs to dist/
 ```
 
+## Adding a 3D print
+
+Every file in `src/content/prints/da/` becomes a card on `/da/idevaerksted/3d-print/` and a page of its own.
+
+1. Put the print files in `public/downloads/<name>/` (plain 3MF files without printer settings, so they work with any brand of printer) and a 4:3 picture in `public/images/buidl/`.
+2. Copy `src/content/prints/da/goldfish-kabinet.md` to `<name>.md`, and change the fields at the top and the text below them. `models` (a `.glb` and a picture for each version, for the 3D view; with several versions, the page starts with `image`, so let it show them all), `views` (buttons that show the model from a fixed side) and `specs` can be left out. `order` sets the place in the list; without it, the design comes after those that have one.
+3. Run `npm run build`. It stops if a file is missing.
+
 ## Contributing
 
 Suggestions for new bookmarks, resources, or events can be submitted via the "Foreslå ressource" form on the [Bogmærker](https://enogtyve.org/da/faellesskab/bookmarks) page, or by opening an issue on GitHub.
