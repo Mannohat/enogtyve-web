@@ -46,6 +46,10 @@ export const daToEn: Record<string, string> = {
 
   // Buidl (idevaerksted → buidl)
   "/idevaerksted/buidl": "/buidl",
+  "/idevaerksted/3d-print": "/buidl/3d-prints",
+  "/idevaerksted/3d-print/goldfish-kabinet": "/buidl/3d-prints/goldfish-case",
+  "/idevaerksted/3d-print/noeglering": "/buidl/3d-prints/keychain",
+  "/idevaerksted/3d-print/bogmaerke": "/buidl/3d-prints/bookmark",
 
   // Mining
   "/mining/mining-for-opvarmning": "/mining/mining-for-heating",
@@ -142,6 +146,10 @@ export const EN_LIVE = new Set<string>([
   // Misc
   "/welcome/fud-facts",
   "/buidl",
+  "/buidl/3d-prints",
+  "/buidl/3d-prints/goldfish-case",
+  "/buidl/3d-prints/keychain",
+  "/buidl/3d-prints/bookmark",
   "/advisory-services/advisory",
   "/discounts",
   // Blog & podcasts

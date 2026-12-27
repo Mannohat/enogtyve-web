@@ -12,9 +12,34 @@ interface Props {
   overview: { image: string; imageAlt: string };
   /** Buttons that show the model from a fixed side, in degrees */
   views: { label: string; turn: number; tilt: number }[];
+  lang: "da" | "en";
 }
 
-const { models, overview, views } = Astro.props;
+const { models, overview, views, lang } = Astro.props;
+const names = new Intl.ListFormat(lang === "en" ? "en-GB" : lang, { type: "disjunction" }).format(models.map((m) => m.name));
+
+const t = {
+  da: {
+    pickVersion: "Vælg udgave",
+    both: "Begge",
+    all: "Alle",
+    pickView: "Vælg visning",
+    spin: "Drej rundt",
+    choose: `Vælg ${names} for at se den i 3D.`,
+    hint: "Træk i modellen for at dreje den.",
+    error: "3D-visningen kunne ikke indlæses, så her er et billede i stedet.",
+  },
+  en: {
+    pickVersion: "Choose a version",
+    both: "Both",
+    all: "All",
+    pickView: "Choose a view",
+    spin: "Rotate",
+    choose: `Choose ${names} to see it in 3D.`,
+    hint: "Drag the model to turn it.",
+    error: "The 3D view could not be loaded, so here is a picture instead.",
+  },
+}[lang];
 const several = models.length > 1;
 const first = several ? overview : models[0];
 ---
@@ -22,7 +47,7 @@ const first = several ? overview : models[0];
 <div class="mv" data-model-viewer data-src={models[0].path} data-overview={several ? "" : undefined} data-pagefind-ignore>
   {
     several && (
-      <div class="mv-buttons mv-versions" role="group" aria-label="Vælg udgave">
+      <div class="mv-buttons mv-versions" role="group" aria-label={t.pickVersion}>
         <button
           type="button"
           data-version=""
@@ -30,7 +55,7 @@ const first = several ? overview : models[0];
           data-alt={overview.imageAlt}
           aria-pressed="true"
         >
-          {models.length === 2 ? "Begge" : "Alle"}
+          {models.length === 2 ? t.both : t.all}
         </button>
         {models.map((m) => (
           <button
@@ -49,13 +74,13 @@ const first = several ? overview : models[0];
   <div class="mv-stage" data-stage role="img" aria-label={first.imageAlt}>
     <img src={first.image} alt="" width="1200" height="900" />
   </div>
-  <div class="mv-buttons mv-views" role="group" aria-label="Vælg visning">
+  <div class="mv-buttons mv-views" role="group" aria-label={t.pickView}>
     {views.map((v) => <button type="button" data-view data-turn={v.turn} data-tilt={v.tilt}>{v.label}</button>)}
-    <button type="button" data-spin aria-pressed="false">Drej rundt</button>
+    <button type="button" data-spin aria-pressed="false">{t.spin}</button>
   </div>
-  {several && <p class="mv-choose">Vælg {new Intl.ListFormat("da", { type: "disjunction" }).format(models.map((m) => m.name))} for at se den i 3D.</p>}
-  <p class="mv-hint">Træk i modellen for at dreje den.</p>
-  <p class="mv-error" data-error hidden>3D-visningen kunne ikke indlæses, så her er et billede i stedet.</p>
+  {several && <p class="mv-choose">{t.choose}</p>}
+  <p class="mv-hint">{t.hint}</p>
+  <p class="mv-error" data-error hidden>{t.error}</p>
 </div>
 
 <script>
