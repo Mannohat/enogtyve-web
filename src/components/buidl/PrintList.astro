@@ -1,0 +1,112 @@
+---
+/** The list of 3D prints: one card per Markdown file in src/content/prints/<lang>/ */
+import { getCollection } from "astro:content";
+import ResourcePageLayout from "../../layouts/ResourcePageLayout.astro";
+import { localizedHref } from "../../i18n/routes";
+
+interface Props {
+  lang: "da" | "en";
+}
+
+const { lang } = Astro.props;
+
+const t = {
+  da: {
+    title: "3D-print",
+    headTitle: "3D-print til download",
+    description: "Hent vores 3D-modeller, og print dem selv.",
+    back: "← Flere projekter i idéværkstedet",
+  },
+  en: {
+    title: "3D prints",
+    headTitle: "3D prints to download",
+    description: "Download our 3D models and print them yourself.",
+    back: "← More projects on the BUIDL page",
+  },
+}[lang];
+
+const listPath = localizedHref("/da/idevaerksted/3d-print", lang);
+const prints = (await getCollection("prints", ({ id }) => id.startsWith(`${lang}/`))).sort(
+  (a, b) =>
+    (a.data.order === b.data.order ? 0 : a.data.order - b.data.order) ||
+    b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+---
+
+<ResourcePageLayout title={t.title} headTitle={t.headTitle} description={t.description} lang={lang}>
+  <ul class="prints">
+    {
+      prints.map(({ slug, data }) => (
+        <li>
+          <a class="print" href={`${listPath}${slug.replace(`${lang}/`, "")}/`}>
+            <img src={data.image} alt="" width="1200" height="900" loading="lazy" />
+            <span class="info">
+              <span class="name">{data.title}</span>
+              <span class="desc">{data.description}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="back"><a href={localizedHref("/da/idevaerksted/buidl", lang)}>{t.back}</a></p>
+</ResourcePageLayout>
+
+<style>
+  .prints {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1.25rem;
+    list-style: none;
+  }
+
+  .print {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background-card);
+    color: var(--text);
+    transition: border-color 0.2s ease;
+  }
+
+  .print:hover,
+  .print:focus-visible {
+    border-color: var(--primary);
+    color: var(--text);
+  }
+
+  .print img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #d9dcdf;
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .back {
+    margin-top: 2.5rem;
+  }
+</style>

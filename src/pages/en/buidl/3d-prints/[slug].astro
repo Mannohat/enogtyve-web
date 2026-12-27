@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import PrintPage from "../../../../components/buidl/PrintPage.astro";
+
+export async function getStaticPaths() {
+  const prints = await getCollection("prints", ({ id }) => id.startsWith("en/"));
+  return prints.map((print) => ({
+    params: { slug: print.slug.replace("en/", "") },
+    props: { print },
+  }));
+}
+
+const { print } = Astro.props;
+---
+
+<PrintPage print={print} lang="en" />
